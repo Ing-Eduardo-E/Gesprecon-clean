@@ -1,0 +1,121 @@
+/* PoliticasContablesPage — External CSS classes */
+.pc-page {
+    padding: 1.5rem;
+    color: var(--cont-sidebar-text, #e5e5e5);
+}
+
+.pc-card {
+    background-color: var(--cont-sidebar-bg, #141414);
+    border: 1px solid var(--cont-sidebar-border, #2a2a2a);
+    border-radius: 8px;
+}
+
+.pc-input {
+    background-color: var(--cont-bg, #0F0F0F);
+    border: 1px solid var(--cont-sidebar-border, #2a2a2a);
+    border-radius: 4px;
+    color: var(--cont-sidebar-text, #e5e5e5);
+    padding: 6px 10px;
+    font-size: 13px;
+    width: 100%;
+    outline: none;
+}
+
+.pc-textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.pc-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: var(--cont-sidebar-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.pc-label--inline {
+    margin-bottom: 0;
+}
+
+.pc-accent-dot {
+    background-color: #94A3B8;
+}
+
+.pc-text-accent {
+    color: #A78BFA;
+}
+
+.pc-text-slate {
+    color: #94A3B8;
+}
+
+.pc-text-active {
+    color: var(--cont-sidebar-text-active, #fff);
+}
+
+.pc-text-muted {
+    color: var(--cont-sidebar-text-muted);
+}
+
+.pc-border-muted {
+    border-color: var(--cont-sidebar-border);
+}
+
+.pc-btn-primary {
+    background-color: #A78BFA;
+    color: #1A1A1A;
+}
+
+.pc-btn-primary:disabled {
+    opacity: 0.5;
+}
+
+.pc-btn-secondary {
+    border-color: var(--cont-sidebar-border);
+    color: var(--cont-sidebar-text-muted);
+}
+
+.pc-btn-edit {
+    border-color: var(--cont-sidebar-border);
+    color: #A78BFA;
+}
+
+.pc-btn-delete {
+    border-color: rgba(239, 68, 68, 0.3);
+    color: #EF4444;
+}
+
+.pc-spinner {
+    border-color: #A78BFA;
+    border-right-color: transparent;
+}
+
+.pc-table-header {
+    background-color: rgba(167, 139, 250, 0.05);
+}
+
+.pc-table-row {
+    border-color: var(--cont-sidebar-border);
+}
+
+.pc-badge {
+    background-color: rgba(167, 139, 250, 0.12);
+    color: #A78BFA;
+}
+
+.pc-text-ok {
+    color: #4ADE80;
+}
+
+.pc-text-err {
+    color: #EF4444;
+}
+
+.pc-checkbox {
+    accent-color: #A78BFA;
+    width: 16px;
+    height: 16px;
+}

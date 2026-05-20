@@ -1,0 +1,15 @@
+.watermark-anulada {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-35deg);
+  font-size: 100px;
+  font-weight: bold;
+  color: rgba(220, 38, 38, 0.15);
+  text-transform: uppercase;
+  letter-spacing: 15px;
+  pointer-events: none;
+  z-index: 1000;
+  white-space: nowrap;
+  user-select: none;
+}

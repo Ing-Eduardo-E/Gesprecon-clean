@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gesprecon.example/events/iam/tenant_created.v1.schema.json",
+  "title": "iam.tenant.created.v1",
+  "description": "Emitido cuando iam-service crea una nueva organización (tenant). Producer: iam-service.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["tenant_id", "schema_name", "domain", "nombre", "nit"],
+  "properties": {
+    "tenant_id":   { "type": "string", "format": "uuid" },
+    "schema_name": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,62}$", "minLength": 1, "maxLength": 63 },
+    "domain":      { "type": "string", "minLength": 1, "maxLength": 253 },
+    "nombre":      { "type": "string", "minLength": 1, "maxLength": 200 },
+    "nit":         { "type": "string", "pattern": "^\\d{9,12}-\\d$" }
+  }
+}

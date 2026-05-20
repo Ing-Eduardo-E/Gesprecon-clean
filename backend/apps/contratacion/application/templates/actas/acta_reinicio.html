@@ -1,0 +1,320 @@
+{% extends "base/base_document.html" %}
+
+{% block title %}Acta de Reinicio - Contrato {{ contrato.numero }}{% endblock %}
+
+{% block document_title %}ACTA DE REINICIO<br>CONTRATO No. {{ contrato.numero }}{% endblock %}
+
+{% block content %}
+<!-- INFORMACIÓN DEL ACTA -->
+<div class="clausula">
+    <div class="info-block">
+        <table style="border: none;">
+            <tr>
+                <td style="width: 35%; border: none; font-weight: bold;">Acta de Reinicio No:</td>
+                <td style="border: none;">{{ acta.numero_acta }}</td>
+            </tr>
+            <tr>
+                <td style="border: none; font-weight: bold;">Fecha del Acta:</td>
+                <td style="border: none;">{{ acta.fecha_acta|fecha_larga }}</td>
+            </tr>
+            <tr>
+                <td style="border: none; font-weight: bold;">Lugar:</td>
+                <td style="border: none;">{{ acta.lugar_suscripcion }}</td>
+            </tr>
+            <tr>
+                <td style="border: none; font-weight: bold;">Acta de Suspensión relacionada:</td>
+                <td style="border: none;">No. {{ acta.numero_acta_suspension }} de {{ acta.fecha_suspension|fecha }}</td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<!-- 1. PARTES INTERVINIENTES -->
+<div class="clausula">
+    <div class="clausula-titulo">1. PARTES INTERVINIENTES</div>
+    <div class="clausula-contenido">
+        <p>
+            En {{ acta.lugar_suscripcion }}, siendo las {{ acta.hora_suscripcion }}, se reunieron:
+        </p>
+
+        <h3>Por parte de EL CONTRATANTE:</h3>
+        <ul>
+            <li>
+                <strong>{{ responsables.ordenador_gasto.nombre|upper }}</strong><br>
+                {{ responsables.ordenador_gasto.cargo }}<br>
+                {{ responsables.ordenador_gasto.tipo_identificacion }}: {{ responsables.ordenador_gasto.identificacion }}
+            </li>
+            {% if supervisor %}
+            <li>
+                <strong>{{ supervisor.nombre_completo|upper }}</strong><br>
+                {{ supervisor.cargo }} - Supervisor del Contrato<br>
+                {{ supervisor.tipo_identificacion }}: {{ supervisor.identificacion }}
+            </li>
+            {% endif %}
+        </ul>
+
+        <h3>Por parte de EL CONTRATISTA:</h3>
+        <ul>
+            <li>
+                <strong>{{ contratista.nombre_completo|upper }}</strong><br>
+                {{ contratista.tipo_identificacion }}: {{ contratista.identificacion }}<br>
+                Dirección: {{ contratista.direccion }}<br>
+                Teléfono: {{ contratista.telefono }} | Email: {{ contratista.email }}
+            </li>
+        </ul>
+    </div>
+</div>
+
+<!-- 2. INFORMACIÓN DEL CONTRATO -->
+<div class="clausula">
+    <div class="clausula-titulo">2. INFORMACIÓN DEL CONTRATO</div>
+    <div class="clausula-contenido">
+        <table>
+            <tr>
+                <td style="width: 40%; font-weight: bold;">Número de Contrato:</td>
+                <td>{{ contrato.numero }}</td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Objeto del Contrato:</td>
+                <td>{{ contrato.objeto }}</td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Valor Total:</td>
+                <td><strong>{{ contrato.valor_total|moneda }}</strong></td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Plazo Original:</td>
+                <td>{{ contrato.plazo_dias }} días calendario</td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Fecha de Inicio Original:</td>
+                <td>{{ contrato.fecha_inicio|fecha_larga }}</td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Fecha de Terminación Original:</td>
+                <td>{{ contrato.fecha_terminacion|fecha_larga }}</td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<!-- 3. ANTECEDENTES DE LA SUSPENSIÓN -->
+<div class="clausula">
+    <div class="clausula-titulo">3. ANTECEDENTES DE LA SUSPENSIÓN</div>
+    <div class="clausula-contenido">
+        <p>
+            Mediante Acta de Suspensión No. {{ acta.numero_acta_suspension }} suscrita el
+            {{ acta.fecha_suspension|fecha_larga }}, se suspendió la ejecución del contrato por las siguientes causas:
+        </p>
+        <p>{{ acta.causas_suspension_descripcion }}</p>
+
+        <div class="info-block">
+            <strong>Días de suspensión transcurridos:</strong> {{ acta.dias_suspension }} días calendario<br>
+            <strong>Desde:</strong> {{ acta.fecha_inicio_suspension|fecha }}<br>
+            <strong>Hasta:</strong> {{ acta.fecha_acta|fecha }} (fecha de reinicio)
+        </div>
+
+        <p style="margin-top: 10px;">
+            Las causas que originaron la suspensión han cesado y se han superado las circunstancias que
+            motivaron la misma, por lo que es procedente la reanudación de la ejecución del contrato.
+        </p>
+    </div>
+</div>
+
+<!-- 4. ESTADO ACTUAL DEL CONTRATO -->
+<div class="clausula">
+    <div class="clausula-titulo">4. ESTADO ACTUAL DEL CONTRATO AL MOMENTO DEL REINICIO</div>
+    <div class="clausula-contenido">
+        <table>
+            <tr>
+                <td style="width: 45%; font-weight: bold;">Porcentaje de Avance Físico:</td>
+                <td><strong>{{ acta.avance_fisico | default('__') }}%</strong></td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Porcentaje de Avance Financiero:</td>
+                <td><strong>{{ acta.avance_financiero | default('__') }}%</strong></td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Valor Ejecutado:</td>
+                <td>{{ acta.valor_ejecutado | moneda if acta.valor_ejecutado else '______________' }}</td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Valor Pendiente de Ejecutar:</td>
+                <td>{{ acta.valor_pendiente | moneda if acta.valor_pendiente else '______________' }}</td>
+            </tr>
+        </table>
+
+        {% if acta.descripcion_avance %}
+        <p style="margin-top: 10px;"><strong>Descripción del estado actual:</strong></p>
+        <p>{{ acta.descripcion_avance }}</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- 5. NUEVAS FECHAS DE EJECUCIÓN -->
+<div class="clausula">
+    <div class="clausula-titulo">5. NUEVAS FECHAS DE EJECUCIÓN</div>
+    <div class="clausula-contenido">
+        <p>
+            Como consecuencia de los días de suspensión transcurridos, se ajustan las fechas de ejecución
+            del contrato así:
+        </p>
+
+        <div class="info-block">
+            <table style="border: none;">
+                <tr>
+                    <td style="width: 45%; border: none; font-weight: bold;">Fecha de reinicio de actividades:</td>
+                    <td style="border: none;"><strong>{{ acta.fecha_acta|fecha_larga }}</strong></td>
+                </tr>
+                <tr>
+                    <td style="border: none; font-weight: bold;">Días restantes del contrato:</td>
+                    <td style="border: none;"><strong>{{ acta.dias_pendientes }} días calendario</strong></td>
+                </tr>
+                <tr>
+                    <td style="border: none; font-weight: bold;">Nueva fecha de terminación:</td>
+                    <td style="border: none;"><strong>{{ acta.nueva_fecha_terminacion|fecha_larga }}</strong></td>
+                </tr>
+                <tr>
+                    <td style="border: none; font-weight: bold;">Total días de suspensión acumulados:</td>
+                    <td style="border: none;">{{ acta.dias_suspension_acumulados | default(acta.dias_suspension) }} días calendario</td>
+                </tr>
+            </table>
+        </div>
+
+        <p style="margin-top: 10px;">
+            La nueva fecha de terminación del contrato queda fijada para el
+            <strong>{{ acta.nueva_fecha_terminacion|fecha_larga }}</strong>, sin que ello implique adición
+            en valor ni modificación en las condiciones económicas del contrato.
+        </p>
+    </div>
+</div>
+
+<!-- 6. VERIFICACIÓN DE GARANTÍAS -->
+<div class="clausula">
+    <div class="clausula-titulo">6. VERIFICACIÓN DE GARANTÍAS</div>
+    <div class="clausula-contenido">
+        {% if garantias %}
+        <p>Se verifica que las garantías se encuentran vigentes a la fecha de reinicio:</p>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 30%;">Tipo de Garantía</th>
+                    <th style="width: 20%;">Aseguradora</th>
+                    <th style="width: 15%;">Póliza No.</th>
+                    <th style="width: 15%;">Vencimiento</th>
+                    <th style="width: 20%;">¿Requiere ampliación?</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for garantia in garantias %}
+                <tr>
+                    <td>{{ garantia.tipo_garantia_display }}</td>
+                    <td>{{ garantia.aseguradora }}</td>
+                    <td>{{ garantia.numero_poliza }}</td>
+                    <td>{{ garantia.fecha_vencimiento|fecha }}</td>
+                    <td style="text-align: center;">
+                        {% if acta.nueva_fecha_terminacion and garantia.fecha_vencimiento < acta.nueva_fecha_terminacion %}
+                        <strong style="color: red;">SÍ — Ampliar antes del reinicio</strong>
+                        {% else %}
+                        No
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>Se verificó que las garantías del contrato se encuentran vigentes y con cobertura hasta la nueva
+        fecha de terminación.</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- 7. COMPROMISOS Y ACUERDOS -->
+<div class="clausula">
+    <div class="clausula-titulo">7. COMPROMISOS Y ACUERDOS DE LAS PARTES</div>
+    <div class="clausula-contenido">
+        <p>Con ocasión del reinicio del contrato, las partes acuerdan:</p>
+        <ol>
+            <li>EL CONTRATISTA reanudará las actividades contractuales a partir de la fecha de suscripción
+                de la presente acta.</li>
+            <li>EL CONTRATISTA presentará, dentro de los tres (3) días hábiles siguientes al reinicio,
+                el cronograma actualizado de actividades pendientes.</li>
+            <li>Se mantendrán las condiciones técnicas, económicas y jurídicas pactadas en el contrato original.</li>
+            {% if acta.compromisos_especiales %}
+            {% for compromiso in acta.compromisos_especiales %}
+            <li>{{ compromiso }}</li>
+            {% endfor %}
+            {% endif %}
+        </ol>
+    </div>
+</div>
+
+<!-- 8. OBSERVACIONES -->
+<div class="clausula">
+    <div class="clausula-titulo">8. OBSERVACIONES</div>
+    <div class="clausula-contenido">
+        {% if acta.observaciones %}
+        {{ acta.observaciones }}
+        {% else %}
+        <p>Sin observaciones adicionales.</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- 9. CONSTANCIAS FINALES -->
+<div class="clausula">
+    <div class="clausula-titulo">9. CONSTANCIAS FINALES</div>
+    <div class="clausula-contenido">
+        <p>
+            En constancia de lo anterior, las partes suscriben la presente acta de reinicio en
+            {{ acta.lugar_suscripcion }}, el {{ acta.fecha_acta|fecha_larga }}, en tres (3) ejemplares
+            del mismo tenor y valor.
+        </p>
+    </div>
+</div>
+
+<!-- Metadatos -->
+<div class="metadata">
+    <strong>Información del Acta:</strong><br>
+    Acta de Reinicio No. {{ acta.numero_acta }} - Contrato {{ contrato.numero }}<br>
+    Generada automáticamente por GESPRECON el {{ metadata.fecha_generacion|fecha }}<br>
+    Estado del Contrato: {{ contrato.estado_display }} | Vigencia {{ metadata.vigencia }}
+</div>
+
+{% endblock %}
+
+{% block firmas %}
+<div class="page-break"></div>
+<div class="firmas no-break">
+    <h2 class="text-center" style="margin-bottom: 80px;">FIRMAS DEL ACTA DE REINICIO</h2>
+
+    <div class="firma-bloque">
+        <div class="firma-linea">
+            <div class="firma-nombre">{{ responsables.ordenador_gasto.nombre|upper }}</div>
+            <div class="firma-cargo">{{ responsables.ordenador_gasto.cargo }}</div>
+            <div class="firma-cargo">{{ responsables.ordenador_gasto.tipo_identificacion }}: {{ responsables.ordenador_gasto.identificacion }}</div>
+            <div class="firma-cargo" style="margin-top: 10px;"><strong>EL CONTRATANTE</strong></div>
+        </div>
+    </div>
+
+    <div class="firma-bloque" style="float: right;">
+        <div class="firma-linea">
+            <div class="firma-nombre">{{ contratista.nombre_completo|upper }}</div>
+            <div class="firma-cargo">{{ contratista.tipo_identificacion }}: {{ contratista.identificacion }}</div>
+            <div class="firma-cargo" style="margin-top: 10px;"><strong>EL CONTRATISTA</strong></div>
+        </div>
+    </div>
+
+    {% if supervisor %}
+    <div style="clear: both; margin-top: 100px; text-align: center;">
+        <div class="firma-linea" style="width: 50%; margin: 0 auto;">
+            <div class="firma-nombre">{{ supervisor.nombre_completo|upper }}</div>
+            <div class="firma-cargo">{{ supervisor.cargo }}</div>
+            <div class="firma-cargo">{{ supervisor.tipo_identificacion }}: {{ supervisor.identificacion }}</div>
+            <div class="firma-cargo" style="margin-top: 10px;"><strong>SUPERVISOR DEL CONTRATO</strong></div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

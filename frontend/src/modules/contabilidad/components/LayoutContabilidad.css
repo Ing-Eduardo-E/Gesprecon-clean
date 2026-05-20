@@ -1,0 +1,50 @@
+/* Estilos para LayoutContabilidad - Usa variables del tema */
+
+/* ── Wrapper principal ──────────────────────────────────── */
+.cont-layout-wrapper {
+  color: var(--cont-text);
+  background-color: var(--cont-background);
+}
+
+/* ── Header del layout ────────────────────────────────── */
+.cont-layout-header {
+  border-bottom: 1px solid var(--cont-border-light);
+  padding-bottom: 1.5rem;
+}
+
+.cont-layout-title {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: var(--cont-text);
+}
+
+.cont-layout-subtitle {
+  color: var(--cont-textMuted);
+  margin-top: 0.25rem;
+}
+
+/* ── Header actions ─────────────────────────────────────── */
+.cont-header-actions {
+  gap: 0.5rem;
+}
+
+/* ── Card de navegación rápida ────────────────────────── */
+.cont-nav-card {
+  background-color: var(--cont-card);
+  border-color: var(--cont-border);
+}
+
+.cont-nav-card-title {
+  color: var(--cont-text);
+}
+
+/* ── Quick nav buttons ─────────────────────────────────── */
+.cont-nav-quick-btn {
+  transition: all 0.2s ease;
+}
+
+.cont-nav-quick-btn:hover {
+  background-color: var(--cont-border-light);
+  transform: translateY(-2px);
+  box-shadow: var(--cont-shadow);
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gesprecon.example/events/contratacion/contrato_creado.v1.schema.json",
+  "title": "contratacion.contrato.creado.v1",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["contrato_id", "proceso_id", "valor", "tenant_id"],
+  "properties": {
+    "contrato_id":    { "type": "string", "format": "uuid" },
+    "proceso_id":     { "type": "string", "format": "uuid" },
+    "rp_id":          { "type": ["string", "null"], "format": "uuid" },
+    "contratista_id": { "type": "string", "format": "uuid" },
+    "valor":          { "type": "string", "pattern": "^-?\\d+(\\.\\d{1,2})?$" },
+    "tenant_id":      { "type": "string", "format": "uuid" }
+  }
+}

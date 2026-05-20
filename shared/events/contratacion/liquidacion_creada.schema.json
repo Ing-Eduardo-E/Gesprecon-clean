@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gesprecon.example/events/contratacion/liquidacion_creada.v1.schema.json",
+  "title": "contratacion.liquidacion.creada.v1",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["liquidacion_id", "contrato_id", "fecha", "tenant_id"],
+  "properties": {
+    "liquidacion_id": { "type": "string", "format": "uuid" },
+    "contrato_id":    { "type": "string", "format": "uuid" },
+    "fecha":          { "type": "string", "format": "date" },
+    "tenant_id":      { "type": "string", "format": "uuid" }
+  }
+}

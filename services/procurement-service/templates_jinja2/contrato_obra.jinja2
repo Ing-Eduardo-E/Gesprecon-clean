@@ -1,0 +1,31 @@
+{# Contrato de obra pública — Ley 80/1993 art. 32 num. 1 #}
+<h1>CONTRATO DE OBRA No. {{ contrato.numero }}</h1>
+<p>Entre <strong>{{ entidad.nombre }}</strong> (NIT {{ entidad.nit }}) y
+<strong>{{ contratista.nombre }}</strong> (NIT {{ contratista.nit }}), se celebra el
+presente contrato de obra pública por valor de
+{{ contrato.valor | currency_cop }} con plazo de {{ contrato.plazo_meses }} meses.</p>
+
+<h2>1. Objeto</h2>
+<p>{{ contrato.objeto }}</p>
+
+<h2>2. Obligaciones del contratista</h2>
+<ul>
+{% for o in contrato.obligaciones %}
+  <li>{{ o }}</li>
+{% endfor %}
+</ul>
+
+<h2>3. Forma de pago</h2>
+<p>{{ contrato.forma_pago }}</p>
+
+<h2>4. Garantías</h2>
+<p>El contratista constituirá las garantías exigidas en los pliegos por los amparos:
+cumplimiento, calidad, salarios y prestaciones, estabilidad de la obra y responsabilidad
+civil extracontractual.</p>
+
+<div class="firma">
+  <div class="linea"></div>
+  <p>{{ entidad.representante }} — Representante Legal</p>
+  <div class="linea"></div>
+  <p>{{ contratista.nombre }} — Contratista</p>
+</div>

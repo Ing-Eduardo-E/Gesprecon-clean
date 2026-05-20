@@ -1,0 +1,381 @@
+{% extends "base/base_document.html" %}
+
+{% block title %}Estudio Previo No. {{ estudio.numero_estudio }} - Consultoria{% endblock %}
+
+{% block document_title %}
+ESTUDIO PREVIO Y ANALISIS DEL SECTOR<br>
+CONTRATO DE CONSULTORIA<br>
+No. {{ estudio.numero_estudio }}
+{% endblock %}
+
+{% block firmas %}
+<div class="firmas no-break" style="margin-top:50px;">
+    <div class="firma-bloque">
+        <div class="firma-linea">
+            <div class="firma-nombre">{{ estudio.elaborado_por_nombre|upper }}</div>
+            <div class="firma-cargo">{{ estudio.elaborado_por_cargo }}</div>
+            <div class="firma-cargo">Elaboro</div>
+        </div>
+    </div>
+    {% if estudio.aprobado_por %}
+    <div class="firma-bloque" style="float:right;">
+        <div class="firma-linea">
+            <div class="firma-nombre">{{ estudio.aprobado_por_nombre|upper }}</div>
+            <div class="firma-cargo">{{ estudio.aprobado_por_cargo }}</div>
+            <div class="firma-cargo">Aprobo</div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block content %}
+
+{# I. MODALIDAD #}
+<div class="clausula">
+    <div class="clausula-titulo">I. MODALIDAD DE SELECCION</div>
+    <div class="clausula-contenido">
+        <table>
+            <tr><td style="width:40%;font-weight:bold;">Entidad Contratante:</td><td>{{ empresa.razon_social }}</td></tr>
+            <tr><td style="font-weight:bold;">NIT:</td><td>{{ empresa.nit }}</td></tr>
+            <tr><td style="font-weight:bold;">No. de Estudio Previo:</td><td>{{ estudio.numero_estudio }}</td></tr>
+            <tr><td style="font-weight:bold;">Fecha de Elaboracion:</td><td>{{ estudio.fecha_elaboracion|fecha_larga }}</td></tr>
+            <tr><td style="font-weight:bold;">Modalidad de Seleccion:</td><td><strong>{{ estudio.modalidad_seleccion_display|upper }}</strong></td></tr>
+            <tr><td style="font-weight:bold;">Tipo de Contratacion:</td><td>CONSULTORIA{% if empresa.regimen_contractual == 'DERECHO_PRIVADO_SPD' %} — Ley 142/1994, Art. 31{% else %} — Ley 80/1993, Art. 32, Num. 2{% endif %}</td></tr>
+            <tr><td style="font-weight:bold;">Vigencia Fiscal:</td><td>{{ metadata.vigencia }}</td></tr>
+        </table>
+        <p style="margin-top:12px;">
+            {{ empresa.razon_social }} adelantara el presente proceso de consultoria bajo la modalidad de
+            <strong>{{ estudio.modalidad_seleccion_display|upper }}</strong>, de conformidad con
+            {% if empresa.regimen_contractual == 'DERECHO_PRIVADO_SPD' %}
+                el articulo 31 de la Ley 142 de 1994 y el Manual de Contratacion de {{ empresa.razon_social }}.
+            {% elif estudio.modalidad_seleccion_raw == 'CONCURSO_MERITOS' %}
+                el articulo 2, numeral 3 de la Ley 1150 de 2007 y los articulos 2.2.1.1.3.1.1 y siguientes
+                del Decreto 1082 de 2015. La seleccion se realizara mediante Concurso de Meritos, modalidad
+                prevista para contratos de consultoria en virtud de las calidades intelectuales del oferente.
+            {% elif estudio.modalidad_seleccion_raw == 'CONTRATACION_DIRECTA' %}
+                el articulo 2, numeral 4 de la Ley 1150 de 2007, reglamentado por el Decreto 1082 de 2015.
+            {% else %}
+                la normativa vigente de contratacion publica colombiana.
+            {% endif %}
+        </p>
+    </div>
+</div>
+
+{# II. NECESIDAD #}
+<div class="clausula">
+    <div class="clausula-titulo">II. DESCRIPCION DE LA NECESIDAD</div>
+    <div class="clausula-contenido">
+        <p>{{ estudio.descripcion_necesidad }}</p>
+        {% if estudio.justificacion_tecnica %}<p><strong>Justificacion tecnica:</strong> {{ estudio.justificacion_tecnica }}</p>{% endif %}
+        {% if estudio.justificacion_legal %}<p><strong>Fundamento legal:</strong> {{ estudio.justificacion_legal }}</p>{% endif %}
+    </div>
+</div>
+
+{# III. OBJETO #}
+<div class="clausula">
+    <div class="clausula-titulo">III. OBJETO DEL CONTRATO</div>
+    <div class="clausula-contenido">
+        <p class="bold uppercase">{{ estudio.objeto_estudio }}</p>
+        {% if estudio.clasificacion_unspsc %}
+        <h4>Clasificacion UNSPSC</h4>
+        <table>
+            <thead><tr><th>Segmento</th><th>Familia</th><th>Clase</th><th>Producto</th><th>Descripcion</th></tr></thead>
+            <tbody>
+                {% for item in estudio.clasificacion_unspsc %}
+                <tr>
+                    <td style="text-align:center;">{{ item.segmento }}</td>
+                    <td style="text-align:center;">{{ item.familia }}</td>
+                    <td style="text-align:center;">{{ item.clase }}</td>
+                    <td style="text-align:center;">{{ item.producto }}</td>
+                    <td>{{ item.descripcion }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% endif %}
+    </div>
+</div>
+
+{# IV. ALCANCE Y PRODUCTOS ESPERADOS #}
+<div class="clausula">
+    <div class="clausula-titulo">IV. ALCANCE Y PRODUCTOS ESPERADOS</div>
+    <div class="clausula-contenido">
+        {% if estudio.especificaciones_tecnicas %}
+        {{ estudio.especificaciones_tecnicas }}
+        {% else %}
+        <p>La consultoria debera desarrollar la metodologia propuesta para alcanzar los objetivos definidos en el objeto
+        del contrato, entregando los siguientes productos:</p>
+        <ol>
+            <li>Informe de diagnostico con hallazgos y recomendaciones.</li>
+            <li>Propuesta metodologica y plan de trabajo detallado.</li>
+            <li>Informes de avance en los plazos establecidos.</li>
+            <li>Informe final con resultados, conclusiones y recomendaciones.</li>
+            <li>Documentos, estudios, disenos y demas productos derivados del objeto contractual.</li>
+        </ol>
+        {% endif %}
+        {% if estudio.lugar_ejecucion %}
+        <p><strong>Lugar de ejecucion:</strong> {{ estudio.lugar_ejecucion }}</p>
+        {% endif %}
+    </div>
+</div>
+
+{# V. CLASE DEL CONTRATO Y OBLIGACIONES #}
+<div class="clausula">
+    <div class="clausula-titulo">V. CLASE DEL CONTRATO Y OBLIGACIONES DE LAS PARTES</div>
+    <div class="clausula-contenido">
+        <p>
+            Se celebrara un <strong>Contrato de Consultoria</strong>,
+            {% if empresa.regimen_contractual == 'DERECHO_PRIVADO_SPD' %}
+            de conformidad con el articulo 31 de la Ley 142 de 1994 y el Manual de Contratacion de {{ empresa.razon_social }}.
+            {% else %}
+            de conformidad con el numeral 2 del articulo 32 de la Ley 80 de 1993.
+            {% endif %}
+            Este contrato tiene como finalidad la prestacion de
+            servicios especializados de consultoria, que incluyen estudios, diagnosticos, disenos, planos,
+            anteproyectos, proyectos y asesorias tecnicas o profesionales.
+        </p>
+        <h4>A. OBLIGACIONES DEL CONSULTOR</h4>
+        <ol>
+            <li>Desarrollar el objeto del contrato con la idoneidad, calidad y oportunidad requeridas.</li>
+            <li>Mantener la reserva y confidencialidad de la informacion obtenida en ejercicio del contrato.</li>
+            <li>Transferir a la entidad los derechos patrimoniales sobre los productos generados.</li>
+            <li>Presentar informes de avance en los plazos establecidos y cuando lo solicite el supervisor.</li>
+            <li>Responder por la exactitud tecnica y la calidad de los estudios y disenos entregados.</li>
+            <li>Coordinar con el equipo tecnico de la entidad el desarrollo de las actividades.</li>
+            <li>Pagar oportunamente las obligaciones laborales y de seguridad social de su personal.</li>
+        </ol>
+        {% if estudio.obligaciones_contratista %}
+        <p><strong>Especificas:</strong></p>
+        <ol>{% for ob in estudio.obligaciones_contratista %}<li>{{ ob }}</li>{% endfor %}</ol>
+        {% endif %}
+        <h4>B. OBLIGACIONES DE {{ empresa.denominacion_contratante|default('LA ENTIDAD') }}</h4>
+        <ol>
+            <li>Suministrar oportunamente la informacion, documentacion y acceso requeridos para el desarrollo de la consultoria.</li>
+            <li>Designar el supervisor del contrato.</li>
+            <li>Efectuar los pagos pactados previo cumplimiento de los requisitos establecidos.</li>
+            <li>Aprobar o formular observaciones a los productos entregados dentro de los plazos acordados.</li>
+        </ol>
+    </div>
+</div>
+
+{# VI. DERECHOS DE PROPIEDAD INTELECTUAL #}
+<div class="clausula">
+    <div class="clausula-titulo">VI. DERECHOS DE PROPIEDAD INTELECTUAL</div>
+    <div class="clausula-contenido">
+        <p>
+            Los productos, estudios, disenos, documentos, bases de datos, software y demas resultados
+            generados en ejecucion del contrato son de <strong>propiedad exclusiva de {{ empresa.razon_social }}</strong>,
+            de conformidad con la Ley 23 de 1982 y la Ley 1450 de 2011. El consultor cede de manera total,
+            irrevocable y a titulo gratuito todos los derechos patrimoniales de autor sobre dichos productos.
+        </p>
+        <p>
+            El consultor no podra reproducir, publicar, divulgar ni utilizar los productos para fines
+            distintos al objeto del contrato sin autorizacion expresa y escrita de la entidad.
+        </p>
+    </div>
+</div>
+
+{# VII. IDONEIDAD #}
+<div class="clausula">
+    <div class="clausula-titulo">VII. IDONEIDAD Y EXPERIENCIA REQUERIDAS</div>
+    <div class="clausula-contenido">
+        {% if estudio.idoneidad_contratista %}
+        {{ estudio.idoneidad_contratista }}
+        {% else %}
+        <p><strong>Capacidad juridica:</strong> Persona natural o juridica legalmente constituida, sin inhabilidades
+        ni incompatibilidades para contratar con el Estado.</p>
+        <p>
+            <strong>Experiencia:</strong> En el marco del Concurso de Meritos, la experiencia del consultor
+            sera valorada de acuerdo con los criterios definidos en los documentos del proceso. Se exigira
+            experiencia especifica en contratos de consultoria de similar naturaleza, de conformidad con el
+            articulo 2.2.1.1.3.1.1 del Decreto 1082 de 2015.
+        </p>
+        <p>
+            <strong>Formacion academica:</strong> El equipo de trabajo debera acreditar el perfil profesional
+            especificado en los terminos de referencia, incluyendo titulos, postgrados y certificaciones
+            pertinentes al objeto de la consultoria.
+        </p>
+        {% endif %}
+        {% if estudio.requisitos_juridicos %}
+        <p><strong>Requisitos adicionales:</strong> {{ estudio.requisitos_juridicos }}</p>
+        {% endif %}
+    </div>
+</div>
+
+{# VIII. ANALISIS SECTOR #}
+{% if estudio.analisis_sector or estudio.contratos_referencia_secop %}
+<div class="clausula">
+    <div class="clausula-titulo">VIII. ANALISIS DEL SECTOR</div>
+    <div class="clausula-contenido">
+        {% if estudio.analisis_sector.descripcion_sector %}
+        <p>{{ estudio.analisis_sector.descripcion_sector }}</p>
+        {% endif %}
+        {% if estudio.contratos_referencia_secop %}
+        <h4>Contratos de referencia (SECOP):</h4>
+        <table>
+            <thead><tr><th>No. Proceso</th><th>Entidad</th><th>Objeto</th><th>Valor</th></tr></thead>
+            <tbody>
+                {% for ref in estudio.contratos_referencia_secop %}
+                <tr>
+                    <td>{{ ref.numero_proceso|default('') }}</td>
+                    <td>{{ ref.entidad|default('') }}</td>
+                    <td>{{ ref.objeto|default('') }}</td>
+                    <td>{{ ref.valor|default(0)|moneda }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% endif %}
+    </div>
+</div>
+{% endif %}
+
+{# IX. VALOR ESTIMADO #}
+<div class="clausula">
+    <div class="clausula-titulo">IX. VALOR ESTIMADO Y FORMA DE PAGO</div>
+    <div class="clausula-contenido">
+        <p>
+            El presupuesto oficial estimado para la consultoria asciende a la suma de
+            <strong>{{ estudio.valor_estimado|moneda }}</strong>
+            ({{ estudio.valor_estimado_letras }}), incluidos honorarios, costos de desplazamiento,
+            viaticos, impuestos y demas conceptos necesarios para la ejecucion del objeto.
+        </p>
+        {% if estudio.forma_pago %}
+        <p><strong>Forma de pago:</strong> {{ estudio.forma_pago }}</p>
+        {% else %}
+        <p>
+            <strong>Forma de pago:</strong> Pagos parciales condicionados a la entrega y aprobacion
+            de los productos o informes de avance definidos en el contrato, previa certificacion del
+            supervisor de cumplimiento a satisfaccion.
+        </p>
+        {% endif %}
+        {% if presupuestal %}
+        <div class="info-block">
+            <strong>Disponibilidad Presupuestal:</strong> CDP No. {{ presupuestal.numero_cdp }} |
+            Rubro: {{ presupuestal.rubro }} — {{ presupuestal.descripcion_rubro }}
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+{# X. PLAZO #}
+<div class="clausula">
+    <div class="clausula-titulo">X. PLAZO DE EJECUCION</div>
+    <div class="clausula-contenido">
+        <p>
+            El plazo estimado de la consultoria es de <strong>{{ estudio.plazo_dias }} dias calendario</strong>
+            {% if estudio.plazo_meses %}({{ estudio.plazo_meses }} meses aproximadamente){% endif %},
+            contados a partir de la suscripcion del acta de inicio o la fecha que se acuerde en el contrato.
+        </p>
+        {% if estudio.justificacion_plazo %}
+        <p><strong>Justificacion:</strong> {{ estudio.justificacion_plazo }}</p>
+        {% endif %}
+    </div>
+</div>
+
+{# XI. ANALISIS DE RIESGOS #}
+<div class="clausula">
+    <div class="clausula-titulo">XI. ANALISIS Y ASIGNACION DE RIESGOS</div>
+    <div class="clausula-contenido">
+        {% if estudio.analisis_riesgos %}
+        <table>
+            <thead><tr><th>No.</th><th>Riesgo</th><th>Probabilidad</th><th>Impacto</th><th>Asignado a</th><th>Mitigacion</th></tr></thead>
+            <tbody>
+                {% for riesgo in estudio.analisis_riesgos %}
+                <tr>
+                    <td style="text-align:center;">{{ loop.index }}</td>
+                    <td>{{ riesgo.descripcion|default(riesgo.riesgo|default('')) }}</td>
+                    <td style="text-align:center;">{{ riesgo.probabilidad|default('') }}</td>
+                    <td style="text-align:center;">{{ riesgo.impacto|default('') }}</td>
+                    <td>{{ riesgo.asignado_a|default('Contratista') }}</td>
+                    <td>{{ riesgo.mitigacion|default('') }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <table>
+            <thead><tr><th>No.</th><th>Riesgo</th><th>Probabilidad</th><th>Impacto</th><th>Asignado a</th><th>Mitigacion</th></tr></thead>
+            <tbody>
+                <tr><td>1</td><td>Informacion insuficiente o tardía de la entidad</td><td>Media</td><td>Alto</td><td>Entidad</td><td>Protocolo de entrega de informacion previo inicio</td></tr>
+                <tr><td>2</td><td>Cambios de alcance durante la ejecucion</td><td>Media</td><td>Medio</td><td>Compartido</td><td>Definicion clara de productos y criterios de aceptacion</td></tr>
+                <tr><td>3</td><td>Incumplimiento de plazos de aprobacion</td><td>Baja</td><td>Medio</td><td>Entidad</td><td>Establecer plazos maximos de respuesta en el contrato</td></tr>
+                <tr><td>4</td><td>Perdida de confidencialidad de informacion</td><td>Baja</td><td>Alto</td><td>Contratista</td><td>Clausula de confidencialidad y proteccion de datos</td></tr>
+            </tbody>
+        </table>
+        {% endif %}
+    </div>
+</div>
+
+{# XII. GARANTIAS #}
+<div class="clausula">
+    <div class="clausula-titulo">XII. GARANTIAS EXIGIDAS</div>
+    <div class="clausula-contenido">
+        {% if estudio.garantias_exigidas %}
+        <table>
+            <thead><tr><th>Tipo</th><th>Cuantia</th><th>Vigencia</th></tr></thead>
+            <tbody>{% for g in estudio.garantias_exigidas %}<tr><td>{{ g.tipo }}</td><td>{{ g.cuantia }}</td><td>{{ g.vigencia }}</td></tr>{% endfor %}</tbody>
+        </table>
+        {% else %}
+        <table>
+            <thead><tr><th>Tipo de Garantia</th><th>Cuantia</th><th>Vigencia</th></tr></thead>
+            <tbody>
+                <tr><td>Cumplimiento</td><td>20% del valor del contrato</td><td>Vigencia del contrato + 1 ano</td></tr>
+                <tr><td>Pago de salarios y prestaciones</td><td>5% del valor del contrato</td><td>Vigencia + 3 anos</td></tr>
+                <tr><td>Calidad del servicio</td><td>10% del valor del contrato</td><td>2 anos desde entrega final</td></tr>
+            </tbody>
+        </table>
+        {% endif %}
+    </div>
+</div>
+
+{# XIII. SUPERVISION #}
+<div class="clausula">
+    <div class="clausula-titulo">XIII. SUPERVISION DEL CONTRATO</div>
+    <div class="clausula-contenido">
+        {% if estudio.supervisor_nombre %}
+        <p>El seguimiento del contrato sera ejercido por <strong>{{ estudio.supervisor_nombre }}</strong>{% if estudio.supervisor_cargo %}, {{ estudio.supervisor_cargo }}{% endif %}, o quien haga sus veces.</p>
+        {% else %}
+        <p>La supervision sera ejercida por el funcionario designado por el ordenador del gasto de {{ empresa.razon_social }},
+        de conformidad con el articulo 83 de la Ley 1474 de 2011.</p>
+        {% endif %}
+    </div>
+</div>
+
+{# XIV. FUNDAMENTO LEGAL #}
+<div class="clausula">
+    <div class="clausula-titulo">XIV. FUNDAMENTO LEGAL</div>
+    <div class="clausula-contenido">
+        {% if normas_aplicables %}
+        <ul>
+            {% for norma in normas_aplicables %}<li><strong>{{ norma.titulo_corto }}</strong> — {{ norma.descripcion }}.</li>{% endfor %}
+            {% if estudio.normativa_adicional %}{% for norma in estudio.normativa_adicional %}<li>{{ norma }}</li>{% endfor %}{% endif %}
+        </ul>
+        {% elif empresa.regimen_contractual == 'DERECHO_PRIVADO_SPD' %}
+        <ul>
+            <li>Ley 142 de 1994, articulo 31 — Regimen de los Servicios Publicos Domiciliarios</li>
+            <li>Ley 689 de 2001 — Modifica parcialmente la Ley 142 de 1994</li>
+            <li>Manual de Contratacion de {{ empresa.razon_social }}</li>
+            {% if estudio.normativa_adicional %}{% for norma in estudio.normativa_adicional %}<li>{{ norma }}</li>{% endfor %}{% endif %}
+        </ul>
+        {% else %}
+        <ul>
+            <li>Ley 80 de 1993 — Estatuto General de Contratacion Publica (Art. 32, Num. 2)</li>
+            <li>Ley 1150 de 2007 (Art. 2, Num. 3 — Concurso de Meritos)</li>
+            <li>Ley 1474 de 2011 — Estatuto Anticorrupcion</li>
+            <li>Decreto 1082 de 2015 — Reglamento del Sector Planeacion Nacional</li>
+            <li>Ley 23 de 1982 y Ley 1450 de 2011 — Derechos de Autor</li>
+            {% if estudio.normativa_adicional %}{% for norma in estudio.normativa_adicional %}<li>{{ norma }}</li>{% endfor %}{% endif %}
+        </ul>
+        {% endif %}
+    </div>
+</div>
+
+<div class="metadata">
+    Estudio Previo No. {{ estudio.numero_estudio }} — Consultoria |
+    {{ estudio.fecha_elaboracion|fecha_larga }} |
+    Generado por GESPRECON el {{ metadata.fecha_generacion|fecha }}
+</div>
+
+{% endblock %}

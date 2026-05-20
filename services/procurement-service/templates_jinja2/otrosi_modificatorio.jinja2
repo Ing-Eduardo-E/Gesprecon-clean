@@ -1,0 +1,9 @@
+{# Otrosí modificatorio (Ley 80/1993 art. 40 par.) #}
+<h1>OTROSÍ MODIFICATORIO No. {{ otrosi.numero }}</h1>
+<p>Al contrato {{ contrato.numero }}, cuyo objeto es {{ contrato.objeto }}.</p>
+<h2>Cláusulas modificadas</h2>
+<ol>
+{% for c in otrosi.clausulas %}<li>{{ c }}</li>{% endfor %}
+</ol>
+<h2>Justificación</h2>
+<p>{{ otrosi.justificacion }}</p>

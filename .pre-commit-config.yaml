@@ -1,0 +1,39 @@
+# Pre-commit hooks para el monorepo Gesprecon.
+# Sólo afecta al monorepo nuevo (services/, shared/, frontends/).
+# El monolito (backend/, frontend/) tiene su propio flujo.
+#
+# Instalación: pre-commit install
+# Ejecutar manual: pre-commit run --all-files
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+        exclude: '^(backend/|frontend/|.*\.svg)$'
+      - id: end-of-file-fixer
+        exclude: '^(backend/|frontend/|.*\.svg|.*\.lock)$'
+      - id: check-yaml
+        args: [--unsafe]
+      - id: check-toml
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: [--maxkb=500]
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.7.4
+    hooks:
+      - id: ruff
+        args: [--fix]
+        files: '^(services/|shared/gesprecon_commons/)'
+      - id: ruff-format
+        files: '^(services/|shared/gesprecon_commons/)'
+
+  - repo: local
+    hooks:
+      - id: openapi-validate
+        name: Validate OpenAPI specs
+        entry: python scripts/check_openapi.py
+        language: system
+        files: '^shared/contracts/.*\.openapi\.yaml$'
+        pass_filenames: true

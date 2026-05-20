@@ -1,0 +1,18 @@
+/* Estilos para MetricCard con colores dinámicos usando variables CSS */
+
+.metric-card-border {
+  border-color: var(--metric-border-color, var(--color-pres-border));
+}
+
+.metric-progress-bar {
+  width: var(--metric-progress-width, 0%);
+  background-color: var(--metric-progress-color, #4ADE80);
+}
+
+.metric-indicator-dot {
+  background-color: var(--metric-indicator-color, currentColor);
+}
+
+.metric-indicator-label {
+  color: var(--metric-indicator-color, currentColor);
+}

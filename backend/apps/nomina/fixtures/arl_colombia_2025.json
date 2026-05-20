@@ -1,0 +1,93 @@
+[
+  {
+    "model": "nomina.arl",
+    "pk": 1,
+    "fields": {
+      "codigo": "ARL-91",
+      "nombre": "Positiva Compañía de Seguros S.A.",
+      "nombre_corto": "Positiva",
+      "codigo_pila": "14-91",
+      "nit": "860011153-6",
+      "tipo": "PUBLICA",
+      "is_active": true
+    }
+  },
+  {
+    "model": "nomina.arl",
+    "pk": 2,
+    "fields": {
+      "codigo": "ARL-29",
+      "nombre": "Seguros de Riesgos Laborales Suramericana S.A. - ARL Sura",
+      "nombre_corto": "ARL Sura",
+      "codigo_pila": "14-29",
+      "nit": "800232311-6",
+      "tipo": "PRIVADA",
+      "is_active": true
+    }
+  },
+  {
+    "model": "nomina.arl",
+    "pk": 3,
+    "fields": {
+      "codigo": "ARL-23",
+      "nombre": "Colmena Seguros - Administradora de Riesgos Laborales",
+      "nombre_corto": "Colmena ARL",
+      "codigo_pila": "14-23",
+      "nit": "860002184-6",
+      "tipo": "PRIVADA",
+      "is_active": true
+    }
+  },
+  {
+    "model": "nomina.arl",
+    "pk": 4,
+    "fields": {
+      "codigo": "ARL-57",
+      "nombre": "Liberty Seguros de Vida S.A. - ARL",
+      "nombre_corto": "Liberty ARL",
+      "codigo_pila": "14-57",
+      "nit": "800250119-3",
+      "tipo": "PRIVADA",
+      "is_active": true
+    }
+  },
+  {
+    "model": "nomina.arl",
+    "pk": 5,
+    "fields": {
+      "codigo": "ARL-72",
+      "nombre": "La Equidad Seguros Organismo Cooperativo - ARL",
+      "nombre_corto": "La Equidad ARL",
+      "codigo_pila": "14-72",
+      "nit": "860503617-3",
+      "tipo": "PRIVADA",
+      "is_active": true
+    }
+  },
+  {
+    "model": "nomina.arl",
+    "pk": 6,
+    "fields": {
+      "codigo": "ARL-81",
+      "nombre": "AXA Colpatria Seguros - Administradora de Riesgos Laborales",
+      "nombre_corto": "AXA Colpatria ARL",
+      "codigo_pila": "14-81",
+      "nit": "800247954-1",
+      "tipo": "PRIVADA",
+      "is_active": true
+    }
+  },
+  {
+    "model": "nomina.arl",
+    "pk": 7,
+    "fields": {
+      "codigo": "ARL-21",
+      "nombre": "Compañía de Seguros Bolívar S.A. - ARL",
+      "nombre_corto": "Seguros Bolívar ARL",
+      "codigo_pila": "14-21",
+      "nit": "860002184-6",
+      "tipo": "PRIVADA",
+      "is_active": true
+    }
+  }
+]

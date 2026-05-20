@@ -1,0 +1,19 @@
+GESPRECON - Cuenta Desactivada
+
+Hola {{ nombre_completo }},
+
+Te informamos que tu cuenta en {{ empresa }} ha sido desactivada.
+
+DETALLES:
+- Desactivada por: {{ admin_desactivador }}
+- Fecha: {{ fecha_desactivacion|date:"d/m/Y H:i" }}
+{% if motivo %}- Motivo: {{ motivo }}{% endif %}
+
+IMPORTANTE:
+Ya no podrás acceder al sistema hasta que un administrador reactive tu cuenta.
+
+Si crees que esto es un error o necesitas más información, contacta a soporte: {{ soporte_email }}
+
+---
+Equipo de GESPRECON
+Este es un mensaje automático, por favor no respondas a este correo.

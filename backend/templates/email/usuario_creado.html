@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bienvenido a GESPRECON</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333333;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 600;
+        }
+        .header p {
+            margin: 10px 0 0;
+            opacity: 0.9;
+            font-size: 16px;
+        }
+        .content {
+            padding: 40px 30px;
+        }
+        .welcome-message {
+            background-color: #f8fafc;
+            border-left: 4px solid #3b82f6;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 6px 6px 0;
+        }
+        .credentials-box {
+            background-color: #fef3c7;
+            border: 2px solid #f59e0b;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .credentials-box h3 {
+            margin: 0 0 15px;
+            color: #92400e;
+            font-size: 18px;
+        }
+        .credential-item {
+            background-color: white;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border: 1px solid #e5e7eb;
+        }
+        .credential-label {
+            font-weight: 600;
+            color: #374151;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .credential-value {
+            font-size: 16px;
+            color: #111827;
+            font-family: 'Courier New', monospace;
+            background-color: #f3f4f6;
+            padding: 8px 12px;
+            border-radius: 4px;
+            margin-top: 5px;
+            word-break: break-all;
+        }
+        .login-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            color: white;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 16px;
+            text-align: center;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+        }
+        .login-button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+        .instructions {
+            background-color: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 8px;
+        }
+        .instructions h4 {
+            margin: 0 0 15px;
+            color: #065f46;
+            font-size: 16px;
+        }
+        .instructions ol {
+            margin: 0;
+            padding-left: 20px;
+        }
+        .instructions li {
+            margin: 8px 0;
+            color: #047857;
+        }
+        .warning-box {
+            background-color: #fef2f2;
+            border: 1px solid #fca5a5;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        .warning-box strong {
+            color: #dc2626;
+        }
+        .footer {
+            background-color: #f9fafb;
+            padding: 30px 20px;
+            text-align: center;
+            border-top: 1px solid #e5e7eb;
+            font-size: 14px;
+            color: #6b7280;
+        }
+        .footer p {
+            margin: 5px 0;
+        }
+        .company-info {
+            background-color: #f3f4f6;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        .company-info strong {
+            color: #374151;
+        }
+        @media only screen and (max-width: 600px) {
+            .container {
+                margin: 10px;
+                border-radius: 0;
+            }
+            .header, .content {
+                padding: 20px 15px;
+            }
+            .credentials-box, .instructions {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>¡Bienvenido a GESPRECON!</h1>
+            <p>Sistema de Gestión Presupuestal</p>
+        </div>
+        
+        <div class="content">
+            <div class="welcome-message">
+                <h2 style="margin: 0 0 10px; color: #1e40af;">Hola {{ nombre_completo }}</h2>
+                <p style="margin: 0; font-size: 16px;">
+                    Tu cuenta en GESPRECON ha sido creada exitosamente por {{ admin_creador }}.
+                    Ya puedes acceder al sistema de gestión presupuestal.
+                </p>
+            </div>
+
+            {% if empresa != "Sistema GESPRECON" %}
+            <div class="company-info">
+                <strong>Empresa:</strong> {{ empresa }}<br>
+                <strong>Fecha de creación:</strong> {{ fecha_creacion|date:"d/m/Y H:i" }}
+            </div>
+            {% endif %}
+
+            <div class="credentials-box">
+                <h3>🔐 Tus credenciales de acceso</h3>
+                <div class="credential-item">
+                    <div class="credential-label">Usuario (Email)</div>
+                    <div class="credential-value">{{ usuario.email }}</div>
+                </div>
+                <div class="credential-item">
+                    <div class="credential-label">Contraseña Temporal</div>
+                    <div class="credential-value">{{ password_temporal }}</div>
+                </div>
+            </div>
+
+            <div style="text-align: center;">
+                <a href="{{ login_url }}" class="login-button">
+                    🚀 Acceder a GESPRECON
+                </a>
+            </div>
+
+            <div class="instructions">
+                <h4>📋 Instrucciones para tu primer acceso:</h4>
+                <ol>
+                    <li>Haz clic en el botón "Acceder a GESPRECON" o copia este enlace: <strong>{{ login_url }}</strong></li>
+                    <li>Ingresa tu email: <strong>{{ usuario.email }}</strong></li>
+                    <li>Usa la contraseña temporal proporcionada arriba</li>
+                    <li><strong>El sistema te pedirá cambiar tu contraseña</strong> en el primer acceso</li>
+                    <li>Una vez cambiada la contraseña, podrás usar el sistema normalmente</li>
+                </ol>
+            </div>
+
+            <div class="warning-box">
+                <strong>⚠️ IMPORTANTE:</strong> Esta contraseña temporal expira en <strong>72 horas ({{ expiracion|date:"d/m/Y H:i" }})</strong>.<br>
+                Debes activar tu cuenta antes de esta fecha. La contraseña debe ser cambiada en tu primer acceso por seguridad. 
+                No compartas estas credenciales con nadie más.
+            </div>
+
+            {% if usuario.rol %}
+            <div class="company-info">
+                <strong>🎯 Tu rol en el sistema:</strong> {{ usuario.rol.nombre }}<br>
+                {% if usuario.rol.descripcion %}
+                <strong>Descripción:</strong> {{ usuario.rol.descripcion }}
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+        
+        <div class="footer">
+            <p><strong>GESPRECON</strong> - Sistema de Gestión Presupuestal</p>
+            <p>Para empresas de servicios públicos colombianos</p>
+            <p style="margin-top: 15px; font-size: 12px;">
+                Si tienes problemas para acceder, contacta al administrador del sistema<br>
+                o envía un email a: <a href="mailto:{{ soporte_email }}" style="color: #3b82f6;">{{ soporte_email }}</a>
+            </p>
+            <p style="margin-top: 15px; font-size: 12px; color: #9ca3af;">
+                Este email fue enviado automáticamente. Por favor no respondas a este mensaje.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

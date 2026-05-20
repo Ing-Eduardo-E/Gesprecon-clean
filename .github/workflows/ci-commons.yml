@@ -1,0 +1,69 @@
+name: CI — gesprecon-commons
+
+on:
+  push:
+    branches: [master, main, develop, nomina]
+    paths:
+      - 'shared/gesprecon_commons/**'
+      - 'pyproject.toml'
+      - 'uv.lock'
+      - '.python-version'
+      - '.github/workflows/ci-commons.yml'
+  pull_request:
+    paths:
+      - 'shared/gesprecon_commons/**'
+      - 'pyproject.toml'
+      - 'uv.lock'
+      - '.python-version'
+      - '.github/workflows/ci-commons.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ci-commons-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Lint + Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v3
+        with:
+          enable-cache: true
+          cache-dependency-glob: |
+            pyproject.toml
+            uv.lock
+            shared/gesprecon_commons/pyproject.toml
+
+      - name: Install Python 3.11
+        run: uv python install 3.11
+
+      - name: Sync workspace (commons + dev)
+        run: uv sync --all-packages --no-progress
+
+      - name: Lint (ruff)
+        run: uv run ruff check shared/gesprecon_commons
+
+      - name: Format check (ruff)
+        run: uv run ruff format --check shared/gesprecon_commons
+
+      - name: Tests
+        run: |
+          uv run pytest shared/gesprecon_commons/tests \
+            --cov=gesprecon_commons \
+            --cov-report=term \
+            --cov-report=xml:coverage-commons.xml \
+            --cov-fail-under=85
+
+      - name: Upload coverage
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-commons
+          path: coverage-commons.xml
+          retention-days: 14

@@ -1,0 +1,24 @@
+/* Estilos personalizados para ProgressBar */
+.progress-bar-fill {
+  --progress-percentage: 0%;
+  width: var(--progress-percentage);
+  transition: width 0.3s ease-in-out;
+}
+
+/* Alternativa para casos donde CSS variables no estén disponibles */
+.progress-bar-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-bar-container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: var(--progress-percentage, 0%);
+  background-color: inherit;
+  border-radius: inherit;
+  transition: width 0.3s ease-in-out;
+}

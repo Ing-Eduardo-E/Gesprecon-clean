@@ -1,0 +1,290 @@
+{% extends "base/base_document.html" %}
+
+{% block title %}Acta de Suspensión - Contrato {{ contrato.numero }}{% endblock %}
+
+{% block document_title %}ACTA DE SUSPENSIÓN<br>CONTRATO No. {{ contrato.numero }}{% endblock %}
+
+{% block content %}
+<!-- INFORMACIÓN DEL ACTA -->
+<div class="clausula">
+    <div class="info-block">
+        <table style="border: none;">
+            <tr>
+                <td style="width: 35%; border: none; font-weight: bold;">Acta de Suspensión No:</td>
+                <td style="border: none;">{{ acta.numero_acta }}</td>
+            </tr>
+            <tr>
+                <td style="border: none; font-weight: bold;">Fecha del Acta:</td>
+                <td style="border: none;">{{ acta.fecha_acta|fecha_larga }}</td>
+            </tr>
+            <tr>
+                <td style="border: none; font-weight: bold;">Lugar:</td>
+                <td style="border: none;">{{ acta.lugar_suscripcion }}</td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<!-- 1. PARTES INTERVINIENTES -->
+<div class="clausula">
+    <div class="clausula-titulo">1. PARTES INTERVINIENTES</div>
+    <div class="clausula-contenido">
+        <p>
+            En {{ acta.lugar_suscripcion }}, siendo las {{ acta.hora_suscripcion }}, se reunieron:
+        </p>
+
+        <h3>Por parte de EL CONTRATANTE:</h3>
+        <ul>
+            <li>
+                <strong>{{ responsables.ordenador_gasto.nombre|upper }}</strong><br>
+                {{ responsables.ordenador_gasto.cargo }}<br>
+                {{ responsables.ordenador_gasto.tipo_identificacion }}: {{ responsables.ordenador_gasto.identificacion }}
+            </li>
+            {% if supervisor %}
+            <li>
+                <strong>{{ supervisor.nombre_completo|upper }}</strong><br>
+                {{ supervisor.cargo }} - Supervisor del Contrato<br>
+                {{ supervisor.tipo_identificacion }}: {{ supervisor.identificacion }}
+            </li>
+            {% endif %}
+        </ul>
+
+        <h3>Por parte de EL CONTRATISTA:</h3>
+        <ul>
+            <li>
+                <strong>{{ contratista.nombre_completo|upper }}</strong><br>
+                {{ contratista.tipo_identificacion }}: {{ contratista.identificacion }}<br>
+                Dirección: {{ contratista.direccion }}<br>
+                Teléfono: {{ contratista.telefono }} | Email: {{ contratista.email }}
+            </li>
+        </ul>
+    </div>
+</div>
+
+<!-- 2. INFORMACIÓN DEL CONTRATO -->
+<div class="clausula">
+    <div class="clausula-titulo">2. INFORMACIÓN DEL CONTRATO</div>
+    <div class="clausula-contenido">
+        <table>
+            <tr>
+                <td style="width: 35%; font-weight: bold;">Número de Contrato:</td>
+                <td>{{ contrato.numero }}</td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Objeto del Contrato:</td>
+                <td>{{ contrato.objeto }}</td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Valor Total:</td>
+                <td><strong>{{ contrato.valor_total|moneda }}</strong></td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Plazo Original:</td>
+                <td>{{ contrato.plazo_dias }} días calendario</td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Fecha de Inicio:</td>
+                <td>{{ contrato.fecha_inicio|fecha_larga }}</td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Fecha de Terminación (pactada):</td>
+                <td>{{ contrato.fecha_terminacion|fecha_larga }}</td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<!-- 3. ESTADO DE EJECUCIÓN AL MOMENTO DE LA SUSPENSIÓN -->
+<div class="clausula">
+    <div class="clausula-titulo">3. ESTADO DE EJECUCIÓN AL MOMENTO DE LA SUSPENSIÓN</div>
+    <div class="clausula-contenido">
+        <table>
+            <tr>
+                <td style="width: 40%; font-weight: bold;">Porcentaje de Avance Físico:</td>
+                <td><strong>{{ acta.avance_fisico | default('__') }}%</strong></td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Porcentaje de Avance Financiero:</td>
+                <td><strong>{{ acta.avance_financiero | default('__') }}%</strong></td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Valor Ejecutado a la fecha:</td>
+                <td>{{ acta.valor_ejecutado | moneda if acta.valor_ejecutado else '______________' }}</td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Valor Pendiente de Ejecutar:</td>
+                <td>{{ acta.valor_pendiente | moneda if acta.valor_pendiente else '______________' }}</td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Días Transcurridos:</td>
+                <td>{{ acta.dias_transcurridos | default('__') }} días calendario</td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Días Pendientes (antes de suspensión):</td>
+                <td>{{ acta.dias_pendientes | default('__') }} días calendario</td>
+            </tr>
+        </table>
+
+        {% if acta.descripcion_avance %}
+        <p style="margin-top: 10px;"><strong>Descripción del estado de avance:</strong></p>
+        <p>{{ acta.descripcion_avance }}</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- 4. CAUSALES DE SUSPENSIÓN -->
+<div class="clausula">
+    <div class="clausula-titulo">4. CAUSALES DE SUSPENSIÓN</div>
+    <div class="clausula-contenido">
+        <p>
+            La suspensión del contrato se produce por las siguientes causas, las cuales son ajenas a la
+            voluntad de las partes y constituyen circunstancias de fuerza mayor o caso fortuito, o causas
+            imputables a EL CONTRATANTE:
+        </p>
+
+        {% if acta.causales_suspension %}
+        <ol>
+            {% for causal in acta.causales_suspension %}
+            <li>{{ causal }}</li>
+            {% endfor %}
+        </ol>
+        {% else %}
+        <p>{{ acta.motivo_suspension }}</p>
+        {% endif %}
+
+        {% if acta.documentos_soporte %}
+        <p style="margin-top: 10px;"><strong>Documentos soporte de la suspensión:</strong></p>
+        <ul>
+            {% for doc in acta.documentos_soporte %}
+            <li>{{ doc }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </div>
+</div>
+
+<!-- 5. TÉRMINOS DE LA SUSPENSIÓN -->
+<div class="clausula">
+    <div class="clausula-titulo">5. TÉRMINOS DE LA SUSPENSIÓN</div>
+    <div class="clausula-contenido">
+        <div class="info-block">
+            <table style="border: none;">
+                <tr>
+                    <td style="width: 40%; border: none; font-weight: bold;">Fecha de inicio de la suspensión:</td>
+                    <td style="border: none;"><strong>{{ acta.fecha_inicio_suspension|fecha_larga }}</strong></td>
+                </tr>
+                <tr>
+                    <td style="border: none; font-weight: bold;">Duración estimada de la suspensión:</td>
+                    <td style="border: none;">{{ acta.dias_suspension | default('Hasta que cesen las causas') }} días calendario</td>
+                </tr>
+                <tr>
+                    <td style="border: none; font-weight: bold;">Nueva fecha de terminación estimada:</td>
+                    <td style="border: none;"><strong>{{ acta.nueva_fecha_terminacion|fecha_larga if acta.nueva_fecha_terminacion else 'Se determinará al momento del reinicio' }}</strong></td>
+                </tr>
+            </table>
+        </div>
+
+        <p style="margin-top: 10px;">
+            El plazo del contrato se interrumpe durante el período de suspensión, no computándose los días
+            de suspensión dentro del plazo contractual. El contrato se reanudará mediante la suscripción
+            del acta de reinicio correspondiente una vez cesen las causas que originaron la suspensión.
+        </p>
+
+        <p style="margin-top: 8px;">
+            <strong>Nota:</strong> Las prórrogas producidas por suspensiones son acumulables y no requieren
+            adición en valor. La suspensión no exime a EL CONTRATISTA de mantener vigentes las garantías
+            constituidas.
+        </p>
+    </div>
+</div>
+
+<!-- 6. EFECTOS Y COMPROMISOS DURANTE LA SUSPENSIÓN -->
+<div class="clausula">
+    <div class="clausula-titulo">6. EFECTOS Y COMPROMISOS DURANTE LA SUSPENSIÓN</div>
+    <div class="clausula-contenido">
+        <p>Durante el período de suspensión las partes acuerdan:</p>
+        <ol>
+            <li>El pago de actividades o productos ya entregados y recibidos a satisfacción, si aplica, continuará
+                su trámite normal.</li>
+            <li>EL CONTRATISTA mantendrá vigentes todas las pólizas y garantías constituidas.</li>
+            <li>Los materiales, equipos u obras parcialmente ejecutadas serán custodiados por EL CONTRATISTA
+                hasta el reinicio del contrato.</li>
+            <li>Las partes se notificarán mutuamente en cuanto cesen las causas de la suspensión, con al menos
+                cinco (5) días hábiles de anticipación al reinicio.</li>
+            {% if acta.compromisos_especiales %}
+            {% for compromiso in acta.compromisos_especiales %}
+            <li>{{ compromiso }}</li>
+            {% endfor %}
+            {% endif %}
+        </ol>
+    </div>
+</div>
+
+<!-- 7. OBSERVACIONES -->
+<div class="clausula">
+    <div class="clausula-titulo">7. OBSERVACIONES</div>
+    <div class="clausula-contenido">
+        {% if acta.observaciones %}
+        {{ acta.observaciones }}
+        {% else %}
+        <p>Sin observaciones adicionales.</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- 8. CONSTANCIAS FINALES -->
+<div class="clausula">
+    <div class="clausula-titulo">8. CONSTANCIAS FINALES</div>
+    <div class="clausula-contenido">
+        <p>
+            En constancia de lo anterior, las partes suscriben la presente acta de suspensión en
+            {{ acta.lugar_suscripcion }}, el {{ acta.fecha_acta|fecha_larga }}, en tres (3) ejemplares
+            del mismo tenor y valor.
+        </p>
+    </div>
+</div>
+
+<!-- Metadatos -->
+<div class="metadata">
+    <strong>Información del Acta:</strong><br>
+    Acta de Suspensión No. {{ acta.numero_acta }} - Contrato {{ contrato.numero }}<br>
+    Generada automáticamente por GESPRECON el {{ metadata.fecha_generacion|fecha }}<br>
+    Estado del Contrato: {{ contrato.estado_display }} | Vigencia {{ metadata.vigencia }}
+</div>
+
+{% endblock %}
+
+{% block firmas %}
+<div class="page-break"></div>
+<div class="firmas no-break">
+    <h2 class="text-center" style="margin-bottom: 80px;">FIRMAS DEL ACTA DE SUSPENSIÓN</h2>
+
+    <div class="firma-bloque">
+        <div class="firma-linea">
+            <div class="firma-nombre">{{ responsables.ordenador_gasto.nombre|upper }}</div>
+            <div class="firma-cargo">{{ responsables.ordenador_gasto.cargo }}</div>
+            <div class="firma-cargo">{{ responsables.ordenador_gasto.tipo_identificacion }}: {{ responsables.ordenador_gasto.identificacion }}</div>
+            <div class="firma-cargo" style="margin-top: 10px;"><strong>EL CONTRATANTE</strong></div>
+        </div>
+    </div>
+
+    <div class="firma-bloque" style="float: right;">
+        <div class="firma-linea">
+            <div class="firma-nombre">{{ contratista.nombre_completo|upper }}</div>
+            <div class="firma-cargo">{{ contratista.tipo_identificacion }}: {{ contratista.identificacion }}</div>
+            <div class="firma-cargo" style="margin-top: 10px;"><strong>EL CONTRATISTA</strong></div>
+        </div>
+    </div>
+
+    {% if supervisor %}
+    <div style="clear: both; margin-top: 100px; text-align: center;">
+        <div class="firma-linea" style="width: 50%; margin: 0 auto;">
+            <div class="firma-nombre">{{ supervisor.nombre_completo|upper }}</div>
+            <div class="firma-cargo">{{ supervisor.cargo }}</div>
+            <div class="firma-cargo">{{ supervisor.tipo_identificacion }}: {{ supervisor.identificacion }}</div>
+            <div class="firma-cargo" style="margin-top: 10px;"><strong>SUPERVISOR DEL CONTRATO</strong></div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

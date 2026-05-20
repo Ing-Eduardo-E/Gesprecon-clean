@@ -1,0 +1,97 @@
+/**
+ * Estilos del Dashboard de Contabilidad Pública
+ * Usa variables CSS definidas por ContabilidadThemeContext
+ */
+
+/* ── Wrapper principal ────────────────────────────────────── */
+.cont-dashboard-wrapper {
+  color: var(--cont-text);
+}
+
+/* ── Header ───────────────────────────────────────────────── */
+.cont-module-badge {
+  color: var(--cont-primary);
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+.cont-module-dot {
+  background-color: var(--cont-primary);
+}
+
+.cont-dashboard-title {
+  color: var(--cont-textActive);
+}
+
+.cont-dashboard-subtitle {
+  color: var(--cont-textMuted);
+}
+
+/* ── KPI Cards ────────────────────────────────────────────── */
+.cont-kpi-card {
+  background-color: var(--cont-sidebar);
+  border-color: var(--cont-border);
+}
+
+.cont-kpi-label {
+  color: var(--cont-textMuted);
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+.cont-kpi-sub {
+  color: var(--cont-textMuted);
+  font-size: 0.75rem;
+}
+
+/* ── Quick Links ──────────────────────────────────────────── */
+.cont-quick-link {
+  background-color: var(--cont-sidebar);
+  border-color: var(--cont-border);
+}
+
+.cont-quick-link-label {
+  color: var(--cont-sidebarTextActive);
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+.cont-quick-link-desc {
+  color: var(--cont-textMuted);
+  font-size: 0.75rem;
+}
+
+/* ── Sección acceso rápido ────────────────────────────────── */
+.cont-section-label {
+  color: var(--cont-textMuted);
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+/* ── Marco Normativo ──────────────────────────────────────── */
+.cont-normativo-section {
+  background-color: rgba(37, 99, 235, 0.05);
+  border-color: var(--cont-borderLight);
+}
+
+.cont-normativo-title {
+  color: var(--cont-primary);
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+.cont-normativo-text {
+  color: var(--cont-textMuted);
+}
+
+.cont-normativo-item-title {
+  color: var(--cont-sidebarText);
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}

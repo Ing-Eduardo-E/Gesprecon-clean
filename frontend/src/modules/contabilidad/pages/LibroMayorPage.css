@@ -1,0 +1,187 @@
+/**
+ * LibroMayorPage.css
+ * Estilos del Libro Mayor — usa variables del tema cont-*
+ */
+
+.lm-page {
+  padding: 1.5rem;
+  color: var(--cont-text, #e5e5e5);
+}
+
+/* ── Header ─────────────────────────────────────────────────── */
+.lm-badge {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--cont-secondary, #60A5FA);
+}
+
+.lm-badge-dot {
+  display: inline-block;
+  height: 12px;
+  width: 12px;
+  border-radius: 50%;
+  background-color: var(--cont-secondary, #60A5FA);
+}
+
+.lm-title {
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--cont-textActive, #ffffff);
+}
+
+.lm-subtitle {
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+  color: var(--cont-textMuted, #6b7280);
+}
+
+.lm-btn-back {
+  font-size: 0.75rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid var(--cont-border, #2a2a2a);
+  color: var(--cont-textMuted, #6b7280);
+  background: transparent;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+.lm-btn-back:hover {
+  color: var(--cont-textActive, #fff);
+  border-color: var(--cont-secondary, #60A5FA);
+}
+
+/* ── Filtros ─────────────────────────────────────────────────── */
+.lm-filter-bar {
+  background-color: var(--cont-sidebar, #141414);
+  border: 1px solid var(--cont-border, #2a2a2a);
+  border-radius: 8px;
+  padding: 1rem;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-end;
+}
+
+.lm-filter-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cont-textMuted, #6b7280);
+  margin-bottom: 6px;
+}
+
+.lm-select {
+  font-size: 0.8125rem;
+  border-radius: 4px;
+  padding: 4px 10px;
+  background-color: var(--cont-bg, #0F0F0F);
+  border: 1px solid var(--cont-border, #2a2a2a);
+  color: var(--cont-text, #e5e5e5);
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.lm-select:focus {
+  border-color: var(--cont-secondary, #60A5FA);
+}
+
+.lm-period-info {
+  font-size: 0.75rem;
+  color: var(--cont-textMuted, #6b7280);
+  margin-left: auto;
+}
+
+.lm-period-val {
+  color: var(--cont-secondary, #60A5FA);
+}
+
+/* ── Tabla ───────────────────────────────────────────────────── */
+.lm-table-wrapper {
+  background-color: var(--cont-sidebar, #141414);
+  border: 1px solid var(--cont-border, #2a2a2a);
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.lm-thead-row {
+  background-color: rgba(96, 165, 250, 0.05);
+}
+
+.lm-th {
+  padding: 0.75rem;
+  text-align: left;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--cont-textMuted, #6b7280);
+  white-space: nowrap;
+}
+
+.lm-th-right {
+  text-align: right;
+}
+
+.lm-row {
+  border-top: 1px solid var(--cont-border, #2a2a2a);
+  transition: background-color 0.1s;
+}
+.lm-row:hover {
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.lm-totals-row {
+  border-top: 1px solid var(--cont-border, #2a2a2a);
+  background-color: rgba(96, 165, 250, 0.05);
+}
+
+/* ── Celdas ──────────────────────────────────────────────────── */
+.lm-td       { padding: 0.5rem 0.75rem; font-size: 0.75rem; }
+.lm-td-right { text-align: right; }
+
+.lm-text-cod    { font-family: ui-monospace, SFMono-Regular, monospace; font-weight: 700; color: var(--cont-secondary, #60A5FA); }
+.lm-text-name   { color: var(--cont-text, #e5e5e5); }
+.lm-text-deb    { font-family: ui-monospace, SFMono-Regular, monospace; color: var(--cont-secondary, #60A5FA); }
+.lm-text-cred   { font-family: ui-monospace, SFMono-Regular, monospace; color: var(--cont-primary, #A78BFA); }
+.lm-text-final-d { font-family: ui-monospace, SFMono-Regular, monospace; font-weight: 700; color: var(--cont-success, #4ADE80); }
+.lm-text-final-c { font-family: ui-monospace, SFMono-Regular, monospace; font-weight: 700; color: var(--cont-warning, #F59E0B); }
+.lm-text-muted   { color: var(--cont-textMuted, #6b7280); }
+
+.lm-badge-conciliado {
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: rgba(74, 222, 128, 0.1);
+  color: var(--cont-success, #4ADE80);
+}
+.lm-badge-pendiente {
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: rgba(107, 114, 128, 0.2);
+  color: var(--cont-textMuted, #6b7280);
+}
+
+.lm-totals-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--cont-textActive, #fff);
+}
+
+/* ── Empty / Spinner ─────────────────────────────────────────── */
+.lm-empty {
+  padding: 2.5rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--cont-textMuted, #6b7280);
+}
+
+.lm-spinner {
+  border-color: var(--cont-secondary, #60A5FA);
+  border-right-color: transparent;
+}

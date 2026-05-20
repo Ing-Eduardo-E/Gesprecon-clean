@@ -1,0 +1,49 @@
+¡BIENVENIDO A GESPRECON!
+=========================
+
+Hola {{ usuario.first_name }},
+
+Te damos la bienvenida a GESPRECON - Sistema de Gestión Presupuestal y Contratación.
+
+El administrador {{ admin_creador.get_full_name }} de la empresa {{ usuario.empresa.nombre }} ha creado tu cuenta de usuario.
+
+INFORMACIÓN DE TU CUENTA:
+- Email: {{ usuario.email }}
+- Rol asignado: {{ usuario.rol.nombre }}
+- Empresa: {{ usuario.empresa.nombre }}
+- Fecha de creación: {{ usuario.created_at|date:"d/m/Y H:i" }}
+
+CREDENCIALES DE ACCESO:
+========================
+Usuario (Email): {{ usuario.email }}
+Contraseña Temporal: {{ password_temporal }}
+
+⏰ IMPORTANTE: Esta contraseña temporal expira en 72 horas ({{ expiracion|date:"d/m/Y H:i" }}).
+Debes activar tu cuenta antes de esta fecha.
+
+INSTRUCCIONES PARA ACTIVAR TU CUENTA:
+=====================================
+1. Accede al sistema usando el siguiente enlace: {{ login_url }}
+2. Inicia sesión con tu email y la contraseña temporal proporcionada
+3. Cambia tu contraseña por una nueva y segura
+4. Completa tu perfil con tu información personal
+5. ¡Comienza a usar GESPRECON!
+
+⚠️  IMPORTANTE PARA TU SEGURIDAD:
+- Esta contraseña es temporal y debe cambiarse en el primer acceso
+- No compartas estas credenciales con nadie
+- Si no fuiste tú quien solicitó esta cuenta, contacta inmediatamente al administrador
+- Si tienes problemas para acceder, contacta al soporte técnico
+
+¿NECESITAS AYUDA?
+=================
+Si tienes alguna duda o problema para acceder, puedes:
+- Contactar al administrador: {{ admin_creador.email }}
+- Escribir al soporte técnico de GESPRECON
+- Revisar la documentación del sistema
+
+---
+GESPRECON - Sistema de Gestión Presupuestal y Contratación
+{{ usuario.empresa.nombre }}
+
+Este email fue enviado automáticamente por el sistema. No responder a este correo.

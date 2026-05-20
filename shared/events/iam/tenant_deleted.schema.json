@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gesprecon.example/events/iam/tenant_deleted.v1.schema.json",
+  "title": "iam.tenant.deleted.v1",
+  "description": "Emitido cuando iam-service marca un tenant como eliminado (soft-delete). Producer: iam-service.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["tenant_id", "schema_name", "deleted_at"],
+  "properties": {
+    "tenant_id":   { "type": "string", "format": "uuid" },
+    "schema_name": { "type": "string", "minLength": 1, "maxLength": 63 },
+    "deleted_at":  { "type": "string", "format": "date-time" }
+  }
+}

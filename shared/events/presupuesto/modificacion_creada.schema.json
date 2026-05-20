@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gesprecon.example/events/presupuesto/modificacion_creada.v1.schema.json",
+  "title": "presupuesto.modificacion.creada.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["modificacion_id", "tipo", "valor", "fecha", "tenant_id"],
+  "properties": {
+    "modificacion_id":  { "type": "string", "format": "uuid" },
+    "tipo":             { "type": "string", "enum": ["ADICION", "REDUCCION", "TRASLADO"] },
+    "valor":            { "type": "string", "pattern": "^-?\\d+\\.\\d{2}$" },
+    "fecha":            { "type": "string", "format": "date" },
+    "rubro_origen_id":  { "type": ["string", "null"], "format": "uuid" },
+    "rubro_destino_id": { "type": ["string", "null"], "format": "uuid" },
+    "tenant_id":        { "type": "string", "format": "uuid" }
+  }
+}

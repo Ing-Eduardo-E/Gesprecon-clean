@@ -1,0 +1,65 @@
+===============================================
+BIENVENIDO A GESPRECON
+Sistema de Gestión Presupuestal
+===============================================
+
+Hola {{ nombre_completo }},
+
+Tu cuenta en GESPRECON ha sido creada exitosamente por {{ admin_creador }}.
+Ya puedes acceder al sistema de gestión presupuestal.
+
+{% if empresa != "Sistema GESPRECON" %}
+EMPRESA: {{ empresa }}
+{% endif %}
+FECHA DE CREACIÓN: {{ fecha_creacion|date:"d/m/Y H:i" }}
+
+-----------------------------------------------
+CREDENCIALES DE ACCESO
+-----------------------------------------------
+
+Usuario (Email): {{ usuario.email }}
+Contraseña Temporal: {{ password_temporal }}
+
+-----------------------------------------------
+INSTRUCCIONES PARA TU PRIMER ACCESO
+-----------------------------------------------
+
+1. Ve a la página de login: {{ login_url }}
+
+2. Ingresa tu email: {{ usuario.email }}
+
+3. Usa la contraseña temporal proporcionada arriba
+
+4. EL SISTEMA TE PEDIRÁ CAMBIAR TU CONTRASEÑA en el primer acceso
+
+5. Una vez cambiada la contraseña, podrás usar el sistema normalmente
+
+{% if usuario.rol %}
+-----------------------------------------------
+TU ROL EN EL SISTEMA
+-----------------------------------------------
+
+Rol: {{ usuario.rol.nombre }}
+{% if usuario.rol.descripcion %}Descripción: {{ usuario.rol.descripcion }}{% endif %}
+{% endif %}
+
+-----------------------------------------------
+IMPORTANTE
+-----------------------------------------------
+
+⚠️  Esta contraseña temporal expira en 72 horas ({{ expiracion|date:"d/m/Y H:i" }}).
+⚠️  Debes activar tu cuenta antes de esta fecha.
+⚠️  La contraseña debe ser cambiada en tu primer acceso por seguridad.
+⚠️  No compartas estas credenciales con nadie más.
+⚠️  Si tienes problemas para acceder, contacta al administrador del sistema.
+
+-----------------------------------------------
+SOPORTE
+-----------------------------------------------
+
+Si necesitas ayuda, contacta a: {{ soporte_email }}
+
+GESPRECON - Sistema de Gestión Presupuestal
+Para empresas de servicios públicos colombianos
+
+Este email fue enviado automáticamente. Por favor no respondas a este mensaje.

@@ -1,0 +1,385 @@
+{% extends "base/base_document.html" %}
+
+{% block title %}Acta de Liquidación - Contrato {{ contrato.numero }}{% endblock %}
+
+{% block document_title %}ACTA DE LIQUIDACIÓN<br>CONTRATO No. {{ contrato.numero }}{% endblock %}
+
+{% block content %}
+<!-- INFORMACIÓN DEL ACTA -->
+<div class="clausula">
+    <div class="info-block">
+        <table style="border: none;">
+            <tr>
+                <td style="width: 30%; border: none; font-weight: bold;">Acta de Liquidación No:</td>
+                <td style="border: none;">{{ acta.numero_acta }}</td>
+            </tr>
+            <tr>
+                <td style="border: none; font-weight: bold;">Fecha del Acta:</td>
+                <td style="border: none;">{{ acta.fecha_acta|fecha_larga }}</td>
+            </tr>
+            <tr>
+                <td style="border: none; font-weight: bold;">Lugar:</td>
+                <td style="border: none;">{{ acta.lugar_suscripcion }}</td>
+            </tr>
+            <tr>
+                <td style="border: none; font-weight: bold;">Tipo de Liquidación:</td>
+                <td style="border: none;">{{ acta.tipo_liquidacion|default('BILATERAL') }}</td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<!-- 1. ANTECEDENTES DEL CONTRATO -->
+<div class="clausula">
+    <div class="clausula-titulo">1. ANTECEDENTES DEL CONTRATO</div>
+    <div class="clausula-contenido">
+        <table>
+            <tr>
+                <td style="width: 35%; font-weight: bold;">Número de Contrato:</td>
+                <td>{{ contrato.numero }}</td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Objeto del Contrato:</td>
+                <td>{{ contrato.objeto }}</td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Fecha de Suscripción:</td>
+                <td>{{ contrato.fecha_suscripcion|fecha_larga }}</td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Fecha de Inicio:</td>
+                <td>{{ contrato.fecha_inicio|fecha_larga }}</td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Fecha de Terminación:</td>
+                <td>{{ contrato.fecha_terminacion|fecha_larga }}</td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Plazo de Ejecución:</td>
+                <td>{{ contrato.plazo_dias }} días calendario ({{ contrato.plazo_meses }} meses)</td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Modalidad de Selección:</td>
+                <td>{{ contrato.modalidad_seleccion_display }}</td>
+            </tr>
+        </table>
+
+        <h3 style="margin-top: 15px;">Partes del Contrato:</h3>
+        <table>
+            <tr>
+                <td style="width: 35%; font-weight: bold;">Contratante:</td>
+                <td>
+                    <strong>{{ empresa.razon_social }}</strong><br>
+                    NIT: {{ empresa.nit }}<br>
+                    Representado por: {{ responsables.ordenador_gasto.nombre }} —
+                    {{ responsables.ordenador_gasto.cargo }}
+                </td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Contratista:</td>
+                <td>
+                    <strong>{{ contratista.nombre_completo }}</strong><br>
+                    {{ contratista.tipo_identificacion }}: {{ contratista.identificacion }}<br>
+                    {% if contratista.telefono %}Tel: {{ contratista.telefono }} {% endif %}
+                    {% if contratista.email %}| Email: {{ contratista.email }}{% endif %}
+                </td>
+            </tr>
+            {% if supervisor %}
+            <tr>
+                <td style="font-weight: bold;">Supervisor:</td>
+                <td>
+                    <strong>{{ supervisor.nombre_completo }}</strong> — {{ supervisor.cargo }}
+                </td>
+            </tr>
+            {% endif %}
+        </table>
+    </div>
+</div>
+
+<!-- 2. EJECUCIÓN DEL CONTRATO -->
+<div class="clausula">
+    <div class="clausula-titulo">2. EJECUCIÓN DEL CONTRATO</div>
+    <div class="clausula-contenido">
+        {% if acta.descripcion_ejecucion %}
+        <p>{{ acta.descripcion_ejecucion }}</p>
+        {% else %}
+        <p>
+            EL CONTRATISTA ejecutó el objeto del contrato en el plazo pactado y de conformidad con
+            las obligaciones establecidas en el contrato. La supervisión del contrato verificó el
+            cumplimiento de las actividades y la calidad de los servicios prestados.
+        </p>
+        {% endif %}
+
+        {% if acta.actividades_ejecutadas %}
+        <h3>Actividades ejecutadas:</h3>
+        <ol>
+            {% for actividad in acta.actividades_ejecutadas %}
+            <li>{{ actividad }}</li>
+            {% endfor %}
+        </ol>
+        {% endif %}
+    </div>
+</div>
+
+<!-- 3. BALANCE FINANCIERO -->
+<div class="clausula">
+    <div class="clausula-titulo">3. BALANCE FINANCIERO DEL CONTRATO</div>
+    <div class="clausula-contenido">
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 55%;">Concepto</th>
+                    <th style="width: 25%; text-align: right;">Valor</th>
+                    <th style="width: 20%;">Observación</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Valor inicial del contrato</td>
+                    <td style="text-align: right;">{{ contrato.valor_total|moneda }}</td>
+                    <td></td>
+                </tr>
+                {% if contrato.valor_adiciones > 0 %}
+                <tr>
+                    <td>Adiciones al contrato</td>
+                    <td style="text-align: right;">{{ contrato.valor_adiciones|moneda }}</td>
+                    <td>Aprobadas mediante acto administrativo</td>
+                </tr>
+                {% endif %}
+                <tr style="font-weight: bold; background-color: #e9e9e9;">
+                    <td>Valor total del contrato</td>
+                    <td style="text-align: right;">{{ contrato.valor_final|moneda }}</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Total pagado al contratista</td>
+                    <td style="text-align: right;">{{ acta.valor_pagado|moneda }}</td>
+                    <td></td>
+                </tr>
+                {% if acta.valor_descuentos %}
+                <tr>
+                    <td>Descuentos aplicados (retenciones y aportes SS)</td>
+                    <td style="text-align: right;">{{ acta.valor_descuentos|moneda }}</td>
+                    <td></td>
+                </tr>
+                {% endif %}
+                <tr style="font-weight: bold;">
+                    <td>Saldo a favor de la entidad</td>
+                    <td style="text-align: right;">{{ acta.saldo_favor_entidad|moneda }}</td>
+                    <td></td>
+                </tr>
+                <tr style="font-weight: bold;">
+                    <td>Saldo a favor del contratista</td>
+                    <td style="text-align: right;">{{ acta.saldo_favor_contratista|moneda }}</td>
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
+
+        {% if cronograma_pagos %}
+        <h3 style="margin-top: 15px;">Detalle de pagos realizados:</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 10%;">Cuota</th>
+                    <th style="width: 35%;">Concepto</th>
+                    <th style="width: 20%; text-align: right;">Valor</th>
+                    <th style="width: 15%;">Fecha de Pago</th>
+                    <th style="width: 20%;">Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pago in cronograma_pagos %}
+                <tr>
+                    <td style="text-align: center;">{{ pago.numero_cuota }}</td>
+                    <td>{{ pago.concepto }}</td>
+                    <td style="text-align: right;">{{ pago.valor|moneda }}</td>
+                    <td>{{ pago.fecha_pago|fecha }}</td>
+                    <td style="text-align: center;">{{ pago.estado }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% endif %}
+    </div>
+</div>
+
+<!-- 4. ESTADO DE GARANTÍAS -->
+{% if garantias %}
+<div class="clausula">
+    <div class="clausula-titulo">4. ESTADO DE GARANTÍAS</div>
+    <div class="clausula-contenido">
+        <p>Las garantías constituidas por EL CONTRATISTA presentan el siguiente estado al momento de
+        la liquidación del contrato:</p>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 25%;">Tipo de Garantía</th>
+                    <th style="width: 20%;">Aseguradora</th>
+                    <th style="width: 15%;">Póliza No.</th>
+                    <th style="width: 15%;">Valor Asegurado</th>
+                    <th style="width: 25%;">Vigencia</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for garantia in garantias %}
+                <tr>
+                    <td>{{ garantia.tipo_garantia_display }}</td>
+                    <td>{{ garantia.aseguradora }}</td>
+                    <td>{{ garantia.numero_poliza }}</td>
+                    <td>{{ garantia.valor_asegurado|moneda }}</td>
+                    <td>{{ garantia.vigencia }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% if acta.estado_garantias %}
+        <p style="margin-top: 10px;"><strong>Observación:</strong> {{ acta.estado_garantias }}</p>
+        {% endif %}
+    </div>
+</div>
+{% endif %}
+
+<!-- 5. CUMPLIMIENTO DE OBLIGACIONES -->
+<div class="clausula">
+    <div class="clausula-titulo">5. CUMPLIMIENTO DE OBLIGACIONES CONTRACTUALES</div>
+    <div class="clausula-contenido">
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 10%;">No.</th>
+                    <th style="width: 55%;">Obligación</th>
+                    <th style="width: 20%;">Estado</th>
+                    <th style="width: 15%;">Observación</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for obligacion in contrato.obligaciones_contratista %}
+                <tr>
+                    <td style="text-align: center;">{{ loop.index }}</td>
+                    <td>{{ obligacion }}</td>
+                    <td style="text-align: center; color: green; font-weight: bold;">✓ Cumplido</td>
+                    <td></td>
+                </tr>
+                {% endfor %}
+                {% if not contrato.obligaciones_contratista %}
+                <tr>
+                    <td colspan="4" style="text-align: center; font-style: italic;">
+                        Ver cláusulas del contrato suscrito.
+                    </td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- 6. DISPONIBILIDAD PRESUPUESTAL -->
+{% if presupuestal %}
+<div class="clausula">
+    <div class="clausula-titulo">6. INFORMACIÓN PRESUPUESTAL</div>
+    <div class="clausula-contenido">
+        <div class="info-block">
+            CDP No. {{ presupuestal.numero_cdp }} | RP No. {{ presupuestal.numero_rp }}<br>
+            Rubro: {{ presupuestal.rubro }} - {{ presupuestal.descripcion_rubro }}<br>
+            Fuente de Financiación: {{ presupuestal.fuente_financiacion }}
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- 7. PAZ Y SALVO -->
+<div class="clausula">
+    <div class="clausula-titulo">7. PAZ Y SALVO MUTUO</div>
+    <div class="clausula-contenido">
+        {% if acta.observaciones_finales %}
+        <p>{{ acta.observaciones_finales }}</p>
+        {% endif %}
+
+        <p>
+            Las partes manifiestan que con la firma del presente acta de liquidación quedan
+            <strong>a PAZ Y SALVO</strong> entre sí por concepto del contrato de prestación de
+            servicios No. {{ contrato.numero }}, no existiendo ninguna reclamación, deuda,
+            crédito, cargo o responsabilidad de ninguna naturaleza entre ellas derivada de la
+            ejecución del mencionado contrato.
+        </p>
+        <p>
+            EL CONTRATISTA declara bajo la gravedad del juramento que ha pagado y que está al día
+            en el pago de los aportes al sistema de seguridad social integral (salud, pensión y
+            riesgos laborales) durante toda la ejecución del contrato.
+        </p>
+
+        {% if acta.acuerdos_liquidacion %}
+        <h3>Acuerdos específicos de liquidación:</h3>
+        {{ acta.acuerdos_liquidacion }}
+        {% endif %}
+    </div>
+</div>
+
+<!-- 8. PUBLICACIÓN SECOP -->
+<div class="clausula">
+    <div class="clausula-titulo">8. OBLIGACIÓN DE PUBLICACIÓN</div>
+    <div class="clausula-contenido">
+        <p>
+            EL CONTRATANTE publicará el presente acta de liquidación en el Sistema Electrónico de
+            Contratación Pública (SECOP II) dentro de los tres (3) días hábiles siguientes a su
+            suscripción, de conformidad con el artículo 2.2.1.2.1.4.1 del Decreto 1082 de 2015.
+        </p>
+    </div>
+</div>
+
+<!-- Metadatos -->
+<div class="metadata">
+    <strong>Información del Acta:</strong><br>
+    Acta de Liquidación No. {{ acta.numero_acta }} - Contrato {{ contrato.numero }}<br>
+    Generada automáticamente por GESPRECON el {{ metadata.fecha_generacion|fecha }}<br>
+    Estado del Contrato: {{ contrato.estado_display }} | Vigencia {{ metadata.vigencia }}
+</div>
+
+{% endblock %}
+
+{% block firmas %}
+<div class="page-break"></div>
+<div class="firmas no-break">
+    <h2 class="text-center" style="margin-bottom: 30px;">FIRMAS DEL ACTA DE LIQUIDACIÓN</h2>
+    <p class="text-center" style="margin-bottom: 60px;">
+        En constancia de lo anterior, las partes suscriben el presente acta en
+        {{ acta.lugar_suscripcion }}, el {{ acta.fecha_acta|fecha_larga }}.
+    </p>
+
+    <!-- Fila 1: Contratante y Contratista -->
+    <div class="firma-bloque">
+        <div class="firma-linea">
+            <div class="firma-nombre">{{ responsables.ordenador_gasto.nombre|upper }}</div>
+            <div class="firma-cargo">{{ responsables.ordenador_gasto.cargo }}</div>
+            {% if responsables.ordenador_gasto.identificacion %}
+            <div class="firma-cargo">CC: {{ responsables.ordenador_gasto.identificacion }}</div>
+            {% endif %}
+            <div class="firma-cargo" style="margin-top: 10px;"><strong>EL CONTRATANTE</strong></div>
+        </div>
+    </div>
+
+    <div class="firma-bloque" style="float: right;">
+        <div class="firma-linea">
+            <div class="firma-nombre">{{ contratista.nombre_completo|upper }}</div>
+            <div class="firma-cargo">{{ contratista.tipo_identificacion }}: {{ contratista.identificacion }}</div>
+            {% if contratista.direccion %}
+            <div class="firma-cargo">{{ contratista.direccion }}</div>
+            {% endif %}
+            <div class="firma-cargo" style="margin-top: 10px;"><strong>EL CONTRATISTA</strong></div>
+        </div>
+    </div>
+
+    <!-- Fila 2: Supervisor -->
+    {% if supervisor %}
+    <div style="clear: both; margin-top: 100px; text-align: center;">
+        <div class="firma-linea" style="width: 50%; margin: 0 auto;">
+            <div class="firma-nombre">{{ supervisor.nombre_completo|upper }}</div>
+            <div class="firma-cargo">{{ supervisor.cargo }}</div>
+            <div class="firma-cargo">{{ supervisor.tipo_identificacion }}: {{ supervisor.identificacion }}</div>
+            <div class="firma-cargo" style="margin-top: 10px;"><strong>SUPERVISOR DEL CONTRATO</strong></div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

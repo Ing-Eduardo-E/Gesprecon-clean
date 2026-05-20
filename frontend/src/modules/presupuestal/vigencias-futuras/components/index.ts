@@ -1,0 +1,5 @@
+export { VigenciasFuturasTable } from './VigenciasFuturasTable'
+export { DetalleVigenciaFuturaModal } from './DetalleVigenciaFuturaModal'
+export { CrearVigenciaFuturaModal } from './CrearVigenciaFuturaModal'
+export { AprobarVigenciaFuturaModal } from './AprobarVigenciaFuturaModal'
+export { AnularVigenciaFuturaModal } from './AnularVigenciaFuturaModal'

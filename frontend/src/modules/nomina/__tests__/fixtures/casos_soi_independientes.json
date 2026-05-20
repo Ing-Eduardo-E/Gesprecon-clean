@@ -1,0 +1,76 @@
+{
+  "casos": [
+    {
+      "id": "SOI_EDUARDO_ENE2026",
+      "plataforma": "SOI",
+      "numeroPlanilla": "6001565516",
+      "periodo": "2026-01",
+      "fechaPago": "2026-02-02",
+      "cotizante": {
+        "tipoDocumento": "CC",
+        "documento": "93395694",
+        "nombre": "EDUARDO EUDORO ENRIQUEZ RAMOS",
+        "tipoAportante": "INDEPENDIENTE",
+        "subtipo": "CONTRATO_PSP"
+      },
+      "datos": {
+        "salarioBasico": 2100000,
+        "ibc": 2300000,
+        "diasCotizados": 30
+      },
+      "entidades": {
+        "eps": { "codigo": "EPS005", "nombre": "SANITAS S.A" },
+        "afp": { "codigo": "25-14", "nombre": "COLPENSIONES" },
+        "arl": { "codigo": "14-23", "nombre": "POSITIVA COMPANIA DE SEGUROS S.A", "nivelRiesgo": 1 }
+      },
+      "resultadosEsperados": {
+        "pension": 368000,
+        "salud": 287500,
+        "arl": 12100,
+        "total": 667600
+      },
+      "calculosDetallados": {
+        "pensionBruto": 368000.00,
+        "saludBruto": 287500.00,
+        "arlBruto": 12006.00,
+        "nota": "Pension y Salud son multiplos exactos de 100 — no hay diferencia por redondeo"
+      }
+    },
+    {
+      "id": "SOI_VILMA_ENE2026",
+      "plataforma": "SOI",
+      "numeroPlanilla": "6001578901",
+      "periodo": "2026-01",
+      "fechaPago": "2026-02-12",
+      "cotizante": {
+        "tipoDocumento": "CC",
+        "documento": "27098246",
+        "nombre": "VILMA GUERRERO IBARRA",
+        "tipoAportante": "INDEPENDIENTE",
+        "subtipo": "VOLUNTARIO_ARL"
+      },
+      "datos": {
+        "salarioBasico": 1750905,
+        "ibc": 1750905,
+        "diasCotizados": 30
+      },
+      "entidades": {
+        "eps": { "codigo": "EPS005", "nombre": "SANITAS S.A" },
+        "afp": { "codigo": "25-14", "nombre": "COLPENSIONES" },
+        "arl": { "codigo": "14-23", "nombre": "POSITIVA COMPANIA DE SEGUROS S.A", "nivelRiesgo": 1 }
+      },
+      "resultadosEsperados": {
+        "pension": 280200,
+        "salud": 218900,
+        "arl": 9200,
+        "total": 508300
+      },
+      "calculosDetallados": {
+        "pensionBruto": 280144.80,
+        "saludBruto": 218863.125,
+        "arlBruto": 9139.7241,
+        "nota": "Planilla SOI muestra $508,800 porque incluye mora de $500 — los calculos de aportes son $508,300"
+      }
+    }
+  ]
+}

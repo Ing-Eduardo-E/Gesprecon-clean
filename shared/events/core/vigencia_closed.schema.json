@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gesprecon.example/events/core/vigencia_closed.v1.schema.json",
+  "title": "core.vigencia.closed.v1",
+  "description": "Emitido cuando una vigencia fiscal pasa a estado CERRADA (Decreto 111/1996 Art. 84). Producer: core-platform.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["vigencia_id", "empresa_id", "anio", "fecha_cierre", "tenant_id"],
+  "properties": {
+    "vigencia_id":  { "type": "string", "format": "uuid" },
+    "empresa_id":   { "type": "string", "format": "uuid" },
+    "tenant_id":    { "type": "string", "format": "uuid" },
+    "anio":         { "type": "integer", "minimum": 1900, "maximum": 4099 },
+    "fecha_cierre": { "type": "string", "format": "date" }
+  }
+}

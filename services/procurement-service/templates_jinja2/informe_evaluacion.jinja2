@@ -1,0 +1,17 @@
+{# Informe de evaluación de propuestas #}
+<h1>INFORME DE EVALUACIÓN — Proceso {{ proceso.numero }}</h1>
+<h2>Proponentes</h2>
+<table>
+  <thead><tr><th>Proponente</th><th>Habilitado</th><th>Puntaje</th></tr></thead>
+  <tbody>
+{% for p in proponentes %}
+    <tr>
+      <td>{{ p.nombre }}</td>
+      <td>{{ "Sí" if p.habilitado else "No" }}</td>
+      <td>{{ p.puntaje }}</td>
+    </tr>
+{% endfor %}
+  </tbody>
+</table>
+<h2>Recomendación</h2>
+<p>{{ recomendacion }}</p>

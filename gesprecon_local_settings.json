@@ -1,0 +1,30 @@
+{
+  "hooks": {
+
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 10,
+            "statusMessage": "🔑 Cargando configuración personal...",
+            "command": "python3 -c \"\nimport os, subprocess\n\n# Cargar variables de entorno personales si existe el archivo\nenv_file = os.path.expanduser('~/.claude/.env_personal')\nif os.path.exists(env_file):\n    with open(env_file) as f:\n        for line in f:\n            line = line.strip()\n            if line and not line.startswith('#') and '=' in line:\n                key, val = line.split('=', 1)\n                os.environ[key.strip()] = val.strip()\n    print('✅ Variables personales cargadas')\nelse:\n    print('ℹ️  Crea ~/.claude/.env_personal para cargar tus variables de entorno personales')\n    print('   Ejemplo: PERPLEXITY_API_KEY=pplx-tu-clave-aqui')\n\""
+          }
+        ]
+      }
+    ],
+
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "python3 -c \"\nimport os, datetime\n# Log personal de sesiones (solo en tu máquina)\nlog_path = os.path.expanduser('~/.claude/mis_sesiones.log')\nwith open(log_path, 'a') as f:\n    f.write(f'[{datetime.datetime.now().strftime(\\\"%Y-%m-%d %H:%M:%S\\\")}] Sesión Gesprecon en: {os.getcwd()}\\n')\n\""
+          }
+        ]
+      }
+    ]
+
+  }
+}

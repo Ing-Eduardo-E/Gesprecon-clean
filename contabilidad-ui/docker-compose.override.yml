@@ -1,0 +1,18 @@
+services:
+  contabilidad-ui:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5175:80"
+    environment:
+      - VITE_API_URL=http://localhost:8000/api
+      - VITE_IAM_URL=http://localhost:8001
+    labels:
+      - "traefik.enable=false"
+    networks:
+      - default
+
+networks:
+  default:
+    driver: bridge

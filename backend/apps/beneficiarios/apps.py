@@ -1,0 +1,11 @@
+from django.apps import AppConfig
+
+
+class BeneficiariosConfig(AppConfig):
+    default_auto_field = "django.db.models.BigAutoField"
+    name = "apps.beneficiarios"
+    verbose_name = "Beneficiarios"
+
+    def ready(self):
+        """Importar signals cuando la app esté lista"""
+        pass

@@ -1,0 +1,187 @@
+/**
+ * BalanceComprobacionPage.css
+ * Estilos del Balance de Comprobación — usa variables del tema cont-*
+ */
+
+.bc-page {
+  padding: 1.5rem;
+  color: var(--cont-text, #e5e5e5);
+}
+
+/* ── Header ─────────────────────────────────────────────────── */
+.bc-badge {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--cont-success, #4ADE80);
+}
+
+.bc-badge-dot {
+  display: inline-block;
+  height: 12px;
+  width: 12px;
+  border-radius: 50%;
+  background-color: var(--cont-success, #4ADE80);
+}
+
+.bc-title {
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--cont-textActive, #ffffff);
+}
+
+.bc-subtitle {
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+  color: var(--cont-textMuted, #6b7280);
+}
+
+.bc-btn-back {
+  font-size: 0.75rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid var(--cont-border, #2a2a2a);
+  color: var(--cont-textMuted, #6b7280);
+  background: transparent;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+.bc-btn-back:hover {
+  color: var(--cont-textActive, #fff);
+  border-color: var(--cont-success, #4ADE80);
+}
+
+/* ── Controles ───────────────────────────────────────────────── */
+.bc-controls {
+  background-color: var(--cont-sidebar, #141414);
+  border: 1px solid var(--cont-border, #2a2a2a);
+  border-radius: 8px;
+  padding: 1rem;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-end;
+}
+
+.bc-filter-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cont-textMuted, #6b7280);
+  margin-bottom: 6px;
+}
+
+.bc-select {
+  font-size: 0.8125rem;
+  border-radius: 4px;
+  padding: 4px 10px;
+  background-color: var(--cont-bg, #0F0F0F);
+  border: 1px solid var(--cont-border, #2a2a2a);
+  color: var(--cont-text, #e5e5e5);
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.bc-select:focus {
+  border-color: var(--cont-primary, #A78BFA);
+}
+
+.bc-btn-generar {
+  padding: 0.5rem 1.25rem;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background-color 0.15s, opacity 0.15s;
+  background-color: var(--cont-primary, #A78BFA);
+  color: #0a0a0a;
+  border: none;
+}
+.bc-btn-generar:hover:not(:disabled) {
+  background-color: var(--cont-primaryHover, #c4b5fd);
+}
+.bc-btn-generar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Resumen de cuadre ───────────────────────────────────────── */
+.bc-cuadre-ok {
+  background-color: rgba(74, 222, 128, 0.08);
+  border: 1px solid rgba(74, 222, 128, 0.25);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+}
+.bc-cuadre-err {
+  background-color: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+}
+
+.bc-cuadre-status-ok  { font-size: 0.875rem; color: var(--cont-success, #4ADE80); }
+.bc-cuadre-status-err { font-size: 0.875rem; color: var(--cont-danger, #EF4444); }
+
+.bc-cuadre-meta {
+  display: flex;
+  gap: 1.5rem;
+}
+.bc-cuadre-deb { font-size: 0.75rem; font-family: ui-monospace, SFMono-Regular, monospace; color: var(--cont-secondary, #60A5FA); }
+.bc-cuadre-cred { font-size: 0.75rem; font-family: ui-monospace, SFMono-Regular, monospace; color: var(--cont-primary, #A78BFA); }
+.bc-cuadre-diff { font-size: 0.75rem; font-family: ui-monospace, SFMono-Regular, monospace; color: var(--cont-danger, #EF4444); }
+
+/* ── Tabla ───────────────────────────────────────────────────── */
+.bc-table-wrapper {
+  background-color: var(--cont-sidebar, #141414);
+  border: 1px solid var(--cont-border, #2a2a2a);
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.bc-thead-row {
+  background-color: rgba(167, 139, 250, 0.05);
+}
+
+.bc-th {
+  padding: 0.75rem;
+  text-align: left;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--cont-textMuted, #6b7280);
+  white-space: nowrap;
+}
+.bc-th-right { text-align: right; }
+
+.bc-row        { border-top: 1px solid var(--cont-border, #2a2a2a); }
+.bc-row-nivel1 { background-color: rgba(167, 139, 250, 0.06); }
+.bc-row-bold   { font-weight: 700; }
+
+.bc-td       { padding: 0.5rem 0.75rem; font-size: 0.75rem; }
+.bc-td-right { text-align: right; }
+
+.bc-text-cod  { font-family: ui-monospace, SFMono-Regular, monospace; color: var(--cont-text, #e5e5e5); }
+.bc-text-name { color: var(--cont-text, #e5e5e5); }
+.bc-text-deb  { font-family: ui-monospace, SFMono-Regular, monospace; color: var(--cont-secondary, #60A5FA); }
+.bc-text-cred { font-family: ui-monospace, SFMono-Regular, monospace; color: var(--cont-primary, #A78BFA); }
+.bc-text-sld-d { font-family: ui-monospace, SFMono-Regular, monospace; color: var(--cont-success, #4ADE80); }
+.bc-text-sld-c { font-family: ui-monospace, SFMono-Regular, monospace; color: var(--cont-warning, #F59E0B); }
+.bc-text-muted { color: var(--cont-textMuted, #6b7280); }
+
+/* ── Spinner ─────────────────────────────────────────────────── */
+.bc-spinner {
+  border-color: var(--cont-primary, #A78BFA);
+  border-right-color: transparent;
+}
+
+/* ── Empty ───────────────────────────────────────────────────── */
+.bc-empty {
+  padding: 3rem;
+  text-align: center;
+  color: var(--cont-textMuted, #6b7280);
+  font-size: 0.875rem;
+}

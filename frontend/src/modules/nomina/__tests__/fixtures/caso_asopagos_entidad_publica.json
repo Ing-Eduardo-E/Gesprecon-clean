@@ -1,0 +1,72 @@
+{
+  "id": "ASOPAGOS_PERSONERIA_ALBAN_ENE2026",
+  "plataforma": "ASOPAGOS",
+  "numeroPlanilla": "36189234",
+  "periodo": "2026-01",
+  "entidad": {
+    "nit": "814002965",
+    "razonSocial": "PERSONERIA MUNICIPAL DE ALBAN",
+    "tipoEntidad": "PUBLICA"
+  },
+  "empleados": [
+    {
+      "id": 1,
+      "cargo": "Personero",
+      "ibc": 6180465,
+      "eps": "EMSSANAR",
+      "afp": "PORVENIR"
+    },
+    {
+      "id": 2,
+      "cargo": "Auxiliar",
+      "ibc": 2212196,
+      "eps": "NUEVA_EPS",
+      "afp": "COLPENSIONES"
+    }
+  ],
+  "nivelRiesgoARL": 1,
+  "resultadosEsperados": {
+    "salud": 1049200,
+    "pension": 1342900,
+    "arl": 43900,
+    "ccf": 335800,
+    "sena": 42100,
+    "icbf": 251900,
+    "esap": 42100,
+    "minedu": 84100,
+    "total": 3192000
+  },
+  "detallesPorEmpleado": {
+    "empleado1_ibc_6180465": {
+      "salud": 772600,
+      "pension": 988900,
+      "arl": 32300,
+      "ccf": 247300,
+      "sena": 31000,
+      "icbf": 185500,
+      "esap": 31000,
+      "minedu": 61900,
+      "calculosBrutos": {
+        "saludBruto": 772558.125,
+        "pensionBruto": 988874.40,
+        "arlBruto": 32262.0273
+      }
+    },
+    "empleado2_ibc_2212196": {
+      "salud": 276600,
+      "pension": 354000,
+      "arl": 11600,
+      "ccf": 88500,
+      "sena": 11100,
+      "icbf": 66400,
+      "esap": 11100,
+      "minedu": 22200,
+      "calculosBrutos": {
+        "saludBruto": 276524.50,
+        "pensionBruto": 353951.36,
+        "arlBruto": 11547.6631
+      }
+    }
+  },
+  "hallazgoCritico": "ASOPAGOS redondea ceil(ibc*pct/100)*100 POR EMPLEADO luego suma. Si se redondea el total consolidado el resultado seria diferente: salud seria 1049100 en lugar de 1049200"
+}

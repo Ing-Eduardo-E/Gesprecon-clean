@@ -1,0 +1,580 @@
+openapi: 3.1.0
+info:
+  title: core-platform API
+  version: 0.1.0
+  description: |
+    Servicio core de Gesprecon. Dueño de:
+    - Empresas (tenants)
+    - Vigencias fiscales
+    - Festivos (delegado a `gesprecon-commons` para nacionales; festivos por empresa propios)
+    - Ubicaciones DANE (Departamento, Municipio)
+    - Configuración global (ResponsableSistema, FirmanteAutorizado, Parámetros)
+
+    **Multi-tenant:** header `X-Tenant-ID` obligatorio en endpoints de negocio.
+    Sólo el superadmin opera sin tenant (provisioning).
+
+    **Auth:** JWT RS256 emitido por iam-service. Cookie HttpOnly `access_token`
+    o header `Authorization: Bearer <token>`. JWKS público de iam expuesto en
+    `/v1/jwks` del iam-service.
+  contact:
+    name: Equipo Gesprecon
+  license:
+    name: Propietario
+
+servers:
+  - url: http://localhost:80/api/core
+    description: Dev local (Traefik gateway)
+  - url: http://core.gesprecon.localhost
+    description: Dev directo
+  - url: https://api.gesprecon.example/api/core
+    description: Producción (placeholder)
+
+tags:
+  - name: empresas
+    description: Gestión de tenants (multi-tenancy)
+  - name: vigencias
+    description: Vigencias fiscales por empresa (apertura, cierre, consulta)
+  - name: festivos
+    description: Festivos nacionales (Ley 51/1983) y festivos por empresa
+  - name: ubicaciones
+    description: Catálogo DANE (departamentos, municipios)
+  - name: configuracion
+    description: Responsables de sistema, firmantes autorizados, parámetros
+  - name: salud
+    description: Liveness/Readiness probes
+
+security:
+  - bearerAuth: []
+  - cookieAuth: []
+
+paths:
+
+  /healthz:
+    get:
+      tags: [salud]
+      summary: Liveness probe
+      security: []
+      responses:
+        '200':
+          description: Servicio vivo
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/HealthStatus' }
+
+  /readyz:
+    get:
+      tags: [salud]
+      summary: Readiness probe (DB + Redis OK)
+      security: []
+      responses:
+        '200': { description: Listo }
+        '503': { description: No listo }
+
+  /v1/empresas:
+    get:
+      tags: [empresas]
+      summary: Listar empresas (sólo superadmin)
+      parameters:
+        - $ref: '#/components/parameters/PageParam'
+        - $ref: '#/components/parameters/PageSizeParam'
+        - in: query
+          name: estado
+          schema: { $ref: '#/components/schemas/EstadoEmpresa' }
+      responses:
+        '200':
+          description: Página de empresas
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/PaginatedResponse'
+                  - type: object
+                    properties:
+                      results:
+                        type: array
+                        items: { $ref: '#/components/schemas/Empresa' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    post:
+      tags: [empresas]
+      summary: Provisionar nueva empresa (sólo superadmin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/EmpresaCreate' }
+      responses:
+        '201':
+          description: Empresa creada (estado=PROVISIONING, evento emitido)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Empresa' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /v1/empresas/{id}:
+    parameters:
+      - $ref: '#/components/parameters/EmpresaIdPath'
+    get:
+      tags: [empresas]
+      summary: Detalle de empresa
+      responses:
+        '200':
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Empresa' }
+          description: Empresa encontrada
+        '404': { $ref: '#/components/responses/NotFound' }
+    patch:
+      tags: [empresas]
+      summary: Actualizar empresa
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/EmpresaUpdate' }
+      responses:
+        '200':
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Empresa' }
+          description: Actualizada
+        '404': { $ref: '#/components/responses/NotFound' }
+    delete:
+      tags: [empresas]
+      summary: Desaprovisionar (soft delete)
+      responses:
+        '204': { description: Marcada como DEPROVISIONED }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /v1/empresas/{id}/vigencias:
+    parameters:
+      - $ref: '#/components/parameters/EmpresaIdPath'
+    get:
+      tags: [vigencias]
+      summary: Vigencias de la empresa
+      responses:
+        '200':
+          description: Lista
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Vigencia' }
+    post:
+      tags: [vigencias]
+      summary: Crear vigencia
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/VigenciaCreate' }
+      responses:
+        '201':
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Vigencia' }
+          description: Creada
+
+  /v1/empresas/{id}/vigencias/activa:
+    parameters:
+      - $ref: '#/components/parameters/EmpresaIdPath'
+    get:
+      tags: [vigencias]
+      summary: Vigencia activa actual de la empresa
+      responses:
+        '200':
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Vigencia' }
+          description: Vigencia activa
+        '404':
+          description: No hay vigencia activa
+          $ref: '#/components/responses/NotFound'
+
+  /v1/vigencias/{id}:cerrar:
+    post:
+      tags: [vigencias]
+      summary: Cerrar vigencia (Decreto 111/1996 Art. 84)
+      parameters:
+        - $ref: '#/components/parameters/VigenciaIdPath'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Vigencia' }
+          description: Cerrada (evento core.vigencia.cerrada.v1 emitido)
+        '409':
+          description: Ya estaba cerrada o tiene documentos pendientes
+          $ref: '#/components/responses/Conflict'
+
+  /v1/vigencias/{id}:abrir:
+    post:
+      tags: [vigencias]
+      summary: Reabrir vigencia (auditoría)
+      parameters:
+        - $ref: '#/components/parameters/VigenciaIdPath'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Vigencia' }
+          description: Abierta
+
+  /v1/festivos:
+    get:
+      tags: [festivos]
+      summary: Festivos del año (nacionales + opcionalmente de la empresa)
+      parameters:
+        - in: query
+          name: anio
+          required: true
+          schema: { type: integer, minimum: 1900, maximum: 4099 }
+        - in: query
+          name: incluir_empresa
+          schema: { type: boolean, default: true }
+      responses:
+        '200':
+          description: Festivos ordenados
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Festivo' }
+
+  /v1/festivos:es-habil:
+    post:
+      tags: [festivos]
+      summary: Verifica si una fecha es hábil para el tenant actual
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [fecha]
+              properties:
+                fecha:
+                  type: string
+                  format: date
+                campo:
+                  type: string
+                  default: fecha
+      responses:
+        '200':
+          description: Resultado
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ValidacionFechaHabil' }
+
+  /v1/ubicaciones/departamentos:
+    get:
+      tags: [ubicaciones]
+      summary: Catálogo de departamentos (DANE)
+      security: []
+      responses:
+        '200':
+          description: Lista
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Departamento' }
+
+  /v1/ubicaciones/municipios:
+    get:
+      tags: [ubicaciones]
+      summary: Catálogo de municipios (DANE)
+      security: []
+      parameters:
+        - in: query
+          name: departamento
+          schema: { type: string, description: Código DANE departamento (2 dígitos) }
+      responses:
+        '200':
+          description: Lista
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Municipio' }
+
+  /v1/configuracion/responsables:
+    get:
+      tags: [configuracion]
+      summary: Listar responsables del sistema (tenant actual)
+      responses:
+        '200':
+          description: Lista
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/ResponsableSistema' }
+    post:
+      tags: [configuracion]
+      summary: Crear responsable
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ResponsableSistemaCreate' }
+      responses:
+        '201':
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ResponsableSistema' }
+          description: Creado
+
+  /v1/configuracion/firmantes:
+    get:
+      tags: [configuracion]
+      summary: Listar firmantes autorizados
+      responses:
+        '200':
+          description: Lista
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/FirmanteAutorizado' }
+
+components:
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT RS256 emitido por iam-service
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: access_token
+      description: Cookie HttpOnly con el JWT (preferido en navegador)
+
+  parameters:
+    TenantHeader:
+      in: header
+      name: X-Tenant-ID
+      required: true
+      schema: { type: string, format: uuid }
+      description: Tenant activo (firmado por api-gateway)
+    RequestIdHeader:
+      in: header
+      name: X-Request-ID
+      required: false
+      schema: { type: string }
+    PageParam:
+      in: query
+      name: page
+      schema: { type: integer, minimum: 1, default: 1 }
+    PageSizeParam:
+      in: query
+      name: page_size
+      schema: { type: integer, minimum: 1, maximum: 200, default: 20 }
+    EmpresaIdPath:
+      in: path
+      name: id
+      required: true
+      schema: { type: string, format: uuid }
+    VigenciaIdPath:
+      in: path
+      name: id
+      required: true
+      schema: { type: string, format: uuid }
+
+  responses:
+    BadRequest:
+      description: Solicitud inválida
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Unauthorized:
+      description: JWT inválido o ausente
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Forbidden:
+      description: Sin permisos
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    NotFound:
+      description: Recurso no encontrado
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Conflict:
+      description: Conflicto de estado
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+
+  schemas:
+
+    HealthStatus:
+      type: object
+      required: [service, status]
+      properties:
+        service: { type: string }
+        status: { type: string, enum: [ok, degraded, down, stub] }
+        version: { type: string }
+        timestamp: { type: string, format: date-time }
+
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error: { type: string, description: Código corto (ej. validation_error) }
+        detail: { type: string, description: Mensaje legible }
+        request_id: { type: string }
+        fields:
+          type: object
+          description: Errores por campo (cuando aplica)
+          additionalProperties:
+            type: array
+            items: { type: string }
+
+    PaginatedResponse:
+      type: object
+      required: [count, results]
+      properties:
+        count: { type: integer }
+        next: { type: string, format: uri, nullable: true }
+        previous: { type: string, format: uri, nullable: true }
+        results:
+          type: array
+          items: { type: object }
+
+    EstadoEmpresa:
+      type: string
+      enum: [PROVISIONING, ACTIVE, SUSPENDED, DEPROVISIONED]
+
+    Empresa:
+      type: object
+      required: [id, razon_social, nit, digito_verificacion, codigo_dane_municipio, subdomain, schema_name, estado, created_at, updated_at]
+      properties:
+        id: { type: string, format: uuid }
+        razon_social: { type: string, maxLength: 255 }
+        nit: { type: string, maxLength: 20 }
+        digito_verificacion: { type: string, maxLength: 1, pattern: '^[0-9]$' }
+        codigo_dane_municipio: { type: string, maxLength: 10 }
+        subdomain: { type: string, maxLength: 63 }
+        schema_name: { type: string, maxLength: 63 }
+        estado: { $ref: '#/components/schemas/EstadoEmpresa' }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+        deleted_at: { type: string, format: date-time, nullable: true }
+
+    EmpresaCreate:
+      type: object
+      required: [razon_social, nit, codigo_dane_municipio, subdomain]
+      properties:
+        razon_social: { type: string, maxLength: 255 }
+        nit: { type: string, maxLength: 20 }
+        digito_verificacion: { type: string, maxLength: 1, description: Calculado si se omite }
+        codigo_dane_municipio: { type: string, maxLength: 10 }
+        subdomain: { type: string, maxLength: 63, pattern: '^[a-z0-9-]+$' }
+
+    EmpresaUpdate:
+      type: object
+      properties:
+        razon_social: { type: string, maxLength: 255 }
+        codigo_dane_municipio: { type: string, maxLength: 10 }
+        estado: { $ref: '#/components/schemas/EstadoEmpresa' }
+
+    EstadoVigencia:
+      type: string
+      enum: [ABIERTA, EN_LIQUIDACION, CERRADA]
+
+    Vigencia:
+      type: object
+      required: [id, empresa_id, anio, fecha_inicio, fecha_fin, estado]
+      properties:
+        id: { type: string, format: uuid }
+        empresa_id: { type: string, format: uuid }
+        anio: { type: integer, minimum: 1900, maximum: 4099 }
+        fecha_inicio: { type: string, format: date }
+        fecha_fin: { type: string, format: date }
+        estado: { $ref: '#/components/schemas/EstadoVigencia' }
+        es_activa: { type: boolean }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+
+    VigenciaCreate:
+      type: object
+      required: [anio]
+      properties:
+        anio: { type: integer, minimum: 1900, maximum: 4099 }
+        fecha_inicio: { type: string, format: date, description: Default 01-01 del año }
+        fecha_fin: { type: string, format: date, description: Default 31-12 del año }
+
+    Festivo:
+      type: object
+      required: [fecha, nombre, tipo]
+      properties:
+        fecha: { type: string, format: date }
+        nombre: { type: string }
+        tipo: { type: string, enum: [FIJO, TRASLADABLE, MOVIL, EMPRESA] }
+        dia_semana: { type: string, description: Nombre del día (ISO) }
+
+    ValidacionFechaHabil:
+      type: object
+      required: [campo, fecha, es_valida]
+      properties:
+        campo: { type: string }
+        fecha: { type: string, format: date }
+        es_valida: { type: boolean }
+        mensaje: { type: string, nullable: true }
+        fecha_sugerida: { type: string, format: date, nullable: true }
+
+    Departamento:
+      type: object
+      required: [codigo, nombre]
+      properties:
+        codigo: { type: string, description: Código DANE (2 dígitos) }
+        nombre: { type: string }
+
+    Municipio:
+      type: object
+      required: [codigo, nombre, departamento_codigo]
+      properties:
+        codigo: { type: string, description: Código DANE municipio (5 dígitos) }
+        nombre: { type: string }
+        departamento_codigo: { type: string }
+
+    ResponsableSistema:
+      type: object
+      required: [id, empresa_id, cargo, nombre_completo, tipo_identificacion, numero_identificacion, activo]
+      properties:
+        id: { type: string, format: uuid }
+        empresa_id: { type: string, format: uuid }
+        cargo: { type: string }
+        nombre_completo: { type: string }
+        tipo_identificacion: { type: string, enum: [CC, TI, CE, PAS, NIT, RUT, DNI, OTRO] }
+        numero_identificacion: { type: string }
+        email: { type: string, format: email, nullable: true }
+        activo: { type: boolean }
+
+    ResponsableSistemaCreate:
+      type: object
+      required: [cargo, nombre_completo, tipo_identificacion, numero_identificacion]
+      properties:
+        cargo: { type: string }
+        nombre_completo: { type: string }
+        tipo_identificacion: { type: string, enum: [CC, TI, CE, PAS, NIT, RUT, DNI, OTRO] }
+        numero_identificacion: { type: string }
+        email: { type: string, format: email }
+        activo: { type: boolean, default: true }
+
+    FirmanteAutorizado:
+      type: object
+      required: [id, empresa_id, responsable_id, tipo_documento, activo]
+      properties:
+        id: { type: string, format: uuid }
+        empresa_id: { type: string, format: uuid }
+        responsable_id: { type: string, format: uuid }
+        tipo_documento: { type: string, description: Ej. CDP, RP, OP, PP, CONTRATO }
+        orden: { type: integer, default: 1 }
+        activo: { type: boolean }

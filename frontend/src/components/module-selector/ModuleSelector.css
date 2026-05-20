@@ -1,0 +1,61 @@
+/* Estilos para ModuleSelector con colores dinámicos usando variables CSS */
+
+/* Estilos para las tarjetas de módulos */
+.module-card {
+  border-top-color: var(--module-color, #FFD600);
+  transition: all 200ms ease-in-out;
+}
+
+.module-card:hover {
+  transform: translateY(-2px);
+}
+
+.module-code {
+  color: var(--module-color, currentColor);
+  transition: color 200ms ease-in-out;
+}
+
+.module-action-text {
+  color: var(--module-color, currentColor);
+  transition: color 200ms ease-in-out;
+}
+
+.module-action-icon {
+  color: var(--module-color, currentColor);
+  transition: color 200ms ease-in-out;
+}
+
+/* Estilos para los items de actividad */
+.activity-item {
+  border-left-color: var(--item-color, #FFD600);
+  transition: all 200ms ease-in-out;
+}
+
+.activity-item:hover {
+  border-left-width: 6px;
+}
+
+/* Estilos para badges */
+.activity-badge {
+  background-color: var(--badge-color, #FFD600);
+  transition: background-color 200ms ease-in-out;
+}
+
+/* Mejoras de accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+  .module-card,
+  .module-icon-bg,
+  .module-icon,
+  .module-action-text,
+  .module-action-icon,
+  .activity-item,
+  .activity-icon-bg,
+  .activity-icon,
+  .activity-badge {
+    transition: none;
+  }
+  
+  .module-card:hover {
+    transform: none;
+  }
+}

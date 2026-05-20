@@ -1,0 +1,48 @@
+================================================================================
+RESUMEN DE PRUEBA DE EDICION DE PAGO PRESUPUESTAL
+================================================================================
+
+OBJETIVO:
+Verificar que al editar un Pago Presupuestal (PP) y cambiar su valor:
+1. El PP se actualiza correctamente
+2. Los PPDetalleRubro antiguos se eliminan
+3. Se crean nuevos PPDetalleRubro con el valor actualizado
+4. Los valores se distribuyen proporcionalmente entre los rubros
+
+PRUEBA REALIZADA:
+1. Se selecciono una OP en estado CAUSADA (OP-2025-0130)
+   - Valor OP: 157,200.00
+   - Rubros: 1 rubro (2.1.1.01.01.001.06)
+
+2. Se creo un PP inicial:
+   - Numero: PP-TEST-OP-2025-0130
+   - Valor: 1,000,000.00
+   - Estado: ELABORADO
+   - Resultado: OK - PP creado con 1 PPDetalleRubro
+
+3. Se edito el PP cambiando el valor:
+   - Valor anterior: 1,000,000.00
+   - Valor nuevo: 2,500,000.00
+   - Resultado: OK
+     * Se elimino 1 PPDetalleRubro antiguo
+     * Se creo 1 PPDetalleRubro nuevo con valor 2,500,000.00
+
+4. Limpieza:
+   - Se eliminaron los PPDetalleRubro de prueba
+   - Se elimino el PP de prueba
+   - Resultado: OK
+
+CAMBIOS REALIZADOS EN EL CODIGO:
+1. models.py: Se agrego export de OPDetalleRubro y PPDetalleRubro
+2. pp_detalle_rubro_model.py: Se corrigio __str__ para usar codigo_completo
+3. pago_views.py: Ya estaba correctamente implementado con recalculo automatico
+
+CONCLUSION:
+✅ La edicion de PP funciona correctamente
+✅ Los PPDetalleRubro se recalculan automaticamente al cambiar el valor
+✅ La distribucion proporcional entre rubros funciona correctamente
+✅ El codigo del ViewSet update() esta correctamente implementado
+
+PROXIMO PASO:
+Probar la funcionalidad en el frontend usando EditarPPModal
+================================================================================

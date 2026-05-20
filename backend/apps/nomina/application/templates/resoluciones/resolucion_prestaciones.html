@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Resolución No. {{ numero_resolucion }} — Prestaciones Sociales</title>
+  <style>
+    @page {
+      size: letter;
+      margin: 2.5cm 3cm 2.5cm 3cm;
+      @top-center {
+        content: "{{ empresa.razon_social }}";
+        font-size: 9pt;
+        color: #555;
+      }
+      @bottom-right {
+        content: "Página " counter(page) " de " counter(pages);
+        font-size: 9pt;
+        color: #555;
+      }
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 12pt;
+      line-height: 1.6;
+      color: #000;
+      text-align: justify;
+    }
+
+    .cabecera {
+      text-align: center;
+      margin-bottom: 24pt;
+    }
+
+    .cabecera .numero-res {
+      font-size: 14pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .cabecera .fecha-res {
+      font-size: 12pt;
+      margin: 4pt 0;
+    }
+
+    .cabecera .titulo-res {
+      font-size: 12pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      margin: 10pt 0;
+      line-height: 1.4;
+    }
+
+    .cabecera .autoridad {
+      font-size: 12pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      border-top: 2px solid #000;
+      border-bottom: 2px solid #000;
+      padding: 6pt 0;
+      margin-top: 10pt;
+    }
+
+    .fundamento {
+      margin-bottom: 16pt;
+    }
+
+    .seccion-titulo {
+      font-weight: bold;
+      text-transform: uppercase;
+      font-size: 12pt;
+      margin: 16pt 0 8pt 0;
+    }
+
+    .considerando-item {
+      margin-bottom: 12pt;
+      padding-left: 20pt;
+      text-indent: -20pt;
+    }
+
+    .prestacion-bloque {
+      margin: 10pt 0 10pt 30pt;
+    }
+
+    .prestacion-titulo {
+      font-weight: bold;
+    }
+
+    .prestacion-detalle {
+      margin: 4pt 0 4pt 20pt;
+    }
+
+    .prestacion-detalle table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .prestacion-detalle td {
+      padding: 2pt 4pt;
+      font-size: 11.5pt;
+    }
+
+    .prestacion-detalle td.etiqueta {
+      width: 70%;
+    }
+
+    .prestacion-detalle td.valor {
+      width: 30%;
+      text-align: right;
+      font-weight: normal;
+    }
+
+    .prestacion-detalle td.base-label {
+      font-weight: bold;
+      border-top: 1px solid #888;
+    }
+
+    .prestacion-detalle td.base-valor {
+      font-weight: bold;
+      border-top: 1px solid #888;
+      text-align: right;
+    }
+
+    .prestacion-detalle td.liq-label {
+      font-weight: bold;
+    }
+
+    .prestacion-detalle td.liq-valor {
+      font-weight: bold;
+      text-align: right;
+    }
+
+    .art-titulo {
+      font-weight: bold;
+      text-transform: uppercase;
+      margin-top: 14pt;
+    }
+
+    .art-contenido {
+      margin: 6pt 0 10pt 0;
+    }
+
+    .resuelve-item {
+      margin: 6pt 0 6pt 20pt;
+      text-indent: -20pt;
+    }
+
+    .rubro-item {
+      margin: 4pt 0 4pt 20pt;
+    }
+
+    .total-pagar {
+      margin-top: 10pt;
+      font-weight: bold;
+    }
+
+    .firma-bloque {
+      margin-top: 48pt;
+      text-align: center;
+    }
+
+    .firma-linea {
+      border-top: 1px solid #000;
+      display: inline-block;
+      width: 260pt;
+      margin-bottom: 4pt;
+    }
+
+    .firma-nombre {
+      font-weight: bold;
+      text-transform: uppercase;
+      font-size: 12pt;
+    }
+
+    .firma-cargo {
+      font-size: 11pt;
+    }
+
+    .cierre {
+      margin-top: 24pt;
+      font-weight: bold;
+      text-align: center;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── CABECERA ──────────────────────────────────────────────── -->
+<div class="cabecera">
+  <p class="numero-res">RESOLUCIÓN No. {{ numero_resolucion }}</p>
+  <p class="fecha-res">({{ fecha_resolucion_larga }})</p>
+  <p class="titulo-res">&ldquo;{{ titulo_resolucion }}&rdquo;</p>
+  <p class="autoridad">{{ autoridad }}</p>
+</div>
+
+<!-- ── FUNDAMENTO LEGAL ──────────────────────────────────────── -->
+<div class="fundamento">
+  <p>En uso de sus atribuciones legales y especiales y las conferidas por
+  el artículo 315 de la C.P.; Ley 136 de 1994 modificada por la Ley 617 de
+  2000 y Ley 1551 de 2012, Decreto 1045 de 1978 y</p>
+</div>
+
+<!-- ── CONSIDERANDO ─────────────────────────────────────────── -->
+<p class="seccion-titulo">CONSIDERANDO:</p>
+
+<div class="considerando-item">
+  <strong>1.</strong>&nbsp; Que el/la señor/a <strong>{{ empleado.nombre_completo|upper }}</strong>,
+  identificado/a con {{ empleado.tipo_identificacion }} {{ empleado.numero_identificacion }}
+  {% if empleado.ciudad %} de {{ empleado.ciudad }}{% endif %},
+  laboró como <strong>{{ empleado.cargo }}</strong> desde el
+  <strong>{{ liquidacion.fecha_inicio|fecha }}</strong> hasta el
+  <strong>{{ liquidacion.fecha_fin|fecha }}</strong>.
+</div>
+
+<div class="considerando-item">
+  <strong>2.</strong>&nbsp; Que corresponde liquidar las siguientes prestaciones a las que tiene derecho:
+  <div style="margin: 6pt 0 0 20pt;">
+    {% for p in prestaciones %}
+    <p>{{ p.nombre }}</p>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="considerando-item">
+  <strong>3.</strong>&nbsp; Que las prestaciones se liquidan de la siguiente manera:
+
+  {% for p in prestaciones %}
+  <div class="prestacion-bloque">
+    <p class="prestacion-titulo">{{ p.letra }}) {{ p.nombre }}:</p>
+    <div class="prestacion-detalle">
+      <table>
+        {% for comp in p.componentes %}
+        <tr>
+          <td class="etiqueta">{{ comp.etiqueta }}:</td>
+          <td class="valor">{{ comp.valor|moneda }}</td>
+        </tr>
+        {% endfor %}
+        {% if p.base_liquidacion %}
+        <tr>
+          <td class="base-label">Base liquidación:</td>
+          <td class="base-valor">{{ p.base_liquidacion|moneda }}</td>
+        </tr>
+        {% endif %}
+        <tr>
+          <td class="liq-label">Liquidación:</td>
+          <td class="liq-valor">{{ p.formula_descripcion }}</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- ── RESUELVE ──────────────────────────────────────────────── -->
+<p class="seccion-titulo">RESUELVE:</p>
+
+<p class="art-titulo">ARTÍCULO PRIMERO:</p>
+<div class="art-contenido">
+  Reconocer y ordenar el pago de las siguientes prestaciones a favor de
+  <strong>{{ empleado.nombre_completo|upper }}</strong>,
+  identificado/a con {{ empleado.tipo_identificacion }} {{ empleado.numero_identificacion }}
+  {% if empleado.ciudad %} de {{ empleado.ciudad }}{% endif %}:
+
+  {% for p in prestaciones %}
+  <div class="resuelve-item">
+    <strong>{{ loop.index }}.</strong>&nbsp;
+    {{ p.nombre }}: <strong>{{ p.valor|pesos_letras }}</strong>.
+  </div>
+  {% endfor %}
+
+  <p class="total-pagar">
+    VALOR TOTAL PARA PAGAR:
+    <strong>{{ liquidacion.total_neto|pesos_letras }}</strong>.
+  </p>
+</div>
+
+<p class="art-titulo">ARTÍCULO SEGUNDO:</p>
+<div class="art-contenido">
+  <p>El gasto se imputará a los siguientes rubros presupuestales:</p>
+  {% for p in prestaciones %}
+  <div class="rubro-item">
+    - {{ p.nombre }}:
+    {% if p.rubro %}
+      <strong>{{ p.rubro }}</strong>
+    {% else %}
+      (ver rubro presupuestal aprobado)
+    {% endif %}
+  </div>
+  {% endfor %}
+  {% if op_numero %}
+  <p style="margin-top:6pt;">Obligación Presupuestal No.: <strong>{{ op_numero }}</strong></p>
+  {% endif %}
+</div>
+
+<p class="art-titulo">ARTÍCULO TERCERO:</p>
+<div class="art-contenido">
+  La presente Resolución rige a partir de su expedición.
+</div>
+
+<!-- ── CIERRE ────────────────────────────────────────────────── -->
+<p class="cierre">NOTIFÍQUESE Y CÚMPLASE</p>
+
+<p style="margin-top:16pt; text-align:center;">
+  Dada en {{ empresa.municipio }}, a los {{ fecha_resolucion_dia }} días
+  de {{ fecha_resolucion_mes }} de {{ fecha_resolucion_anio }}.
+</p>
+
+<div class="firma-bloque">
+  <div class="firma-linea"></div>
+  <p class="firma-nombre">{{ firmante.nombre|upper }}</p>
+  <p class="firma-cargo">{{ firmante.cargo }}</p>
+</div>
+
+</body>
+</html>

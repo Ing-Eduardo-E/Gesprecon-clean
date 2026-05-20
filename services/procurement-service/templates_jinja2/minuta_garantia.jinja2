@@ -1,0 +1,11 @@
+{# Minuta de garantía única #}
+<h1>MINUTA DE GARANTÍA ÚNICA — Contrato {{ contrato.numero }}</h1>
+<p>El contratista {{ contratista.nombre }} constituye garantía única
+expedida por {{ garantia.aseguradora }}, póliza {{ garantia.numero_poliza }},
+con los siguientes amparos:</p>
+<table>
+  <tr><th>Amparo</th><th>% Valor contrato</th><th>Vigencia</th></tr>
+  <tr><td>Cumplimiento</td><td>{{ garantia.cumplimiento_pct }}%</td><td>{{ garantia.vigencia_cumplimiento }}</td></tr>
+  <tr><td>Calidad</td><td>{{ garantia.calidad_pct }}%</td><td>{{ garantia.vigencia_calidad }}</td></tr>
+  <tr><td>Salarios y prestaciones</td><td>{{ garantia.salarios_pct }}%</td><td>{{ garantia.vigencia_salarios }}</td></tr>
+</table>

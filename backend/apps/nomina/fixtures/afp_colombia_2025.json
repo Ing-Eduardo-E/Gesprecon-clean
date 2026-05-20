@@ -1,0 +1,67 @@
+[
+  {
+    "model": "nomina.fondopension",
+    "pk": 1,
+    "fields": {
+      "codigo": "230301",
+      "nombre": "Soc. Administradora de Fondos de Pensiones y Cesantías Porvenir S.A.",
+      "nombre_corto": "Porvenir",
+      "codigo_pila": "230301",
+      "nit": "800224808-8",
+      "tipo": "PRIVADO",
+      "is_active": true
+    }
+  },
+  {
+    "model": "nomina.fondopension",
+    "pk": 2,
+    "fields": {
+      "codigo": "230401",
+      "nombre": "Protección S.A. Pensiones y Cesantías",
+      "nombre_corto": "Protección",
+      "codigo_pila": "230401",
+      "nit": "800229739-0",
+      "tipo": "PRIVADO",
+      "is_active": true
+    }
+  },
+  {
+    "model": "nomina.fondopension",
+    "pk": 3,
+    "fields": {
+      "codigo": "230501",
+      "nombre": "Colfondos Pensiones y Cesantías S.A.",
+      "nombre_corto": "Colfondos",
+      "codigo_pila": "230501",
+      "nit": "800198644-5",
+      "tipo": "PRIVADO",
+      "is_active": true
+    }
+  },
+  {
+    "model": "nomina.fondopension",
+    "pk": 4,
+    "fields": {
+      "codigo": "231001",
+      "nombre": "Skandia Pensiones y Cesantías S.A.",
+      "nombre_corto": "Skandia",
+      "codigo_pila": "231001",
+      "nit": "800253055-9",
+      "tipo": "PRIVADO",
+      "is_active": true
+    }
+  },
+  {
+    "model": "nomina.fondopension",
+    "pk": 5,
+    "fields": {
+      "codigo": "231301",
+      "nombre": "Administradora Colombiana de Pensiones - Colpensiones",
+      "nombre_corto": "Colpensiones",
+      "codigo_pila": "231301",
+      "nit": "900336004-7",
+      "tipo": "PUBLICO",
+      "is_active": true
+    }
+  }
+]

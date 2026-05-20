@@ -1,0 +1,109 @@
+/* Estilos para ContabilidadSidebar - Tema Púrpura #A78BFA */
+
+/* ── Variables de sidebar ──────────────────────────────── */
+:root {
+  --cont-accent: #A78BFA;
+  --cont-accent-dark: #7C3AED;
+  --cont-blue: #3B82F6;
+  --cont-success: #10B981;
+  --cont-warning: #F59E0B;
+  --cont-secondary: #64748B;
+
+  /* Logo colors */
+  --cont-logo-bg: #A78BFA;
+  --cont-logo-box-bg: #1A1A1A;
+  --cont-logo-text: #1A1A1A;
+  --cont-logo-subtext: #7C3AED;
+
+  /* Sidebar colors */
+  --cont-sidebar-bg: #141414;
+  --cont-sidebar-border: #2a2a2a;
+  --cont-sidebar-divider: #2a2a2a;
+  --cont-sidebar-text: #e5e5e5;
+  --cont-sidebar-text-muted: #666;
+  --cont-sidebar-text-active: #fff;
+  --cont-sidebar-account: #0a0a0a;
+  --cont-account-name: #fff;
+}
+
+/* Light mode overrides */
+[data-theme='light'],
+.light,
+html.light {
+  --cont-sidebar-bg: #ffffff;
+  --cont-sidebar-border: #e5e5e5;
+  --cont-sidebar-divider: #e5e5e5;
+  --cont-sidebar-text: #444;
+  --cont-sidebar-text-muted: #aaa;
+  --cont-sidebar-text-active: #111;
+  --cont-sidebar-account: #f0f0f0;
+  --cont-account-name: #111;
+}
+
+/* ── Sidebar base ──────────────────────────────────────── */
+.cont-sidebar {
+  background-color: var(--cont-sidebar-bg);
+  border-color: var(--cont-sidebar-border);
+  color: var(--cont-sidebar-text);
+}
+
+/* ── Logo bar ─────────────────────────────────────────── */
+.cont-logo-bar {
+  background-color: var(--cont-logo-bg);
+}
+
+.cont-logo-box {
+  background-color: var(--cont-logo-box-bg);
+}
+
+.cont-logo-title {
+  color: var(--cont-logo-text);
+}
+
+.cont-logo-subtitle {
+  color: var(--cont-logo-subtext);
+}
+
+/* ── Nav items ─────────────────────────────────────────── */
+.cont-sidebar-nav-item {
+  color: var(--cont-sidebar-text);
+}
+
+.cont-sidebar-nav-item.active {
+  color: var(--cont-sidebar-text-active);
+  background-color: rgba(167, 139, 250, 0.08);
+  border-left-color: var(--cont-accent) !important;
+}
+
+.cont-sidebar-nav-item:hover:not(.active) {
+  background-color: rgba(167, 139, 250, 0.05);
+  color: var(--cont-sidebar-text-active);
+}
+
+/* ── Divider ───────────────────────────────────────────── */
+.cont-divider {
+  height: 1px;
+  background-color: var(--cont-sidebar-divider);
+}
+
+/* ── Account box ──────────────────────────────────────── */
+.cont-account-box {
+  background-color: var(--cont-sidebar-account);
+}
+
+.cont-account-name {
+  color: var(--cont-account-name);
+}
+
+/* ── Dynamic CSS-var helpers (same pattern as presupuestal) */
+.cont-section-title-dot {
+  background-color: var(--cont-section-dot-color, var(--cont-sidebar-divider));
+}
+
+.cont-section-title-label {
+  color: var(--cont-section-label-color, var(--cont-sidebar-text-muted));
+}
+
+.cont-nav-button-dot {
+  background-color: var(--cont-nav-dot-color, var(--cont-sidebar-divider));
+}

@@ -1,0 +1,579 @@
+{% extends "base/base_document.html" %}
+
+{% block title %}Contrato de Obra Pública{% endblock %}
+
+{% block document_title %}CONTRATO DE OBRA PÚBLICA<br>No. {{ contrato.numero }}{% endblock %}
+
+{% block content %}
+<!-- PARTES CONTRATANTES -->
+<div class="clausula">
+    <p class="text-justify">
+        {% if empresa.es_eice %}
+        Entre los suscritos a saber: <strong>{{ empresa.razon_social }}</strong>, Empresa Industrial y Comercial del
+        Estado — {{ empresa.tipo_entidad }}, identificada con NIT {{ empresa.nit }}, representada legalmente por
+        <strong>{{ responsables.ordenador_gasto.nombre|upper }}</strong>, en su calidad de
+        {{ responsables.ordenador_gasto.cargo }}, quien en adelante se denominará <strong>LA EMPRESA</strong>,
+        por una parte, y por la otra
+        <strong>{{ contratista.nombre_completo|upper }}</strong>, identificado(a) con {{ contratista.tipo_identificacion }}
+        No. {{ contratista.identificacion }}, quien en adelante se denominará <strong>EL CONTRATISTA</strong>,
+        hemos convenido celebrar el presente contrato de obra pública, el cual se regirá por las normas aplicables
+        a las EICE y las disposiciones técnicas que le son inherentes:
+        {% else %}
+        Entre los suscritos a saber: <strong>{{ empresa.razon_social }}</strong>, entidad pública del orden
+        {{ empresa.tipo_entidad }}, identificada con NIT {{ empresa.nit }}, representada legalmente por
+        <strong>{{ responsables.ordenador_gasto.nombre|upper }}</strong>, identificado(a) con cédula de ciudadanía
+        No. {{ responsables.ordenador_gasto.identificacion }}, en su calidad de {{ responsables.ordenador_gasto.cargo }},
+        quien en adelante se denominará <strong>EL CONTRATANTE</strong>, por una parte, y por la otra
+        <strong>{{ contratista.nombre_completo|upper }}</strong>, identificado(a) con {{ contratista.tipo_identificacion }}
+        No. {{ contratista.identificacion }}, quien en adelante se denominará <strong>EL CONTRATISTA</strong>,
+        hemos convenido celebrar el presente contrato de obra pública, de conformidad con el artículo 32 numeral 1
+        de la Ley 80 de 1993, regido por las siguientes cláusulas:
+        {% endif %}
+    </p>
+</div>
+
+<!-- CLÁUSULA PRIMERA - OBJETO -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA PRIMERA - OBJETO DEL CONTRATO</div>
+    <div class="clausula-contenido">
+        <p>{{ contrato.objeto }}</p>
+        <p style="margin-top: 8px;">
+            El presente contrato corresponde a un contrato de obra pública en los términos del artículo 32,
+            numeral 1 de la Ley 80 de 1993.
+        </p>
+    </div>
+</div>
+
+<!-- CLÁUSULA SEGUNDA - ALCANCE -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA SEGUNDA - ALCANCE Y ESPECIFICACIONES TÉCNICAS</div>
+    <div class="clausula-contenido">
+        <p>Para el cumplimiento del objeto contractual, EL CONTRATISTA ejecutará las siguientes obras:</p>
+        {{ contrato.alcance_actividades }}
+        <p style="margin-top: 8px;">
+            Las obras se ejecutarán conforme a los planos, diseños, memorias de cálculo y especificaciones técnicas
+            que hacen parte integral del presente contrato, cumpliendo las normas NSR-10 (Reglamento Colombiano de
+            Construcción Sismo Resistente) y las normas INVIAS vigentes para obras de infraestructura.
+        </p>
+    </div>
+</div>
+
+<!-- CLÁUSULA TERCERA - VALOR -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA TERCERA - VALOR DEL CONTRATO</div>
+    <div class="clausula-contenido">
+        <p>
+            El valor del presente contrato asciende a la suma de <strong>{{ contrato.valor_total|moneda }}</strong>
+            ({{ contrato.valor_total_letras }}), incluidos todos los impuestos, tasas y contribuciones a que haya lugar,
+            de conformidad con el análisis de precios unitarios y el presupuesto oficial aprobado.
+        </p>
+
+        {% if contrato.valor_adiciones > 0 %}
+        <p>
+            <strong>Adiciones:</strong> Se han realizado adiciones por valor de {{ contrato.valor_adiciones|moneda }},
+            para un valor final del contrato de <strong>{{ contrato.valor_final|moneda }}</strong>.
+        </p>
+        {% endif %}
+
+        <div class="info-block">
+            <strong>Disponibilidad Presupuestal:</strong><br>
+            CDP No. {{ presupuestal.numero_cdp }} | RP No. {{ presupuestal.numero_rp }}<br>
+            Rubro: {{ presupuestal.rubro }} - {{ presupuestal.descripcion_rubro }}<br>
+            Fuente: {{ presupuestal.fuente_financiacion }}
+        </div>
+    </div>
+</div>
+
+<!-- CLÁUSULA CUARTA - ANTICIPO -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA CUARTA - ANTICIPO</div>
+    <div class="clausula-contenido">
+        {% if contrato.anticipo_porcentaje and contrato.anticipo_porcentaje > 0 %}
+        <p>
+            EL CONTRATANTE entregará a EL CONTRATISTA, a título de anticipo, la suma equivalente al
+            <strong>{{ contrato.anticipo_porcentaje }}%</strong> del valor total del contrato, esto es
+            <strong>{{ contrato.valor_anticipo|moneda }}</strong>, de conformidad con el artículo 40 de la
+            Ley 80 de 1993 (anticipo máximo del 50% del valor del contrato).
+        </p>
+        <p style="margin-top: 8px;">
+            El anticipo será girado previa presentación de la garantía de manejo del anticipo por el mismo valor
+            (100% del anticipo) y se amortizará en cada acta de obra parcial mediante el descuento proporcional
+            correspondiente al porcentaje pactado, hasta su total amortización.
+        </p>
+        <p style="margin-top: 8px;">
+            EL CONTRATISTA presentará, dentro de los cinco (5) días siguientes al giro del anticipo, el programa
+            de inversión de conformidad con el artículo 91 de la Ley 1474 de 2011. Los recursos del anticipo
+            deberán manejarse en cuenta bancaria separada.
+        </p>
+        {% else %}
+        <p>
+            Para el presente contrato <strong>no se pactó anticipo</strong>. Los pagos se realizarán conforme al
+            cronograma de pagos establecido en la cláusula de forma de pago, previo recibo a satisfacción de
+            cada acta de avance de obra.
+        </p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- CLÁUSULA QUINTA - FORMA DE PAGO -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA QUINTA - FORMA Y PERIODICIDAD DE PAGO</div>
+    <div class="clausula-contenido">
+        <p>{{ contrato.forma_pago_descripcion }}</p>
+        <p style="margin-top: 8px;">
+            Los pagos se realizarán mediante actas parciales de obra debidamente aprobadas por el supervisor/interventor,
+            previa verificación del avance físico de la obra y presentación de los documentos exigidos.
+        </p>
+
+        <h3>Cronograma de Pagos</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 10%;">Acta</th>
+                    <th style="width: 25%;">Concepto</th>
+                    <th style="width: 20%;">Valor</th>
+                    <th style="width: 15%;">%</th>
+                    <th style="width: 15%;">Fecha</th>
+                    <th style="width: 15%;">Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pago in cronograma_pagos %}
+                <tr>
+                    <td style="text-align: center;">{{ pago.numero_cuota }}</td>
+                    <td>{{ pago.concepto }}</td>
+                    <td style="text-align: right;">{{ pago.valor|moneda }}</td>
+                    <td style="text-align: right;">{{ pago.porcentaje }}%</td>
+                    <td>{{ pago.fecha_pago|fecha }}</td>
+                    <td style="text-align: center;">{{ pago.estado }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr style="font-weight: bold; background-color: #e9e9e9;">
+                    <td colspan="2">TOTAL</td>
+                    <td style="text-align: right;">{{ contrato.valor_total|moneda }}</td>
+                    <td style="text-align: right;">100%</td>
+                    <td colspan="2"></td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <p style="margin-top: 15px;">
+            <strong>Requisitos para cada pago:</strong> Acta de avance de obra aprobada por el interventor/supervisor,
+            facturas o cuentas de cobro, certificado de cumplimiento de aportes al sistema de seguridad social
+            integral y parafiscales vigentes, y paz y salvos de los subcontratistas si aplica.
+        </p>
+
+        <p>
+            <strong>Cuenta Bancaria:</strong> Los pagos se efectuarán mediante transferencia electrónica a la
+            cuenta {{ contrato.tipo_cuenta }} No. {{ contrato.numero_cuenta }} del {{ contrato.banco }},
+            a nombre de {{ contratista.nombre_completo }}.
+        </p>
+    </div>
+</div>
+
+<!-- CLÁUSULA SEXTA - PLAZO -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA SEXTA - PLAZO DE EJECUCIÓN</div>
+    <div class="clausula-contenido">
+        <p>
+            El plazo de ejecución de las obras objeto del presente contrato será de
+            <strong>{{ contrato.plazo_dias }} días calendario</strong>
+            ({{ contrato.plazo_meses }} meses aproximadamente), contados a partir de la suscripción del acta de
+            inicio, previo cumplimiento de los requisitos de perfeccionamiento y ejecución del contrato.
+        </p>
+
+        <div class="info-block">
+            <strong>Fecha de Suscripción:</strong> {{ contrato.fecha_suscripcion|fecha_larga }}<br>
+            <strong>Fecha de Inicio:</strong> {{ contrato.fecha_inicio|fecha_larga }}<br>
+            <strong>Fecha de Terminación:</strong> {{ contrato.fecha_terminacion|fecha_larga }}
+        </div>
+
+        {% if contrato.prorrogas %}
+        <p style="margin-top: 10px;"><strong>Prórrogas:</strong></p>
+        <ul>
+            {% for prorroga in contrato.prorrogas %}
+            <li>Prórroga {{ prorroga.numero }}: {{ prorroga.dias_adicionales }} días - Nueva fecha de terminación: {{ prorroga.nueva_fecha_terminacion|fecha }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </div>
+</div>
+
+<!-- CLÁUSULA SÉPTIMA - ENTREGA DEL SITIO DE OBRA -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA SÉPTIMA - ENTREGA DEL SITIO DE OBRA</div>
+    <div class="clausula-contenido">
+        <p>
+            EL CONTRATANTE hará entrega formal del sitio de obra a EL CONTRATISTA mediante acta suscrita por las
+            partes, dentro de los cinco (5) días hábiles siguientes a la suscripción del acta de inicio.
+            El acta de entrega del sitio deberá contener el estado actual del terreno, las condiciones de acceso
+            y los servicios disponibles.
+        </p>
+        <p style="margin-top: 8px;">
+            EL CONTRATISTA es responsable de la custodia, seguridad y conservación de los materiales, equipos
+            y obras ejecutadas desde el momento de la entrega del sitio hasta la suscripción del acta de
+            liquidación del contrato.
+        </p>
+    </div>
+</div>
+
+<!-- CLÁUSULA OCTAVA - OBLIGACIONES DEL CONTRATISTA -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA OCTAVA - OBLIGACIONES DEL CONTRATISTA</div>
+    <div class="clausula-contenido">
+        <p>Además de las obligaciones derivadas del objeto del contrato, EL CONTRATISTA se obliga a:</p>
+        <ol>
+            {% for obligacion in contrato.obligaciones_contratista %}
+            <li>{{ obligacion }}</li>
+            {% endfor %}
+            <li>Cumplir estrictamente las normas NSR-10 (Reglamento Colombiano de Construcción Sismo Resistente)
+                y las normas INVIAS aplicables.</li>
+            <li>Implementar el Plan de Seguridad y Salud en el Trabajo (SST) en la obra, de conformidad con
+                el Decreto 1072 de 2015 y la Resolución 0312 de 2019.</li>
+            <li>Elaborar y presentar el programa de obra (cronograma de actividades) dentro de los tres (3) días
+                hábiles siguientes a la suscripción del acta de inicio.</li>
+            <li>Mantener en obra en todo momento los planos, diseños y especificaciones técnicas aprobados.</li>
+            <li>Obtener todos los permisos, licencias y autorizaciones necesarios para la ejecución de la obra.</li>
+            <li>Responder por los daños y perjuicios causados a terceros durante la ejecución de las obras.</li>
+            <li>Suministrar todos los materiales, equipos, maquinaria y mano de obra necesarios para la correcta
+                ejecución de las obras en los plazos acordados.</li>
+        </ol>
+    </div>
+</div>
+
+<!-- CLÁUSULA NOVENA - OBLIGACIONES DEL CONTRATANTE -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA NOVENA - OBLIGACIONES DEL CONTRATANTE</div>
+    <div class="clausula-contenido">
+        <p>EL CONTRATANTE se obliga a:</p>
+        <ol>
+            {% for obligacion in contrato.obligaciones_contratante %}
+            <li>{{ obligacion }}</li>
+            {% endfor %}
+            <li>Hacer entrega oportuna del sitio de obra en las condiciones pactadas.</li>
+            <li>Designar y mantener activo el supervisor o interventor durante toda la ejecución del contrato.</li>
+            <li>Tramitar oportunamente los pagos correspondientes a las actas de avance aprobadas.</li>
+        </ol>
+    </div>
+</div>
+
+<!-- CLÁUSULA DÉCIMA - INTERVENTORÍA Y SUPERVISIÓN -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA DÉCIMA - INTERVENTORÍA Y SUPERVISIÓN</div>
+    <div class="clausula-contenido">
+        {% if supervisor %}
+        <p>
+            De conformidad con el artículo 83 de la Ley 1474 de 2011, la supervisión e interventoría del presente
+            contrato estará a cargo de <strong>{{ supervisor.nombre_completo }}</strong>,
+            quien ostenta el cargo de {{ supervisor.cargo }}, o quien haga sus veces.
+        </p>
+        {% elif responsables.supervisor %}
+        <p>
+            De conformidad con el artículo 83 de la Ley 1474 de 2011, la supervisión del presente contrato
+            estará a cargo de <strong>{{ responsables.supervisor.nombre }}</strong>,
+            quien ostenta el cargo de {{ responsables.supervisor.cargo }}.
+        </p>
+        {% else %}
+        <p>
+            La interventoría del presente contrato será ejercida por la entidad o persona que designe EL CONTRATANTE
+            mediante acto administrativo, de conformidad con el artículo 83 de la Ley 1474 de 2011.
+        </p>
+        {% endif %}
+        <p style="margin-top: 8px;">
+            El interventor/supervisor ejercerá el control técnico, administrativo, financiero, contable y jurídico
+            sobre el contrato, incluyendo la aprobación de las actas parciales de obra, el control de calidad
+            de los materiales y la verificación del cumplimiento de las normas técnicas aplicables.
+        </p>
+    </div>
+</div>
+
+<!-- CLÁUSULA DÉCIMA PRIMERA - GARANTÍAS -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA DÉCIMA PRIMERA - GARANTÍAS</div>
+    <div class="clausula-contenido">
+        {% if garantias %}
+        <p>
+            EL CONTRATISTA se obliga a constituir y presentar a favor de EL CONTRATANTE las siguientes garantías,
+            de conformidad con el artículo 7 de la Ley 1150 de 2007 y los artículos 2.2.1.2.3.1.1 y siguientes
+            del Decreto 1082 de 2015:
+        </p>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 35%;">Tipo de Garantía</th>
+                    <th style="width: 20%;">Porcentaje</th>
+                    <th style="width: 25%;">Vigencia</th>
+                    <th style="width: 20%;">Amparo</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for garantia in garantias %}
+                <tr>
+                    <td>{{ garantia.tipo_garantia_display }}</td>
+                    <td>{{ garantia.porcentaje_cobertura }}%</td>
+                    <td>{{ garantia.vigencia }}</td>
+                    <td>{{ garantia.valor_asegurado|moneda }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>
+            EL CONTRATISTA deberá constituir las siguientes garantías mínimas para contratos de obra pública:
+        </p>
+        <ul>
+            <li><strong>Cumplimiento:</strong> 20% del valor del contrato — vigencia: plazo del contrato + 4 meses</li>
+            <li><strong>Calidad de la obra:</strong> 10% del valor del contrato — vigencia: 5 años desde el acta de liquidación</li>
+            {% if contrato.anticipo_porcentaje and contrato.anticipo_porcentaje > 0 %}
+            <li><strong>Manejo del anticipo:</strong> 100% del valor del anticipo — vigencia: hasta su total amortización</li>
+            {% endif %}
+            <li><strong>Responsabilidad civil a terceros:</strong> 5% del valor del contrato — vigencia: plazo del contrato</li>
+            <li><strong>Estabilidad y calidad de la obra:</strong> 10% del valor del contrato — vigencia: 5 años desde el acta de recibo final</li>
+        </ul>
+        {% endif %}
+    </div>
+</div>
+
+<!-- CLÁUSULA DÉCIMA SEGUNDA - RESPONSABILIDAD INTEGRAL -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA DÉCIMA SEGUNDA - RESPONSABILIDAD INTEGRAL DEL CONTRATISTA</div>
+    <div class="clausula-contenido">
+        <p>
+            EL CONTRATISTA es responsable de la calidad, idoneidad y buen funcionamiento de la obra ejecutada,
+            de los materiales utilizados y de la mano de obra empleada, de conformidad con los artículos 23,
+            25 y 26 de la Ley 80 de 1993.
+        </p>
+        <p style="margin-top: 8px;">
+            La responsabilidad de EL CONTRATISTA por la calidad e idoneidad de los trabajos ejecutados subsistirá
+            por el término de cinco (5) años contados a partir del acta de recibo final de la obra, período durante
+            el cual deberá responder por los daños o deterioros imputables a defectos de construcción.
+        </p>
+    </div>
+</div>
+
+<!-- CLÁUSULA DÉCIMA TERCERA - INHABILIDADES E INCOMPATIBILIDADES -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA DÉCIMA TERCERA - INHABILIDADES E INCOMPATIBILIDADES</div>
+    <div class="clausula-contenido">
+        <p>
+            EL CONTRATISTA declara bajo la gravedad del juramento que no se encuentra incurso en ninguna de las
+            causales de inhabilidad e incompatibilidad establecidas en la Constitución Política y en la Ley,
+            especialmente las contempladas en los artículos 8 y 9 de la Ley 80 de 1993, modificados por la
+            Ley 1474 de 2011.
+        </p>
+    </div>
+</div>
+
+<!-- CLÁUSULA DÉCIMA CUARTA - MULTAS -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA DÉCIMA CUARTA - MULTAS</div>
+    <div class="clausula-contenido">
+        <p>
+            En caso de mora o incumplimiento parcial de las obligaciones contractuales por parte de EL CONTRATISTA,
+            EL CONTRATANTE podrá imponer multas hasta por un valor diario del {{ contrato.multa_diaria_porcentaje }}%
+            del valor total del contrato, sin que el total de las multas supere el {{ contrato.multa_maxima_porcentaje }}%
+            del valor del contrato.
+        </p>
+    </div>
+</div>
+
+<!-- CLÁUSULA DÉCIMA QUINTA - CLÁUSULA PENAL -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA DÉCIMA QUINTA - CLÁUSULA PENAL PECUNIARIA</div>
+    <div class="clausula-contenido">
+        <p>
+            En caso de declaratoria de incumplimiento total del contrato, EL CONTRATISTA deberá pagar a EL CONTRATANTE
+            a título de cláusula penal pecuniaria, una suma equivalente al {{ contrato.clausula_penal_porcentaje }}%
+            del valor total del contrato, esto es <strong>{{ contrato.valor_clausula_penal|moneda }}</strong>.
+        </p>
+    </div>
+</div>
+
+<!-- CLÁUSULA DÉCIMA SEXTA - CADUCIDAD -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA DÉCIMA SEXTA - CADUCIDAD</div>
+    <div class="clausula-contenido">
+        <p>
+            En caso de incumplimiento grave de las obligaciones a cargo de EL CONTRATISTA, EL CONTRATANTE podrá
+            declarar la caducidad del contrato mediante acto administrativo debidamente motivado, de conformidad
+            con el artículo 18 de la Ley 80 de 1993 y el artículo 86 de la Ley 1474 de 2011.
+        </p>
+    </div>
+</div>
+
+<!-- CLÁUSULA DÉCIMA SÉPTIMA - TERMINACIÓN ANTICIPADA -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA DÉCIMA SÉPTIMA - TERMINACIÓN ANTICIPADA</div>
+    <div class="clausula-contenido">
+        <p>
+            EL CONTRATANTE podrá dar por terminado de manera anticipada el presente contrato, cuando concurran
+            razones de interés público, o cuando por causas no imputables a las partes se haga imposible la
+            ejecución del objeto contractual, de conformidad con el artículo 17 de la Ley 80 de 1993.
+        </p>
+    </div>
+</div>
+
+<!-- CLÁUSULA DÉCIMA OCTAVA - INDEMNIDAD -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA DÉCIMA OCTAVA - INDEMNIDAD</div>
+    <div class="clausula-contenido">
+        <p>
+            EL CONTRATISTA se obliga para con EL CONTRATANTE a mantenerlo indemne de cualquier daño o perjuicio
+            originado en reclamaciones de terceros que se deriven de sus actuaciones o de las de sus subcontratistas
+            o dependientes durante la ejecución de las obras.
+        </p>
+    </div>
+</div>
+
+<!-- CLÁUSULA DÉCIMA NOVENA - RÉGIMEN LEGAL -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA DÉCIMA NOVENA - RÉGIMEN LEGAL APLICABLE</div>
+    <div class="clausula-contenido">
+        <p>El presente contrato se rige por:</p>
+        {% if normas_aplicables %}
+        <ul>
+            {% for norma in normas_aplicables %}<li>{{ norma.titulo_corto }} - {{ norma.descripcion }}</li>{% endfor %}
+            <li>NSR-10 - Reglamento Colombiano de Construcción Sismo Resistente</li>
+            <li>Normas INVIAS vigentes para obras de infraestructura</li>
+            <li>Código Civil y Código de Comercio en lo no previsto en las normas anteriores</li>
+        </ul>
+        {% elif empresa.regimen_contractual == 'DERECHO_PRIVADO_SPD' %}
+        <ul>
+            <li>Ley 142 de 1994, artículo 31 - Régimen de los Servicios Públicos Domiciliarios</li>
+            <li>Ley 689 de 2001 - Modificaciones a la Ley 142 de 1994</li>
+            <li>Manual de Contratación de {{ empresa.razon_social }}</li>
+            <li>NSR-10 - Reglamento Colombiano de Construcción Sismo Resistente</li>
+            <li>Normas INVIAS vigentes para obras de infraestructura</li>
+            <li>Código Civil y Código de Comercio en lo aplicable</li>
+        </ul>
+        {% else %}
+        <ul>
+            <li>Ley 80 de 1993 - Estatuto General de Contratación, artículo 32 numeral 1 (obra pública)</li>
+            <li>Ley 1150 de 2007 - Modificaciones al Estatuto General de Contratación</li>
+            <li>Decreto 1082 de 2015 - Decreto Único Reglamentario del Sector Administrativo de Planeación Nacional</li>
+            <li>Ley 1474 de 2011 - Estatuto Anticorrupción</li>
+            <li>NSR-10 - Reglamento Colombiano de Construcción Sismo Resistente</li>
+            <li>Normas INVIAS vigentes para obras de infraestructura</li>
+            <li>Código Civil y Código de Comercio en lo no previsto en las normas anteriores</li>
+        </ul>
+        {% endif %}
+    </div>
+</div>
+
+<!-- CLÁUSULA VIGÉSIMA - SOLUCIÓN DE CONTROVERSIAS -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA VIGÉSIMA - SOLUCIÓN DE CONTROVERSIAS</div>
+    <div class="clausula-contenido">
+        <p>
+            Las partes acuerdan que en caso de surgir controversias en la ejecución del presente contrato,
+            acudirán en primera instancia al arreglo directo, y de no ser posible, a los mecanismos alternativos
+            de solución de conflictos establecidos en la Ley 446 de 1998 y la Ley 640 de 2001.
+        </p>
+        <p>
+            De no lograrse acuerdo, las partes acudirán a la jurisdicción de lo Contencioso Administrativo,
+            de conformidad con lo establecido en el artículo 75 de la Ley 80 de 1993.
+        </p>
+    </div>
+</div>
+
+<!-- CLÁUSULA VIGÉSIMA PRIMERA - PERFECCIONAMIENTO Y EJECUCIÓN -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA VIGÉSIMA PRIMERA - PERFECCIONAMIENTO Y EJECUCIÓN</div>
+    <div class="clausula-contenido">
+        <p>
+            El presente contrato se perfecciona con la firma de las partes y para su ejecución se requiere:
+        </p>
+        <ol>
+            <li>Aprobación de las garantías</li>
+            <li>Registro presupuestal (RP No. {{ presupuestal.numero_rp }})</li>
+            <li>Publicación en el SECOP II</li>
+            <li>Entrega del anticipo (si aplica)</li>
+            <li>Suscripción del acta de inicio y entrega del sitio de obra</li>
+        </ol>
+    </div>
+</div>
+
+<!-- CLÁUSULA VIGÉSIMA SEGUNDA - DOCUMENTOS DEL CONTRATO -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA VIGÉSIMA SEGUNDA - DOCUMENTOS DEL CONTRATO</div>
+    <div class="clausula-contenido">
+        <p>Hacen parte integral del presente contrato:</p>
+        <ol>
+            <li>Certificado de Disponibilidad Presupuestal (CDP) No. {{ presupuestal.numero_cdp }}</li>
+            <li>Registro Presupuestal (RP) No. {{ presupuestal.numero_rp }}</li>
+            <li>Estudio Previo y Análisis del Sector</li>
+            <li>Planos, diseños y memorias de cálculo</li>
+            <li>Especificaciones técnicas de construcción</li>
+            <li>Presupuesto oficial con análisis de precios unitarios</li>
+            <li>Propuesta económica presentada por EL CONTRATISTA</li>
+            <li>Garantías constituidas</li>
+        </ol>
+    </div>
+</div>
+
+<!-- INFORMACIÓN DE SUSCRIPCIÓN -->
+<div class="clausula">
+    <div class="clausula-titulo">SUSCRIPCIÓN DEL CONTRATO</div>
+    <div class="clausula-contenido">
+        <p>
+            El presente contrato se firma en {{ contrato.lugar_suscripcion }}, a los {{ contrato.fecha_suscripcion|fecha_larga }}.
+        </p>
+    </div>
+</div>
+
+<!-- Metadatos -->
+<div class="metadata">
+    <strong>Información del Documento:</strong><br>
+    Contrato de Obra Pública No. {{ contrato.numero }} - Vigencia {{ metadata.vigencia }}<br>
+    Generado automáticamente por GESPRECON el {{ metadata.fecha_generacion|fecha }}<br>
+    Modalidad: {{ contrato.modalidad_seleccion_display }} | Estado: {{ contrato.estado_display }}
+</div>
+
+{% endblock %}
+
+{% block firmas %}
+<div class="page-break"></div>
+<div class="firmas no-break">
+    <h2 class="text-center" style="margin-bottom: 80px;">FIRMAS DEL CONTRATO DE OBRA PÚBLICA</h2>
+
+    <div class="firma-bloque">
+        <div class="firma-linea">
+            <div class="firma-nombre">{{ responsables.ordenador_gasto.nombre|upper }}</div>
+            <div class="firma-cargo">{{ responsables.ordenador_gasto.cargo }}</div>
+            <div class="firma-cargo">C.C. {{ responsables.ordenador_gasto.identificacion }}</div>
+            <div class="firma-cargo" style="margin-top: 10px;"><strong>EL CONTRATANTE</strong></div>
+            <div class="firma-cargo">{{ empresa.razon_social }}</div>
+        </div>
+    </div>
+
+    <div class="firma-bloque" style="float: right;">
+        <div class="firma-linea">
+            <div class="firma-nombre">{{ contratista.nombre_completo|upper }}</div>
+            <div class="firma-cargo">{{ contratista.tipo_identificacion }}: {{ contratista.identificacion }}</div>
+            <div class="firma-cargo">{{ contratista.direccion }}</div>
+            <div class="firma-cargo" style="margin-top: 10px;"><strong>EL CONTRATISTA</strong></div>
+        </div>
+    </div>
+
+    {% if supervisor %}
+    <div style="clear: both; margin-top: 100px; text-align: center;">
+        <div class="firma-linea" style="width: 50%; margin: 0 auto;">
+            <div class="firma-nombre">{{ supervisor.nombre_completo|upper }}</div>
+            <div class="firma-cargo">{{ supervisor.cargo }}</div>
+            <div class="firma-cargo">{{ supervisor.tipo_identificacion }}: {{ supervisor.identificacion }}</div>
+            <div class="firma-cargo" style="margin-top: 10px;"><strong>INTERVENTOR / SUPERVISOR</strong></div>
+        </div>
+    </div>
+    {% elif responsables.supervisor %}
+    <div style="clear: both; margin-top: 100px; text-align: center;">
+        <div class="firma-linea" style="width: 50%; margin: 0 auto;">
+            <div class="firma-nombre">{{ responsables.supervisor.nombre|upper }}</div>
+            <div class="firma-cargo">{{ responsables.supervisor.cargo }}</div>
+            <div class="firma-cargo" style="margin-top: 10px;"><strong>INTERVENTOR / SUPERVISOR</strong></div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

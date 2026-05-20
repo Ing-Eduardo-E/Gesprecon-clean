@@ -1,0 +1,293 @@
+{% extends "base/base_document.html" %}
+
+{% block title %}Prórroga al Contrato No. {{ contrato.numero }}{% endblock %}
+
+{% block document_title %}OTROSÍ No. {{ acto.numero_otrosi }}<br>PRÓRROGA AL CONTRATO No. {{ contrato.numero }}{% endblock %}
+
+{% block content %}
+<!-- PARTES INTERVINIENTES -->
+<div class="clausula">
+    <p class="text-justify">
+        Entre los suscritos a saber: <strong>{{ empresa.razon_social }}</strong>{% if empresa.es_eice %},
+        Empresa Industrial y Comercial del Estado —{% endif %}, identificada con NIT {{ empresa.nit }},
+        representada legalmente por <strong>{{ responsables.ordenador_gasto.nombre|upper }}</strong>,
+        en su calidad de {{ responsables.ordenador_gasto.cargo }}, quien en adelante se denominará
+        <strong>EL CONTRATANTE</strong>, y <strong>{{ contratista.nombre_completo|upper }}</strong>,
+        identificado(a) con {{ contratista.tipo_identificacion }} No. {{ contratista.identificacion }},
+        denominado(a) <strong>EL CONTRATISTA</strong>, hemos convenido suscribir el presente
+        <strong>Otrosí No. {{ acto.numero_otrosi }} — Prórroga del Plazo</strong> al Contrato No.
+        {{ contrato.numero }}, de conformidad con lo establecido en el artículo 16 y 40 de la
+        Ley 80 de 1993:
+    </p>
+</div>
+
+<!-- ANTECEDENTES -->
+<div class="clausula">
+    <div class="clausula-titulo">ANTECEDENTES</div>
+    <div class="clausula-contenido">
+        <p>
+            <strong>1.</strong> Mediante Contrato No. <strong>{{ contrato.numero }}</strong> suscrito el
+            {{ contrato.fecha_suscripcion|fecha_larga }}, las partes acordaron:
+        </p>
+        <ul>
+            <li><strong>Objeto:</strong> {{ contrato.objeto }}</li>
+            <li><strong>Valor:</strong> {{ contrato.valor_total|moneda }}</li>
+            <li><strong>Plazo original:</strong> {{ acto.plazo_original | default(contrato.plazo_dias) }} días calendario</li>
+            <li><strong>Fecha de inicio:</strong> {{ contrato.fecha_inicio|fecha_larga }}</li>
+            <li><strong>Fecha de terminación original:</strong> {{ acto.fecha_terminacion_original|fecha_larga if acto.fecha_terminacion_original else contrato.fecha_terminacion|fecha_larga }}</li>
+        </ul>
+
+        {% if acto.prorrogas_anteriores %}
+        <p>
+            <strong>2.</strong> Con anterioridad se han suscrito las siguientes prórrogas al contrato:
+        </p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Otrosí No.</th>
+                    <th>Fecha</th>
+                    <th>Días Prorrogados</th>
+                    <th>Nueva Fecha Terminación</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for prorroga in acto.prorrogas_anteriores %}
+                <tr>
+                    <td style="text-align: center;">{{ prorroga.numero }}</td>
+                    <td>{{ prorroga.fecha|fecha }}</td>
+                    <td style="text-align: center;">{{ prorroga.dias_prorrogados }}</td>
+                    <td>{{ prorroga.nueva_fecha_terminacion|fecha }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% endif %}
+
+        <p>
+            <strong>{{ 3 if acto.prorrogas_anteriores else 2 }}.</strong>
+            La fecha de terminación vigente del contrato es el
+            <strong>{{ contrato.fecha_terminacion|fecha_larga }}</strong>.
+        </p>
+
+        <p>
+            <strong>{{ 4 if acto.prorrogas_anteriores else 3 }}.</strong>
+            {{ acto.justificacion_prorroga }}
+        </p>
+
+        <p>
+            Las partes reconocen que la prórroga del plazo no implica modificación del valor del
+            contrato ni del objeto contractual, sino únicamente el ajuste de las fechas de ejecución.
+        </p>
+    </div>
+</div>
+
+<!-- ESTADO DE EJECUCIÓN -->
+<div class="clausula">
+    <div class="clausula-titulo">ESTADO DE EJECUCIÓN AL MOMENTO DE LA PRÓRROGA</div>
+    <div class="clausula-contenido">
+        <table>
+            <tr>
+                <td style="width: 45%; font-weight: bold;">Avance físico:</td>
+                <td><strong>{{ acto.avance_fisico | default('__') }}%</strong></td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Avance financiero:</td>
+                <td><strong>{{ acto.avance_financiero | default('__') }}%</strong></td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Valor ejecutado:</td>
+                <td>{{ acto.valor_ejecutado | moneda if acto.valor_ejecutado else '______________' }}</td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Valor pendiente de ejecutar:</td>
+                <td>{{ acto.valor_pendiente | moneda if acto.valor_pendiente else '______________' }}</td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Días ejecutados:</td>
+                <td>{{ acto.dias_ejecutados | default('__') }} días calendario</td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Días restantes (antes de prórroga):</td>
+                <td>{{ acto.dias_pendientes | default('__') }} días calendario</td>
+            </tr>
+        </table>
+
+        {% if acto.descripcion_avance %}
+        <p style="margin-top: 10px;"><strong>Descripción del estado de avance:</strong></p>
+        <p>{{ acto.descripcion_avance }}</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- ESTIPULACIONES -->
+<div class="clausula">
+    <div class="clausula-titulo">ESTIPULACIONES</div>
+    <div class="clausula-contenido">
+
+        <p>
+            <strong>PRIMERA — PRÓRROGA DEL PLAZO.</strong> Las partes acuerdan prorrogar el plazo de
+            ejecución del Contrato No. {{ contrato.numero }} en
+            <strong>{{ acto.dias_prorrogados }} días calendario</strong>
+            ({{ acto.meses_prorrogados | default('') }}{% if acto.meses_prorrogados %} meses aproximadamente{% endif %}),
+            en razón a: {{ acto.motivo_prorroga }}.
+        </p>
+
+        <p>
+            <strong>SEGUNDA — NUEVO PLAZO Y FECHA DE TERMINACIÓN.</strong> Con la presente prórroga,
+            el plazo total de ejecución y la fecha de terminación del contrato quedan así:
+        </p>
+        <div class="info-block">
+            <table style="border: none;">
+                <tr>
+                    <td style="width: 50%; border: none; font-weight: bold;">Plazo original del contrato:</td>
+                    <td style="border: none;">{{ acto.plazo_original | default(contrato.plazo_dias) }} días</td>
+                </tr>
+                {% if acto.total_dias_prorrogados_anterior and acto.total_dias_prorrogados_anterior > 0 %}
+                <tr>
+                    <td style="border: none; font-weight: bold;">Prórrogas anteriores acumuladas:</td>
+                    <td style="border: none;">{{ acto.total_dias_prorrogados_anterior }} días</td>
+                </tr>
+                {% endif %}
+                <tr>
+                    <td style="border: none; font-weight: bold;">Presente prórroga:</td>
+                    <td style="border: none;"><strong>{{ acto.dias_prorrogados }} días</strong></td>
+                </tr>
+                <tr style="border-top: 1px solid #ccc;">
+                    <td style="border: none; font-weight: bold;">Nuevo plazo total:</td>
+                    <td style="border: none;"><strong>{{ acto.nuevo_plazo_total }} días calendario</strong></td>
+                </tr>
+                <tr>
+                    <td style="border: none; font-weight: bold;">Nueva fecha de terminación:</td>
+                    <td style="border: none;"><strong>{{ acto.nueva_fecha_terminacion|fecha_larga }}</strong></td>
+                </tr>
+            </table>
+        </div>
+
+        <p>
+            <strong>TERCERA — GARANTÍAS.</strong> EL CONTRATISTA deberá ampliar la vigencia de las
+            garantías constituidas hasta cubrir el nuevo plazo del contrato, dentro de los cinco (5)
+            días hábiles siguientes a la suscripción del presente otrosí, a saber:
+        </p>
+        {% if garantias %}
+        <ul>
+            {% for garantia in garantias %}
+            <li>{{ garantia.tipo_garantia_display }} — extender hasta {{ acto.nueva_fecha_terminacion|fecha }}</li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <ul>
+            <li>Garantía de cumplimiento — extender hasta {{ acto.nueva_fecha_terminacion|fecha }}</li>
+            <li>Demás garantías vigentes — extender conforme al nuevo plazo</li>
+        </ul>
+        {% endif %}
+
+        <p>
+            <strong>CUARTA — SIN MODIFICACIÓN DEL VALOR.</strong> La presente prórroga no implica
+            modificación alguna en el valor del contrato, que permanece en
+            <strong>{{ contrato.valor_total|moneda }}</strong>. Tampoco modifica el objeto, las
+            especificaciones técnicas, la supervisión ni las demás condiciones contractuales.
+        </p>
+
+        <p>
+            <strong>QUINTA — DEMÁS CONDICIONES.</strong> Las demás estipulaciones del Contrato No.
+            {{ contrato.numero }} permanecen vigentes e inalteradas.
+        </p>
+    </div>
+</div>
+
+<!-- CERTIFICACIÓN DEL SUPERVISOR -->
+<div class="clausula">
+    <div class="clausula-titulo">CERTIFICACIÓN DEL SUPERVISOR</div>
+    <div class="clausula-contenido">
+        {% if supervisor %}
+        <p>
+            <strong>{{ supervisor.nombre_completo|upper }}</strong>, en su calidad de supervisor del contrato,
+            certifica que:
+        </p>
+        {% elif responsables.supervisor %}
+        <p>
+            <strong>{{ responsables.supervisor.nombre|upper }}</strong>, en su calidad de supervisor del contrato,
+            certifica que:
+        </p>
+        {% endif %}
+        <ol>
+            <li>El avance del contrato es del <strong>{{ acto.avance_fisico | default('__') }}%</strong>
+                físico al momento de la presente prórroga.</li>
+            <li>La prórroga solicitada se encuentra debidamente justificada por circunstancias que no son
+                imputables al contratista / son necesarias para el adecuado cumplimiento del objeto contractual.</li>
+            <li>La ampliación del plazo no afecta las condiciones técnicas y económicas del contrato.</li>
+        </ol>
+
+        {% if acto.firma_certificacion_supervisor %}
+        <p>{{ acto.firma_certificacion_supervisor }}</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- CONSTANCIAS FINALES -->
+<div class="clausula">
+    <div class="clausula-titulo">CONSTANCIAS FINALES</div>
+    <div class="clausula-contenido">
+        <p>
+            En constancia de lo anterior, las partes suscriben el presente otrosí en
+            {{ acto.lugar_suscripcion | default(empresa.municipio) }}, el {{ acto.fecha_acta|fecha_larga }},
+            en tres (3) ejemplares del mismo tenor y valor.
+        </p>
+    </div>
+</div>
+
+<!-- Metadatos -->
+<div class="metadata">
+    <strong>Información del Documento:</strong><br>
+    Otrosí No. {{ acto.numero_otrosi }} — Prórroga al Contrato {{ contrato.numero }}<br>
+    Nueva fecha de terminación: {{ acto.nueva_fecha_terminacion|fecha }}<br>
+    Generado automáticamente por GESPRECON el {{ metadata.fecha_generacion|fecha }}<br>
+    Vigencia {{ metadata.vigencia }}
+</div>
+
+{% endblock %}
+
+{% block firmas %}
+<div class="page-break"></div>
+<div class="firmas no-break">
+    <h2 class="text-center" style="margin-bottom: 80px;">FIRMAS — OTROSÍ No. {{ acto.numero_otrosi }} (PRÓRROGA)</h2>
+
+    <div class="firma-bloque">
+        <div class="firma-linea">
+            <div class="firma-nombre">{{ responsables.ordenador_gasto.nombre|upper }}</div>
+            <div class="firma-cargo">{{ responsables.ordenador_gasto.cargo }}</div>
+            <div class="firma-cargo">C.C. {{ responsables.ordenador_gasto.identificacion }}</div>
+            <div class="firma-cargo" style="margin-top: 10px;"><strong>EL CONTRATANTE</strong></div>
+            <div class="firma-cargo">{{ empresa.razon_social }}</div>
+        </div>
+    </div>
+
+    <div class="firma-bloque" style="float: right;">
+        <div class="firma-linea">
+            <div class="firma-nombre">{{ contratista.nombre_completo|upper }}</div>
+            <div class="firma-cargo">{{ contratista.tipo_identificacion }}: {{ contratista.identificacion }}</div>
+            <div class="firma-cargo">{{ contratista.direccion }}</div>
+            <div class="firma-cargo" style="margin-top: 10px;"><strong>EL CONTRATISTA</strong></div>
+        </div>
+    </div>
+
+    {% if supervisor %}
+    <div style="clear: both; margin-top: 100px; text-align: center;">
+        <div class="firma-linea" style="width: 50%; margin: 0 auto;">
+            <div class="firma-nombre">{{ supervisor.nombre_completo|upper }}</div>
+            <div class="firma-cargo">{{ supervisor.cargo }}</div>
+            <div class="firma-cargo">{{ supervisor.tipo_identificacion }}: {{ supervisor.identificacion }}</div>
+            <div class="firma-cargo" style="margin-top: 10px;"><strong>SUPERVISOR DEL CONTRATO</strong></div>
+        </div>
+    </div>
+    {% elif responsables.supervisor %}
+    <div style="clear: both; margin-top: 100px; text-align: center;">
+        <div class="firma-linea" style="width: 50%; margin: 0 auto;">
+            <div class="firma-nombre">{{ responsables.supervisor.nombre|upper }}</div>
+            <div class="firma-cargo">{{ responsables.supervisor.cargo }}</div>
+            <div class="firma-cargo" style="margin-top: 10px;"><strong>SUPERVISOR DEL CONTRATO</strong></div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gesprecon.example/events/core/tenant_updated.v1.schema.json",
+  "title": "core.tenant.updated.v1",
+  "description": "Emitido cuando se actualizan campos de una empresa. Producer: core-platform.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["empresa_id", "cambios", "tenant_id"],
+  "properties": {
+    "empresa_id": { "type": "string", "format": "uuid" },
+    "tenant_id":  { "type": "string", "format": "uuid" },
+    "cambios": {
+      "type": "array",
+      "description": "Lista de campos modificados.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["campo"],
+        "properties": {
+          "campo":     { "type": "string" },
+          "anterior":  {},
+          "nuevo":     {}
+        }
+      }
+    }
+  }
+}

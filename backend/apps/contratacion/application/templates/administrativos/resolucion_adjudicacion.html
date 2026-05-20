@@ -1,0 +1,223 @@
+{% extends "base/base_document.html" %}
+
+{% block title %}Resolución de Adjudicación - Proceso {{ estudio.numero_estudio }}{% endblock %}
+
+{% block document_title %}RESOLUCIÓN No. {{ acto.numero_resolucion }}<br>DE {{ acto.fecha_resolucion.year }}<br><br>"POR MEDIO DE LA CUAL SE ADJUDICA EL PROCESO DE SELECCIÓN<br>No. {{ estudio.numero_estudio }}"{% endblock %}
+
+{% block content %}
+<!-- ENCABEZADO LEGAL -->
+<div class="clausula">
+    <p class="text-justify">
+        <strong>{{ responsables.ordenador_gasto.nombre|upper }}</strong>,
+        {{ responsables.ordenador_gasto.cargo }} de {{ empresa.razon_social }},
+        en uso de sus facultades legales y en especial las conferidas por la
+        Ley 80 de 1993, Ley 1150 de 2007 y el Decreto 1082 de 2015,
+    </p>
+</div>
+
+<!-- CONSIDERANDOS -->
+<div class="clausula">
+    <div class="clausula-titulo">CONSIDERANDO:</div>
+    <div class="clausula-contenido">
+        <p>
+            <strong>1.</strong> Que {{ empresa.razon_social }} adelantó el proceso de selección No.
+            <strong>{{ estudio.numero_estudio }}</strong>, mediante la modalidad de
+            <strong>{{ estudio.modalidad_seleccion_display }}</strong>, cuyo objeto es:
+            <em>{{ estudio.objeto_estudio }}</em>.
+        </p>
+
+        <p>
+            <strong>2.</strong> Que el proceso de selección se publicó en el SECOP II el
+            {{ acto.fecha_publicacion_secop|fecha_larga }}, cumpliendo con los plazos y
+            procedimientos establecidos en el Decreto 1082 de 2015.
+        </p>
+
+        <p>
+            <strong>3.</strong> Que la entidad recibió {{ acto.numero_propuestas_recibidas }} propuesta(s)
+            dentro del plazo establecido en el pliego de condiciones.
+        </p>
+
+        <p>
+            <strong>4.</strong> Que el comité evaluador designado mediante
+            {{ acto.acto_designacion_comite }}, procedió a evaluar las propuestas con base en los
+            criterios de selección objetivos establecidos en el pliego de condiciones.
+        </p>
+
+        {% if acto.informe_evaluacion %}
+        <p>
+            <strong>5.</strong> Que el informe de evaluación fue publicado el
+            {{ acto.fecha_publicacion_evaluacion|fecha_larga }} y durante el período de traslado
+            {% if acto.numero_observaciones > 0 %}
+            se recibieron {{ acto.numero_observaciones }} observación(es), las cuales fueron respondidas
+            mediante {{ acto.acto_respuesta_observaciones }}.
+            {% else %}
+            no se presentaron observaciones.
+            {% endif %}
+        </p>
+        {% endif %}
+
+        <p>
+            <strong>{{ acto.numero_considerando_adjudicacion | default(6) }}.</strong>
+            Que de conformidad con el informe de evaluación y calificación definitivo, el proponente
+            <strong>{{ contratista.nombre_completo|upper }}</strong>, identificado con
+            {{ contratista.tipo_identificacion }} No. {{ contratista.identificacion }}, obtuvo el
+            mayor puntaje total de <strong>{{ acto.puntaje_adjudicatario | default('___') }}</strong> puntos,
+            resultando como el proponente habilitado mejor calificado conforme a los criterios de selección.
+        </p>
+
+        <p>
+            <strong>{{ acto.numero_considerando_valor | default(7) }}.</strong>
+            Que el valor de la propuesta económica del adjudicatario es de
+            <strong>{{ contrato.valor_total|moneda }}</strong> ({{ contrato.valor_total_letras }}),
+            el cual es inferior o igual al presupuesto oficial de {{ estudio.valor_estimado|moneda }}.
+        </p>
+
+        <p>
+            <strong>{{ acto.numero_considerando_presupuesto | default(8) }}.</strong>
+            Que existe disponibilidad presupuestal certificada mediante CDP No.
+            {{ presupuestal.numero_cdp }} por valor de {{ presupuestal.valor_cdp|moneda }},
+            expedido con cargo al rubro {{ presupuestal.rubro }} — {{ presupuestal.descripcion_rubro }}.
+        </p>
+
+        {% if acto.considerandos_adicionales %}
+        {% for considerando in acto.considerandos_adicionales %}
+        <p>
+            <strong>{{ loop.index + 8 }}.</strong> {{ considerando }}
+        </p>
+        {% endfor %}
+        {% endif %}
+    </div>
+</div>
+
+<!-- PARTE RESOLUTIVA -->
+<div class="clausula">
+    <div class="clausula-titulo">RESUELVE:</div>
+    <div class="clausula-contenido">
+
+        <p>
+            <strong>ARTÍCULO PRIMERO — ADJUDICACIÓN.</strong> Adjudicar el proceso de selección No.
+            <strong>{{ estudio.numero_estudio }}</strong> — <em>{{ estudio.modalidad_seleccion_display }}</em>,
+            al proponente <strong>{{ contratista.nombre_completo|upper }}</strong>, identificado con
+            {{ contratista.tipo_identificacion }} No. {{ contratista.identificacion }}, por ser el
+            proponente habilitado que obtuvo el mayor puntaje definitivo y presentó la mejor oferta
+            de acuerdo con los criterios de selección objetivos del pliego de condiciones.
+        </p>
+
+        <p>
+            <strong>ARTÍCULO SEGUNDO — OBJETO.</strong> El objeto del contrato a suscribir es:
+            <em>{{ estudio.objeto_estudio }}</em>.
+        </p>
+
+        <p>
+            <strong>ARTÍCULO TERCERO — VALOR.</strong> El valor del contrato a suscribir asciende a la
+            suma de <strong>{{ contrato.valor_total|moneda }}</strong> ({{ contrato.valor_total_letras }}),
+            incluidos todos los impuestos, tasas y contribuciones a que haya lugar.
+        </p>
+
+        <p>
+            <strong>ARTÍCULO CUARTO — PLAZO.</strong> El plazo de ejecución del contrato será de
+            <strong>{{ contrato.plazo_dias }} días calendario</strong> ({{ contrato.plazo_meses }} meses
+            aproximadamente), contados a partir del cumplimiento de los requisitos de perfeccionamiento
+            y ejecución del contrato.
+        </p>
+
+        <p>
+            <strong>ARTÍCULO QUINTO — DISPONIBILIDAD PRESUPUESTAL.</strong> El contrato se imputará al
+            CDP No. {{ presupuestal.numero_cdp }}, Rubro {{ presupuestal.rubro }} —
+            {{ presupuestal.descripcion_rubro }}, Fuente: {{ presupuestal.fuente_financiacion }}.
+        </p>
+
+        <p>
+            <strong>ARTÍCULO SEXTO — NOTIFICACIÓN Y RECURSOS.</strong> La presente resolución se
+            notifica personalmente al adjudicatario y a los demás proponentes participantes. Contra
+            esta decisión no procede recurso alguno, de conformidad con el artículo 77 de la Ley 80
+            de 1993 (las actuaciones en los procesos de selección no son susceptibles de recurso de
+            reposición).
+        </p>
+
+        <p>
+            <strong>ARTÍCULO SÉPTIMO — SUSCRIPCIÓN DEL CONTRATO.</strong> El adjudicatario dispone
+            de {{ acto.dias_suscripcion_contrato | default(3) }} días hábiles siguientes a la
+            ejecutoria de la presente resolución para suscribir el contrato. En caso de no hacerlo,
+            se hará efectiva la garantía de seriedad de la oferta y se adjudicará al siguiente
+            proponente elegible o se declarará desierto el proceso.
+        </p>
+
+        <p>
+            <strong>ARTÍCULO OCTAVO — PUBLICACIÓN.</strong> La presente resolución se publicará en el
+            SECOP II en los términos del artículo 2.2.1.1.1.5.1 del Decreto 1082 de 2015.
+        </p>
+
+        <p>
+            <strong>ARTÍCULO NOVENO — VIGENCIA.</strong> La presente resolución rige a partir de la
+            fecha de su expedición.
+        </p>
+    </div>
+</div>
+
+<!-- CUADRO COMPARATIVO DE PROPUESTAS -->
+{% if acto.tabla_evaluacion %}
+<div class="clausula">
+    <div class="clausula-titulo">ANEXO — CUADRO COMPARATIVO DE EVALUACIÓN</div>
+    <div class="clausula-contenido">
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 30%;">Proponente</th>
+                    <th style="width: 20%;">Propuesta Económica</th>
+                    <th style="width: 20%;">Puntaje Técnico</th>
+                    <th style="width: 15%;">Puntaje Económico</th>
+                    <th style="width: 15%;">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for fila in acto.tabla_evaluacion %}
+                <tr {% if fila.adjudicatario %}style="background-color: #d4edda; font-weight: bold;"{% endif %}>
+                    <td>{{ fila.proponente }}</td>
+                    <td style="text-align: right;">{{ fila.valor_propuesta|moneda }}</td>
+                    <td style="text-align: center;">{{ fila.puntaje_tecnico }}</td>
+                    <td style="text-align: center;">{{ fila.puntaje_economico }}</td>
+                    <td style="text-align: center;">{{ fila.puntaje_total }} {% if fila.adjudicatario %}★{% endif %}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+
+<!-- Metadatos -->
+<div class="metadata">
+    <strong>Información del Documento:</strong><br>
+    Resolución No. {{ acto.numero_resolucion }} de {{ acto.fecha_resolucion.year }} — Proceso {{ estudio.numero_estudio }}<br>
+    Generada automáticamente por GESPRECON el {{ metadata.fecha_generacion|fecha }}<br>
+    Vigencia: {{ metadata.vigencia }}
+</div>
+
+{% endblock %}
+
+{% block firmas %}
+<div class="page-break"></div>
+<div class="firmas no-break">
+    <h2 class="text-center" style="margin-bottom: 30px;">FIRMA</h2>
+
+    <p class="text-center" style="margin-bottom: 80px;">
+        Dado en {{ empresa.municipio }}, a los {{ acto.fecha_resolucion|fecha_larga }}.
+    </p>
+
+    <div style="text-align: center; margin-top: 80px;">
+        <div class="firma-linea" style="width: 60%; margin: 0 auto;">
+            <div class="firma-nombre">{{ responsables.ordenador_gasto.nombre|upper }}</div>
+            <div class="firma-cargo">{{ responsables.ordenador_gasto.cargo }}</div>
+            <div class="firma-cargo">{{ empresa.razon_social }}</div>
+            <div class="firma-cargo">C.C. {{ responsables.ordenador_gasto.identificacion }}</div>
+        </div>
+    </div>
+
+    <div style="margin-top: 60px;">
+        <p><strong>Proyectó:</strong> {{ acto.proyecto_nombre | default(estudio.elaborado_por_nombre) }}</p>
+        <p><strong>Revisó:</strong> {{ acto.reviso_nombre | default('Oficina Jurídica') }}</p>
+        <p><strong>Aprobó:</strong> {{ responsables.ordenador_gasto.nombre }}</p>
+    </div>
+</div>
+{% endblock %}

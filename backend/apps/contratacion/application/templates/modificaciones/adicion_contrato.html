@@ -1,0 +1,270 @@
+{% extends "base/base_document.html" %}
+
+{% block title %}Adición al Contrato No. {{ contrato.numero }}{% endblock %}
+
+{% block document_title %}OTROSÍ No. {{ acto.numero_otrosi }}<br>ADICIÓN AL CONTRATO No. {{ contrato.numero }}{% endblock %}
+
+{% block content %}
+<!-- PARTES INTERVINIENTES -->
+<div class="clausula">
+    <p class="text-justify">
+        Entre los suscritos a saber: <strong>{{ empresa.razon_social }}</strong>{% if empresa.es_eice %},
+        Empresa Industrial y Comercial del Estado —{% endif %}, identificada con NIT {{ empresa.nit }},
+        representada legalmente por <strong>{{ responsables.ordenador_gasto.nombre|upper }}</strong>,
+        en su calidad de {{ responsables.ordenador_gasto.cargo }}, quien en adelante se denominará
+        <strong>EL CONTRATANTE</strong>, y <strong>{{ contratista.nombre_completo|upper }}</strong>,
+        identificado(a) con {{ contratista.tipo_identificacion }} No. {{ contratista.identificacion }},
+        denominado(a) <strong>EL CONTRATISTA</strong>, hemos convenido suscribir el presente
+        <strong>Otrosí No. {{ acto.numero_otrosi }} — Adición en Valor</strong> al Contrato No.
+        {{ contrato.numero }}, de conformidad con el artículo 40 de la Ley 80 de 1993:
+    </p>
+</div>
+
+<!-- ANTECEDENTES -->
+<div class="clausula">
+    <div class="clausula-titulo">ANTECEDENTES</div>
+    <div class="clausula-contenido">
+        <p>
+            <strong>1.</strong> Mediante Contrato No. <strong>{{ contrato.numero }}</strong> suscrito el
+            {{ contrato.fecha_suscripcion|fecha_larga }}, las partes acordaron:
+        </p>
+        <ul>
+            <li><strong>Objeto:</strong> {{ contrato.objeto }}</li>
+            <li><strong>Valor original:</strong> {{ contrato.valor_original | moneda if contrato.valor_original else contrato.valor_total|moneda }}</li>
+            <li><strong>Plazo original:</strong> {{ contrato.plazo_dias }} días calendario</li>
+            <li><strong>Fecha de terminación:</strong> {{ contrato.fecha_terminacion|fecha_larga }}</li>
+        </ul>
+
+        {% if acto.adiciones_anteriores %}
+        <p>
+            <strong>2.</strong> Con anterioridad se han suscrito las siguientes adiciones al contrato:
+        </p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Otrosí No.</th>
+                    <th>Fecha</th>
+                    <th>Valor Adicionado</th>
+                    <th>Concepto</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for adicion in acto.adiciones_anteriores %}
+                <tr>
+                    <td style="text-align: center;">{{ adicion.numero }}</td>
+                    <td>{{ adicion.fecha|fecha }}</td>
+                    <td style="text-align: right;">{{ adicion.valor|moneda }}</td>
+                    <td>{{ adicion.concepto }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% endif %}
+
+        <p>
+            <strong>{{ loop.index + 2 if acto.adiciones_anteriores else 2 }}.</strong>
+            El valor total del contrato incluyendo adiciones anteriores asciende a
+            {{ contrato.valor_total|moneda }}.
+        </p>
+
+        <p>
+            <strong>{{ loop.index + 3 if acto.adiciones_anteriores else 3 }}.</strong>
+            {{ acto.justificacion_adicion }}
+        </p>
+
+        <p>
+            El artículo 40, parágrafo de la Ley 80 de 1993, establece que los contratos no podrán adicionarse
+            en más del cincuenta por ciento (50%) de su valor inicial expresado en salarios mínimos legales
+            mensuales vigentes. Se verifica que la presente adición cumple con dicho límite.
+        </p>
+    </div>
+</div>
+
+<!-- VERIFICACIÓN DEL LÍMITE LEGAL -->
+<div class="clausula">
+    <div class="clausula-titulo">VERIFICACIÓN DEL LÍMITE LEGAL DE ADICIÓN (Art. 40 Ley 80/1993)</div>
+    <div class="clausula-contenido">
+        <table>
+            <tr>
+                <td style="width: 55%; font-weight: bold;">Valor inicial del contrato:</td>
+                <td>{{ acto.valor_inicial_contrato | moneda if acto.valor_inicial_contrato else contrato.valor_total|moneda }}</td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Límite máximo de adición (50%):</td>
+                <td>{{ acto.limite_maximo_adicion | moneda }}</td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Total adicionado anteriormente:</td>
+                <td>{{ acto.total_adicionado_anterior | moneda if acto.total_adicionado_anterior else '$0' }}</td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Valor de la presente adición:</td>
+                <td><strong>{{ acto.valor_adicion|moneda }}</strong></td>
+            </tr>
+            <tr style="background-color: #e9e9e9;">
+                <td style="font-weight: bold;">Total adiciones acumuladas:</td>
+                <td><strong>{{ acto.total_adiciones_acumuladas | moneda }}</strong></td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">¿Supera el límite del 50%?</td>
+                <td style="font-weight: bold; color: green;">NO — Cumple con Art. 40 Ley 80/1993</td>
+            </tr>
+        </table>
+
+        <div class="info-block" style="margin-top: 10px;">
+            <strong>CDP de respaldo para la adición:</strong><br>
+            CDP No. {{ acto.cdp_adicion | default(presupuestal.numero_cdp) }}
+            — Valor: {{ acto.valor_adicion|moneda }}<br>
+            Rubro: {{ presupuestal.rubro }} — {{ presupuestal.descripcion_rubro }}<br>
+            Fuente: {{ presupuestal.fuente_financiacion }}
+        </div>
+    </div>
+</div>
+
+<!-- CLÁUSULAS -->
+<div class="clausula">
+    <div class="clausula-titulo">ESTIPULACIONES</div>
+    <div class="clausula-contenido">
+
+        <p>
+            <strong>PRIMERA — ADICIÓN EN VALOR.</strong> Las partes acuerdan adicionar el Contrato No.
+            {{ contrato.numero }} en la suma de <strong>{{ acto.valor_adicion|moneda }}</strong>
+            ({{ acto.valor_adicion_letras }}), en razón a {{ acto.motivo_adicion }}.
+        </p>
+
+        <p>
+            <strong>SEGUNDA — NUEVO VALOR TOTAL.</strong> Con la presente adición, el valor total del
+            contrato queda establecido en <strong>{{ acto.nuevo_valor_total|moneda }}</strong>
+            ({{ acto.nuevo_valor_total_letras }}), discriminado así:
+        </p>
+        <ul>
+            <li>Valor original del contrato: {{ acto.valor_inicial_contrato | moneda if acto.valor_inicial_contrato else '____________' }}</li>
+            {% if acto.total_adicionado_anterior and acto.total_adicionado_anterior > 0 %}
+            <li>Adiciones anteriores: {{ acto.total_adicionado_anterior|moneda }}</li>
+            {% endif %}
+            <li><strong>Presente adición (Otrosí No. {{ acto.numero_otrosi }}):</strong> {{ acto.valor_adicion|moneda }}</li>
+            <li><strong>Nuevo valor total: {{ acto.nuevo_valor_total|moneda }}</strong></li>
+        </ul>
+
+        <p>
+            <strong>TERCERA — DISPONIBILIDAD PRESUPUESTAL.</strong> El mayor valor de la presente adición
+            está respaldado con el CDP No. {{ acto.cdp_adicion | default(presupuestal.numero_cdp) }}
+            por valor de {{ acto.valor_adicion|moneda }}, expedido con cargo al rubro
+            {{ presupuestal.rubro }} — {{ presupuestal.descripcion_rubro }}.
+        </p>
+
+        {% if acto.modifica_alcance %}
+        <p>
+            <strong>CUARTA — AJUSTE DEL ALCANCE.</strong> El mayor valor corresponde a la ejecución
+            de las siguientes actividades adicionales al objeto original:
+        </p>
+        {{ acto.descripcion_alcance_adicional }}
+        {% endif %}
+
+        <p>
+            <strong>{{ 'QUINTA' if acto.modifica_alcance else 'CUARTA' }} — DEMÁS CONDICIONES.</strong>
+            Las demás estipulaciones del Contrato No. {{ contrato.numero }} permanecen vigentes e inalteradas.
+            En particular, el plazo de ejecución, las garantías, la supervisión y las demás cláusulas
+            contractuales continúan sin modificación alguna, salvo lo expresamente pactado en el presente
+            otrosí.
+        </p>
+    </div>
+</div>
+
+<!-- CRONOGRAMA DE PAGOS ACTUALIZADO -->
+{% if cronograma_pagos %}
+<div class="clausula">
+    <div class="clausula-titulo">CRONOGRAMA DE PAGOS ACTUALIZADO</div>
+    <div class="clausula-contenido">
+        <table>
+            <thead>
+                <tr>
+                    <th>Cuota</th>
+                    <th>Concepto</th>
+                    <th>Valor</th>
+                    <th>%</th>
+                    <th>Fecha</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pago in cronograma_pagos %}
+                <tr>
+                    <td style="text-align: center;">{{ pago.numero_cuota }}</td>
+                    <td>{{ pago.concepto }}</td>
+                    <td style="text-align: right;">{{ pago.valor|moneda }}</td>
+                    <td style="text-align: right;">{{ pago.porcentaje }}%</td>
+                    <td>{{ pago.fecha_pago|fecha }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr style="font-weight: bold; background-color: #e9e9e9;">
+                    <td colspan="2">NUEVO VALOR TOTAL</td>
+                    <td style="text-align: right;">{{ acto.nuevo_valor_total|moneda }}</td>
+                    <td style="text-align: right;">100%</td>
+                    <td></td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>
+{% endif %}
+
+<!-- CONSTANCIAS -->
+<div class="clausula">
+    <div class="clausula-titulo">CONSTANCIAS FINALES</div>
+    <div class="clausula-contenido">
+        <p>
+            En constancia de lo anterior, las partes suscriben el presente otrosí en
+            {{ acto.lugar_suscripcion | default(empresa.municipio) }}, el {{ acto.fecha_acta|fecha_larga }},
+            en tres (3) ejemplares del mismo tenor y valor.
+        </p>
+    </div>
+</div>
+
+<!-- Metadatos -->
+<div class="metadata">
+    <strong>Información del Documento:</strong><br>
+    Otrosí No. {{ acto.numero_otrosi }} — Adición al Contrato {{ contrato.numero }}<br>
+    Nuevo valor total: {{ acto.nuevo_valor_total|moneda }}<br>
+    Generado automáticamente por GESPRECON el {{ metadata.fecha_generacion|fecha }}<br>
+    Vigencia {{ metadata.vigencia }}
+</div>
+
+{% endblock %}
+
+{% block firmas %}
+<div class="page-break"></div>
+<div class="firmas no-break">
+    <h2 class="text-center" style="margin-bottom: 80px;">FIRMAS — OTROSÍ No. {{ acto.numero_otrosi }} (ADICIÓN)</h2>
+
+    <div class="firma-bloque">
+        <div class="firma-linea">
+            <div class="firma-nombre">{{ responsables.ordenador_gasto.nombre|upper }}</div>
+            <div class="firma-cargo">{{ responsables.ordenador_gasto.cargo }}</div>
+            <div class="firma-cargo">C.C. {{ responsables.ordenador_gasto.identificacion }}</div>
+            <div class="firma-cargo" style="margin-top: 10px;"><strong>EL CONTRATANTE</strong></div>
+            <div class="firma-cargo">{{ empresa.razon_social }}</div>
+        </div>
+    </div>
+
+    <div class="firma-bloque" style="float: right;">
+        <div class="firma-linea">
+            <div class="firma-nombre">{{ contratista.nombre_completo|upper }}</div>
+            <div class="firma-cargo">{{ contratista.tipo_identificacion }}: {{ contratista.identificacion }}</div>
+            <div class="firma-cargo">{{ contratista.direccion }}</div>
+            <div class="firma-cargo" style="margin-top: 10px;"><strong>EL CONTRATISTA</strong></div>
+        </div>
+    </div>
+
+    {% if supervisor %}
+    <div style="clear: both; margin-top: 100px; text-align: center;">
+        <div class="firma-linea" style="width: 50%; margin: 0 auto;">
+            <div class="firma-nombre">{{ supervisor.nombre_completo|upper }}</div>
+            <div class="firma-cargo">{{ supervisor.cargo }}</div>
+            <div class="firma-cargo" style="margin-top: 10px;"><strong>SUPERVISOR DEL CONTRATO</strong></div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

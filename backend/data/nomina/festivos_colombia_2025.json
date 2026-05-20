@@ -1,0 +1,92 @@
+[
+  {
+    "fecha": "2025-01-01",
+    "anio": 2025,
+    "descripcion": "Año Nuevo"
+  },
+  {
+    "fecha": "2025-01-06",
+    "anio": 2025,
+    "descripcion": "Reyes Magos (Epifanía del Señor)"
+  },
+  {
+    "fecha": "2025-03-24",
+    "anio": 2025,
+    "descripcion": "Día de San José"
+  },
+  {
+    "fecha": "2025-04-17",
+    "anio": 2025,
+    "descripcion": "Jueves Santo"
+  },
+  {
+    "fecha": "2025-04-18",
+    "anio": 2025,
+    "descripcion": "Viernes Santo"
+  },
+  {
+    "fecha": "2025-05-01",
+    "anio": 2025,
+    "descripcion": "Día del Trabajo (Día Internacional de los Trabajadores)"
+  },
+  {
+    "fecha": "2025-06-02",
+    "anio": 2025,
+    "descripcion": "Ascensión del Señor"
+  },
+  {
+    "fecha": "2025-06-23",
+    "anio": 2025,
+    "descripcion": "Corpus Christi"
+  },
+  {
+    "fecha": "2025-06-30",
+    "anio": 2025,
+    "descripcion": "Sagrado Corazón de Jesús"
+  },
+  {
+    "fecha": "2025-07-04",
+    "anio": 2025,
+    "descripcion": "San Pedro y San Pablo"
+  },
+  {
+    "fecha": "2025-07-20",
+    "anio": 2025,
+    "descripcion": "Día de la Independencia Nacional"
+  },
+  {
+    "fecha": "2025-08-07",
+    "anio": 2025,
+    "descripcion": "Batalla de Boyacá"
+  },
+  {
+    "fecha": "2025-08-18",
+    "anio": 2025,
+    "descripcion": "Asunción de la Virgen"
+  },
+  {
+    "fecha": "2025-10-13",
+    "anio": 2025,
+    "descripcion": "Día de la Raza (Descubrimiento de América)"
+  },
+  {
+    "fecha": "2025-11-03",
+    "anio": 2025,
+    "descripcion": "Todos los Santos"
+  },
+  {
+    "fecha": "2025-11-17",
+    "anio": 2025,
+    "descripcion": "Independencia de Cartagena"
+  },
+  {
+    "fecha": "2025-12-08",
+    "anio": 2025,
+    "descripcion": "Inmaculada Concepción"
+  },
+  {
+    "fecha": "2025-12-25",
+    "anio": 2025,
+    "descripcion": "Navidad (Natividad del Señor)"
+  }
+]

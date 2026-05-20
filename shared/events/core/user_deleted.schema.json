@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gesprecon.example/events/core/user_deleted.v1.schema.json",
+  "title": "core.user.deleted.v1",
+  "description": "Baja lógica de un usuario en core-platform (proyección a iam-service). Producer: core-platform.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["user_id", "tenant_id", "deleted_at"],
+  "properties": {
+    "user_id":    { "type": "string", "format": "uuid" },
+    "tenant_id":  { "type": "string", "format": "uuid" },
+    "deleted_at": { "type": "string", "format": "date-time" },
+    "reason":     { "type": "string", "maxLength": 200 }
+  }
+}

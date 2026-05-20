@@ -1,0 +1,332 @@
+/* =============================================================================
+   BeneficiariosDashboardPage.css
+   Estilos del modulo de Beneficiarios con soporte dark mode
+   NO usar @apply aqui - Tailwind v4 no soporta @apply en CSS de componentes
+   ============================================================================= */
+
+/* Tarjeta base del modulo */
+.benef-card {
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 1rem;
+  transition: all 300ms ease;
+  background-color: var(--color-benef-bg-card, rgba(255, 255, 255, 0.9));
+  border-color: var(--color-benef-border, #e5e7eb);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.benef-card:hover {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  transform: translateY(-0.125rem);
+}
+
+.dark .benef-card {
+  background-color: rgba(30, 41, 59, 0.9);
+  border-color: rgba(71, 85, 105, 0.5);
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.4),
+    0 4px 20px -5px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+}
+
+.dark .benef-card:hover {
+  border-color: var(--color-benef-border-subtle, rgba(100, 116, 139, 0.5));
+  background-color: rgba(30, 41, 59, 0.95);
+  box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.5),
+    0 8px 25px -5px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Tarjeta de metrica KPI */
+.benef-metric-card {
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 1rem;
+  transition: all 300ms ease;
+  background-color: var(--color-benef-bg-card, rgba(255, 255, 255, 0.9));
+  border-color: var(--color-benef-border, #e5e7eb);
+}
+
+.benef-metric-card:hover {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  transform: translateY(-0.125rem);
+}
+
+.dark .benef-metric-card:hover {
+  border-color: var(--color-benef-border-subtle, rgba(100, 116, 139, 0.5));
+}
+
+/* Tarjeta con borde de color personalizado */
+.metric-card-border {
+  border-left-width: 4px;
+  border-left-style: solid;
+  border-left-color: var(--metric-border-color, #EA580C);
+  transition: all 200ms ease-in-out;
+}
+
+.metric-card-border:hover {
+  border-left-width: 6px;
+}
+
+/* Barra de progreso */
+.benef-progress-track {
+  width: 100%;
+  height: 0.5rem;
+  border-radius: 9999px;
+  overflow: hidden;
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
+.dark .benef-progress-track {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.metric-progress-bar {
+  height: 100%;
+  background-color: var(--metric-progress-color, #EA580C);
+  border-radius: inherit;
+  transition: width 500ms ease-out, background-color 200ms ease;
+}
+
+/* Indicadores de punto */
+.metric-indicator-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: var(--metric-indicator-color, currentColor);
+  transition: background-color 200ms ease;
+}
+
+.metric-indicator-label {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: var(--font-size-code, 11px);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--metric-indicator-color, currentColor);
+  transition: color 200ms ease;
+}
+
+/* Item de actividad / timeline */
+.benef-activity-item {
+  border-left-width: 4px;
+  border-left-style: solid;
+  border-left-color: var(--benef-border-color, #3B82F6);
+  transition: all 200ms ease-in-out;
+}
+
+.benef-activity-item:hover {
+  border-left-width: 6px;
+  transform: translateX(2px);
+}
+
+.benef-activity-value {
+  color: var(--benef-value-color, currentColor);
+  transition: color 200ms ease;
+}
+
+/* Tipografia del modulo */
+.benef-code {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: var(--font-size-code, 11px);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--color-benef-text-muted, #6b7280);
+}
+
+.benef-title {
+  font-size: var(--font-size-title, 14px);
+  font-weight: 600;
+  color: var(--color-benef-text, #111827);
+}
+
+.benef-subtitle {
+  font-size: var(--font-size-subtitle, 13px);
+  font-weight: 500;
+  color: var(--color-benef-text, #111827);
+}
+
+.benef-description {
+  font-size: var(--font-size-description, 16px);
+  line-height: 1.6;
+  color: var(--color-benef-text-secondary, #374151);
+}
+
+.benef-value-sm {
+  font-size: var(--font-size-value-sm, 28px);
+  font-weight: 700;
+  color: var(--color-benef-text, #111827);
+}
+
+.benef-value-md {
+  font-size: var(--font-size-value-md, 36px);
+  font-weight: 700;
+  color: var(--color-benef-text, #111827);
+}
+
+.benef-value-lg {
+  font-size: var(--font-size-value-lg, 48px);
+  font-weight: 700;
+  color: var(--color-benef-text, #111827);
+}
+
+/* Tarjeta Hero */
+.benef-hero-card {
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 1rem;
+  transition: all 300ms ease;
+  background-color: rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.benef-hero-card:hover {
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  background-color: rgba(255, 255, 255, 0.98);
+}
+
+.dark .benef-hero-card {
+  background-color: rgba(30, 41, 59, 0.9);
+  border-color: rgba(71, 85, 105, 0.5);
+  box-shadow: 0 15px 50px -12px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+}
+
+.dark .benef-hero-card:hover {
+  border-color: var(--color-benef-border-subtle, rgba(100, 116, 139, 0.5));
+  background-color: rgba(30, 41, 59, 0.98);
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Tarjeta de estadisticas */
+.benef-stats-card {
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 1rem;
+  transition: all 300ms ease-out;
+  cursor: default;
+  background-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.08);
+  border-color: var(--color-benef-border, #e5e7eb);
+}
+
+.benef-stats-card:hover {
+  transform: translateY(-0.25rem);
+  box-shadow: 0 12px 35px -10px rgba(0, 0, 0, 0.15);
+}
+
+.dark .benef-stats-card {
+  background-color: rgba(30, 41, 59, 0.9);
+  border-color: rgba(71, 85, 105, 0.5);
+  box-shadow: 0 4px 25px -8px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+}
+
+.dark .benef-stats-card:hover {
+  border-color: var(--color-benef-border-subtle, rgba(100, 116, 139, 0.5));
+  background-color: rgba(30, 41, 59, 0.95);
+  box-shadow: 0 15px 45px -12px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Tarjeta de accion rapida */
+.benef-action-card {
+  border-radius: 0.5rem;
+  border-left-width: 4px;
+  border-left-style: solid;
+  border-top: 1px solid var(--color-benef-border, #e5e7eb);
+  border-right: 1px solid var(--color-benef-border, #e5e7eb);
+  border-bottom: 1px solid var(--color-benef-border, #e5e7eb);
+  transition: all 200ms ease;
+  background-color: var(--color-benef-bg-card, rgba(255, 255, 255, 0.9));
+}
+
+.benef-action-card:hover {
+  transform: translateX(4px);
+}
+
+/* Badge de estado */
+.benef-status-badge {
+  padding: 0.25rem 0.625rem;
+  border-radius: 0.375rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition: all 200ms ease;
+}
+
+.benef-status-badge:hover {
+  opacity: 0.9;
+  transform: scale(1.02);
+}
+
+/* Contenedor inset */
+.benef-inset {
+  background-color: var(--color-benef-bg-inset, rgba(248, 250, 252, 0.8));
+  border-color: var(--color-benef-border-subtle, rgba(226, 232, 240, 0.6));
+}
+
+/* Gradiente de fondo */
+.benef-gradient-bg {
+  background: linear-gradient(135deg,
+    var(--benef-bg, #FFF8F3) 0%,
+    var(--benef-bg-deep, #FFE8D6) 100%
+  );
+}
+
+.dark .benef-gradient-bg {
+  background: linear-gradient(135deg,
+    var(--benef-bg, #0F1729) 0%,
+    var(--benef-bg-deep, #1A1F35) 100%
+  );
+}
+
+/* Gradiente del header */
+.benef-header-gradient {
+  background: linear-gradient(90deg,
+    #EA580C 0%,
+    #F59E0B 50%,
+    #D97706 100%
+  );
+}
+
+.dark .benef-header-gradient {
+  background: linear-gradient(90deg,
+    #FB923C 0%,
+    #FBBF24 50%,
+    #F97316 100%
+  );
+}
+
+/* Reduccion de movimiento para accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+  .benef-card,
+  .benef-hero-card,
+  .benef-stats-card,
+  .benef-metric-card,
+  .benef-action-card,
+  .metric-card-border,
+  .benef-activity-item,
+  .metric-progress-bar,
+  .benef-status-badge {
+    transition: none;
+  }
+
+  .benef-card:hover,
+  .benef-hero-card:hover,
+  .benef-stats-card:hover,
+  .benef-metric-card:hover,
+  .benef-action-card:hover,
+  .benef-activity-item:hover,
+  .benef-status-badge:hover {
+    transform: none;
+  }
+
+  .metric-card-border:hover {
+    border-left-width: 4px;
+  }
+
+  .metric-progress-bar {
+    transition: width 500ms ease-out;
+  }
+}

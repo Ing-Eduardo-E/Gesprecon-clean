@@ -1,0 +1,88 @@
+{
+  "planilla": {
+    "numero": "36189234",
+    "periodo_pension": "2026-01",
+    "periodo_salud": "2026-02",
+    "fecha_generacion": "2026-02-16",
+    "fecha_limite_pago": "2026-02-16",
+    "entidad_pago": "BANCO AGRARIO"
+  },
+  "entidad": {
+    "nit": "814002965",
+    "razon_social": "PERSONERIA MUNICIPAL DE ALBAN",
+    "tipo": "PUBLICA",
+    "departamento": "52",
+    "municipio": "Alban"
+  },
+  "empleados": [
+    {
+      "id": 1,
+      "cargo": "Personero Municipal",
+      "salario": 6180465,
+      "subsidio_alimentacion": 0,
+      "ibc": 6180465,
+      "nota_ibc": "Subsidio alimentacion = 0, no afecta IBC",
+      "eps": { "nit": "901021565", "nombre": "EPS-S EMSSANAR" },
+      "afp": { "nit": "800224808", "nombre": "PORVENIR" },
+      "nivel_riesgo_arl": 1
+    },
+    {
+      "id": 2,
+      "cargo": "Auxiliar Administrativo",
+      "salario": 2212196,
+      "subsidio_alimentacion": 98931,
+      "ibc": 2212196,
+      "nota_ibc": "Subsidio alimentacion ($98931) NO es factor salarial, no se incluye en IBC",
+      "eps": { "nit": "900156264", "nombre": "NUEVA E.P.S. S.A." },
+      "afp": { "nit": "900336004", "nombre": "COLPENSIONES" },
+      "nivel_riesgo_arl": 1
+    }
+  ],
+  "resultados_asopagos": {
+    "salud": { "nueva_eps": 276600, "emssanar": 772600, "total": 1049200 },
+    "pension": { "porvenir": 988900, "colpensiones": 354000, "total": 1342900 },
+    "arl": { "positiva": 43900, "total": 43900 },
+    "ccf": { "ccf_narino": 335800, "total": 335800 },
+    "parafiscales": {
+      "sena": 42100,
+      "icbf": 251900,
+      "esap": 42100,
+      "minedu": 84100
+    },
+    "total_planilla": 3192000
+  },
+  "calculos_detallados": {
+    "empleado_1": {
+      "ibc": 6180465,
+      "salud": { "bruto": 772558.125, "redondeado": 772600 },
+      "salud_empleado": { "bruto": 247218.6, "redondeado": 247300 },
+      "salud_empleador": { "derivado": 525300 },
+      "pension": { "bruto": 988874.4, "redondeado": 988900 },
+      "pension_empleador": { "bruto": 741655.8, "redondeado": 741700 },
+      "pension_empleado": { "derivado": 247200 },
+      "arl": { "tarifa": 0.00522, "bruto": 32262.03, "redondeado": 32300 },
+      "ccf": { "bruto": 247218.6, "redondeado": 247300 },
+      "sena": { "tarifa_publica": 0.005, "bruto": 30902.325, "redondeado": 31000 },
+      "icbf": { "bruto": 185413.95, "redondeado": 185500 },
+      "esap": { "bruto": 30902.325, "redondeado": 31000 },
+      "minedu": { "bruto": 61804.65, "redondeado": 61900 }
+    },
+    "empleado_2": {
+      "ibc": 2212196,
+      "salud": { "bruto": 276524.5, "redondeado": 276600 },
+      "salud_empleado": { "bruto": 88487.84, "redondeado": 88500 },
+      "salud_empleador": { "derivado": 188100 },
+      "pension": { "bruto": 353951.36, "redondeado": 354000 },
+      "pension_empleador": { "bruto": 265463.52, "redondeado": 265500 },
+      "pension_empleado": { "derivado": 88500 },
+      "arl": { "tarifa": 0.00522, "bruto": 11547.66, "redondeado": 11600 },
+      "ccf": { "bruto": 88487.84, "redondeado": 88500 },
+      "sena": { "tarifa_publica": 0.005, "bruto": 11060.98, "redondeado": 11100 },
+      "icbf": { "bruto": 66365.88, "redondeado": 66400 },
+      "esap": { "bruto": 11060.98, "redondeado": 11100 },
+      "minedu": { "bruto": 22121.96, "redondeado": 22200 }
+    },
+    "nota_algoritmo": "ASOPAGOS redondea ceil(valor/100)*100 POR EMPLEADO, luego suma. El total consolidado NO se redondea nuevamente.",
+    "nota_desglose": "Salud: empleado(4%) se redondea independientemente; Pension: empleador(12%) se redondea independientemente. El componente restante = total_redondeado - componente_redondeado."
+  }
+}

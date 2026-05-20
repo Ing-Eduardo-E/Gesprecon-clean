@@ -1,0 +1,162 @@
+[
+  {
+    "codigo": "vigencias.ver_todas",
+    "nombre": "Ver Todas las Vigencias",
+    "descripcion": "Permite ver vigencias: abiertas, cerradas y futuras.",
+    "modulo": "VIGENCIAS",
+    "es_sistema": true,
+    "activo": true
+  },
+  {
+    "codigo": "vigencias.cambiar_contexto",
+    "nombre": "Cambiar Contexto de Vigencia",
+    "descripcion": "Permite cambiar entre vigencias para consultas históricas.",
+    "modulo": "VIGENCIAS",
+    "es_sistema": true,
+    "activo": true
+  },
+  {
+    "codigo": "vigencias.cerrar",
+    "nombre": "Cerrar Vigencia",
+    "descripcion": "Permite cerrar vigencias fiscales abiertas. Acción administrativa crítica e irreversible.",
+    "modulo": "VIGENCIAS",
+    "es_sistema": true,
+    "activo": true
+  },
+  {
+    "codigo": "vigencias.reabrir_rezago",
+    "nombre": "Reabrir Vigencia (Rezago)",
+    "descripcion": "Permite reabrir temporalmente vigencias cerradas para ajustes finales de rezago.",
+    "modulo": "VIGENCIAS",
+    "es_sistema": true,
+    "activo": true
+  },
+  {
+    "codigo": "presupuesto.ver",
+    "nombre": "Ver Presupuesto",
+    "descripcion": "Permite consultar CDPs, RPs, OPs, PPs, rubros y reportes presupuestales.",
+    "modulo": "PRESUPUESTO",
+    "es_sistema": true,
+    "activo": true
+  },
+  {
+    "codigo": "presupuesto.crear",
+    "nombre": "Crear Presupuesto",
+    "descripcion": "Permite crear CDPs, RPs, OPs, PPs y registrar el presupuesto inicial.",
+    "modulo": "PRESUPUESTO",
+    "es_sistema": true,
+    "activo": true
+  },
+  {
+    "codigo": "presupuesto.modificar",
+    "nombre": "Modificar Presupuesto",
+    "descripcion": "Permite realizar modificaciones, adiciones, traslados y reducciones presupuestales.",
+    "modulo": "PRESUPUESTO",
+    "es_sistema": true,
+    "activo": true
+  },
+  {
+    "codigo": "presupuesto.aprobar",
+    "nombre": "Aprobar Modificaciones",
+    "descripcion": "Permite aprobar modificaciones y adiciones presupuestales. Requiere autorización directiva.",
+    "modulo": "PRESUPUESTO",
+    "es_sistema": true,
+    "activo": true
+  },
+  {
+    "codigo": "contable.ver",
+    "nombre": "Ver Información Contable",
+    "descripcion": "Permite consultar comprobantes, cuentas y libro diario.",
+    "modulo": "CONTABLE",
+    "es_sistema": true,
+    "activo": true
+  },
+  {
+    "codigo": "contable.registrar",
+    "nombre": "Registrar Movimientos",
+    "descripcion": "Permite registrar comprobantes y asientos contables.",
+    "modulo": "CONTABLE",
+    "es_sistema": true,
+    "activo": true
+  },
+  {
+    "codigo": "contable.revisar",
+    "nombre": "Revisar Contabilidad",
+    "descripcion": "Permite revisar, auditar y aprobar registros contables.",
+    "modulo": "CONTABLE",
+    "es_sistema": true,
+    "activo": true
+  },
+  {
+    "codigo": "contable.reportes",
+    "nombre": "Generar Reportes Contables",
+    "descripcion": "Permite generar estados financieros, balance general e informes CGN/SUI.",
+    "modulo": "CONTABLE",
+    "es_sistema": true,
+    "activo": true
+  },
+  {
+    "codigo": "comercial.ver",
+    "nombre": "Ver Información Comercial",
+    "descripcion": "Permite consultar suscriptores, tarifas, facturas y recaudos.",
+    "modulo": "COMERCIAL",
+    "es_sistema": true,
+    "activo": true
+  },
+  {
+    "codigo": "comercial.facturar",
+    "nombre": "Facturar Servicios",
+    "descripcion": "Permite generar, editar y emitir facturas de servicios públicos.",
+    "modulo": "COMERCIAL",
+    "es_sistema": true,
+    "activo": true
+  },
+  {
+    "codigo": "comercial.recaudar",
+    "nombre": "Gestionar Recaudos",
+    "descripcion": "Permite registrar pagos, aplicar recaudos y gestionar cartera.",
+    "modulo": "COMERCIAL",
+    "es_sistema": true,
+    "activo": true
+  },
+  {
+    "codigo": "comercial.reportes",
+    "nombre": "Reportes Comerciales",
+    "descripcion": "Permite generar reportes de facturación, cartera y estadísticas comerciales.",
+    "modulo": "COMERCIAL",
+    "es_sistema": true,
+    "activo": true
+  },
+  {
+    "codigo": "contratacion.ver",
+    "nombre": "Ver Contratos",
+    "descripcion": "Permite consultar procesos contractuales, contratos y garantías.",
+    "modulo": "CONTRATACION",
+    "es_sistema": true,
+    "activo": true
+  },
+  {
+    "codigo": "contratacion.crear",
+    "nombre": "Crear Contratos",
+    "descripcion": "Permite crear procesos de contratación, contratos y estudios previos.",
+    "modulo": "CONTRATACION",
+    "es_sistema": true,
+    "activo": true
+  },
+  {
+    "codigo": "contratacion.aprobar",
+    "nombre": "Aprobar Contratos",
+    "descripcion": "Permite aprobar contratos, pólizas y modificaciones contractuales.",
+    "modulo": "CONTRATACION",
+    "es_sistema": true,
+    "activo": true
+  },
+  {
+    "codigo": "contratacion.supervisar",
+    "nombre": "Supervisar Contratos",
+    "descripcion": "Permite registrar informes de supervisión y avance de contratos.",
+    "modulo": "CONTRATACION",
+    "es_sistema": true,
+    "activo": true
+  }
+]

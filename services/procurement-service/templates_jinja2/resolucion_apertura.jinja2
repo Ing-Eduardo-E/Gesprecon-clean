@@ -1,0 +1,11 @@
+{# Resolución de apertura del proceso #}
+<h1>RESOLUCIÓN No. {{ resolucion.numero }} DE {{ resolucion.fecha }}</h1>
+<h2>"Por la cual se ordena la apertura del proceso de selección"</h2>
+<p>El representante legal de {{ entidad.nombre }}, en uso de sus facultades legales,</p>
+<h2>RESUELVE</h2>
+<p><strong>ARTÍCULO PRIMERO.</strong> Ordenar la apertura del proceso de selección
+modalidad {{ proceso.modalidad }} para contratar: {{ proceso.objeto }}.</p>
+<p><strong>ARTÍCULO SEGUNDO.</strong> Presupuesto oficial:
+{{ proceso.valor_estimado | currency_cop }}, respaldado en CDP {{ proceso.cdp_numero }}.</p>
+<p><strong>ARTÍCULO TERCERO.</strong> La presente resolución rige a partir de su
+expedición.</p>

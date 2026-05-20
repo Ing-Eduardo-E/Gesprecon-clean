@@ -1,0 +1,23 @@
+GESPRECON - Cambio de Email de Acceso
+
+Hola {{ nombre_completo }},
+
+Te informamos que el email de acceso a tu cuenta en {{ empresa }} ha sido modificado.
+
+DETALLES DEL CAMBIO:
+- Email anterior: {{ email_anterior }}
+- Email nuevo: {{ email_nuevo }}
+- Modificado por: {{ modificado_por }}
+- Fecha: {{ fecha_cambio|date:"d/m/Y H:i" }}
+{% if motivo %}- Motivo: {{ motivo }}{% endif %}
+
+IMPORTANTE:
+A partir de ahora, deberás usar tu nuevo email ({{ email_nuevo }}) para iniciar sesión.
+
+Accede al sistema: {{ login_url }}
+
+Si tú no solicitaste este cambio, por favor contacta inmediatamente a soporte: {{ soporte_email }}
+
+---
+Equipo de {{ sistema_nombre }}
+Este es un mensaje automático, por favor no respondas a este correo.

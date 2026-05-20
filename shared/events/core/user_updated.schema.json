@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gesprecon.example/events/core/user_updated.v1.schema.json",
+  "title": "core.user.updated.v1",
+  "description": "Cambio en proyección local de usuario emitido por core-platform. Producer: core-platform. Consumer: iam-service (read-model).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["user_id", "tenant_id", "email"],
+  "properties": {
+    "user_id":         { "type": "string", "format": "uuid" },
+    "tenant_id":       { "type": "string", "format": "uuid" },
+    "email":           { "type": "string", "format": "email", "maxLength": 254 },
+    "nombre_completo": { "type": "string", "maxLength": 200 },
+    "is_active":       { "type": "boolean" },
+    "changed_fields":  {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Campos modificados respecto al estado previo (opcional)."
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "presupuestos-video",
+  "version": "1.0.0",
+  "description": "Video tutorial: Módulo Presupuestos de Ingresos y Gastos - GESPRECON",
+  "scripts": {
+    "start": "npx remotion studio src/index.ts --port=4041",
+    "build": "npx remotion render src/index.ts PresupuestosVideo out/presupuestos.mp4",
+    "render": "npx remotion render src/index.ts PresupuestosVideo out/presupuestos.mp4 --codec=h264 --bundle-cache=false",
+    "voiceover": "node --experimental-strip-types --env-file=../vigencias-futuras/.env generate-voiceover.ts"
+  },
+  "dependencies": {
+    "@google/genai": "^1.50.1",
+    "@remotion/media": "4.0.448",
+    "@remotion/transitions": "4.0.448",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "remotion": "4.0.448"
+  },
+  "devDependencies": {
+    "@remotion/cli": "4.0.448",
+    "@types/react": "^18.0.0",
+    "@types/react-dom": "^18.0.0",
+    "typescript": "^5.0.0"
+  }
+}

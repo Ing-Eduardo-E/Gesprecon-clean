@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gesprecon.example/events/contratacion/proceso_creado.v1.schema.json",
+  "title": "contratacion.proceso.creado.v1",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["proceso_id", "objeto", "modalidad", "valor_estimado", "tenant_id"],
+  "properties": {
+    "proceso_id":     { "type": "string", "format": "uuid" },
+    "objeto":         { "type": "string", "minLength": 1 },
+    "modalidad":      { "type": "string" },
+    "valor_estimado": { "type": "string", "pattern": "^-?\\d+(\\.\\d{1,2})?$" },
+    "cdp_id":         { "type": ["string", "null"], "format": "uuid" },
+    "tenant_id":      { "type": "string", "format": "uuid" }
+  }
+}

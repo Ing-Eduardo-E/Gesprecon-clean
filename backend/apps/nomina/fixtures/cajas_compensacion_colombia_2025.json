@@ -1,0 +1,156 @@
+[
+  {
+    "model": "nomina.cajacompensacion",
+    "pk": 1,
+    "fields": {
+      "codigo": "CCF52",
+      "nombre": "Caja de Compensación Familiar de Nariño - Comfamiliar Nariño",
+      "nombre_corto": "Comfamiliar Nariño",
+      "codigo_pila": "CCF52",
+      "nit": "891200032-1",
+      "departamento": "Nariño",
+      "codigo_departamento": "52",
+      "is_active": true
+    }
+  },
+  {
+    "model": "nomina.cajacompensacion",
+    "pk": 2,
+    "fields": {
+      "codigo": "CCF19",
+      "nombre": "Caja de Compensación Familiar del Cauca - Comfacauca",
+      "nombre_corto": "Comfacauca",
+      "codigo_pila": "CCF19",
+      "nit": "891500319-3",
+      "departamento": "Cauca",
+      "codigo_departamento": "19",
+      "is_active": true
+    }
+  },
+  {
+    "model": "nomina.cajacompensacion",
+    "pk": 3,
+    "fields": {
+      "codigo": "CCF86",
+      "nombre": "Caja de Compensación Familiar del Putumayo - Comfamiliar Putumayo",
+      "nombre_corto": "Comfamiliar Putumayo",
+      "codigo_pila": "CCF86",
+      "nit": "891200578-1",
+      "departamento": "Putumayo",
+      "codigo_departamento": "86",
+      "is_active": true
+    }
+  },
+  {
+    "model": "nomina.cajacompensacion",
+    "pk": 4,
+    "fields": {
+      "codigo": "CCF76A",
+      "nombre": "Caja de Compensación Familiar del Valle del Cauca - Comfandi",
+      "nombre_corto": "Comfandi",
+      "codigo_pila": "CCF76",
+      "nit": "890303093-5",
+      "departamento": "Valle del Cauca",
+      "codigo_departamento": "76",
+      "is_active": true
+    }
+  },
+  {
+    "model": "nomina.cajacompensacion",
+    "pk": 5,
+    "fields": {
+      "codigo": "CCF76B",
+      "nombre": "Caja de Compensación Familiar Comfenalco Valle Delagente",
+      "nombre_corto": "Comfenalco Valle",
+      "codigo_pila": "CCF76B",
+      "nit": "890300466-2",
+      "departamento": "Valle del Cauca",
+      "codigo_departamento": "76",
+      "is_active": true
+    }
+  },
+  {
+    "model": "nomina.cajacompensacion",
+    "pk": 6,
+    "fields": {
+      "codigo": "CCF05",
+      "nombre": "Caja de Compensación Familiar de Antioquia - Comfama",
+      "nombre_corto": "Comfama",
+      "codigo_pila": "CCF11",
+      "nit": "890900840-5",
+      "departamento": "Antioquia",
+      "codigo_departamento": "05",
+      "is_active": true
+    }
+  },
+  {
+    "model": "nomina.cajacompensacion",
+    "pk": 7,
+    "fields": {
+      "codigo": "CCF25A",
+      "nombre": "Caja de Compensación Familiar Compensar",
+      "nombre_corto": "Compensar",
+      "codigo_pila": "CCF25A",
+      "nit": "860007336-1",
+      "departamento": "Bogotá D.C.",
+      "codigo_departamento": "11",
+      "is_active": true
+    }
+  },
+  {
+    "model": "nomina.cajacompensacion",
+    "pk": 8,
+    "fields": {
+      "codigo": "CCF25B",
+      "nombre": "Caja de Compensación Familiar CAFAM",
+      "nombre_corto": "Cafam",
+      "codigo_pila": "CCF25B",
+      "nit": "860066942-7",
+      "departamento": "Bogotá D.C.",
+      "codigo_departamento": "11",
+      "is_active": true
+    }
+  },
+  {
+    "model": "nomina.cajacompensacion",
+    "pk": 9,
+    "fields": {
+      "codigo": "CCF25C",
+      "nombre": "Caja Colombiana de Subsidio Familiar - Colsubsidio",
+      "nombre_corto": "Colsubsidio",
+      "codigo_pila": "CCF25C",
+      "nit": "899999063-3",
+      "departamento": "Bogotá D.C.",
+      "codigo_departamento": "11",
+      "is_active": true
+    }
+  },
+  {
+    "model": "nomina.cajacompensacion",
+    "pk": 10,
+    "fields": {
+      "codigo": "CCF68A",
+      "nombre": "Caja de Compensación Familiar de Santander - Comfenalco Santander",
+      "nombre_corto": "Comfenalco Santander",
+      "codigo_pila": "CCF68A",
+      "nit": "890200965-1",
+      "departamento": "Santander",
+      "codigo_departamento": "68",
+      "is_active": true
+    }
+  },
+  {
+    "model": "nomina.cajacompensacion",
+    "pk": 11,
+    "fields": {
+      "codigo": "CCF13",
+      "nombre": "Caja de Compensación Familiar de Boyacá - Comfaboy",
+      "nombre_corto": "Comfaboy",
+      "codigo_pila": "CCF13",
+      "nit": "891800213-6",
+      "departamento": "Boyacá",
+      "codigo_departamento": "15",
+      "is_active": true
+    }
+  }
+]

@@ -1,0 +1,139 @@
+/**
+ * LibroDiarioPage.css
+ * Estilos del Libro Diario — usa variables del tema cont-*
+ */
+
+.ld-page {
+  padding: 1.5rem;
+  color: var(--cont-text, #e5e5e5);
+}
+
+/* ── Header ─────────────────────────────────────────────────── */
+.ld-badge {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--cont-secondary, #60A5FA);
+}
+
+.ld-badge-dot {
+  display: inline-block;
+  height: 12px;
+  width: 12px;
+  border-radius: 50%;
+  background-color: var(--cont-secondary, #60A5FA);
+}
+
+.ld-title {
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--cont-textActive, #ffffff);
+}
+
+.ld-subtitle {
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+  color: var(--cont-textMuted, #6b7280);
+}
+
+.ld-btn-back {
+  font-size: 0.75rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid var(--cont-border, #2a2a2a);
+  color: var(--cont-textMuted, #6b7280);
+  background: transparent;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+.ld-btn-back:hover {
+  color: var(--cont-textActive, #fff);
+  border-color: var(--cont-secondary, #60A5FA);
+}
+
+/* ── Filtros ─────────────────────────────────────────────────── */
+.ld-filter-bar {
+  background-color: var(--cont-sidebar, #141414);
+  border-color: var(--cont-border, #2a2a2a);
+}
+
+.ld-filter-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--cont-textMuted, #6b7280);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ld-select {
+  font-size: 0.8125rem;
+  border-radius: 4px;
+  padding: 4px 10px;
+  background-color: var(--cont-bg, #0F0F0F);
+  border: 1px solid var(--cont-border, #2a2a2a);
+  color: var(--cont-text, #e5e5e5);
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.ld-select:focus {
+  border-color: var(--cont-secondary, #60A5FA);
+}
+
+/* Cuadre */
+.ld-cuadre-ok  { color: var(--cont-success, #4ADE80); }
+.ld-cuadre-err { color: var(--cont-danger,  #EF4444); }
+.ld-dot-ok     { background-color: var(--cont-success, #4ADE80); }
+.ld-dot-err    { background-color: var(--cont-danger,  #EF4444); }
+
+/* ── Tabla ───────────────────────────────────────────────────── */
+.ld-table-wrapper {
+  background-color: var(--cont-sidebar, #141414);
+  border-color: var(--cont-border, #2a2a2a);
+}
+
+.ld-thead-row {
+  background-color: rgba(96, 165, 250, 0.05);
+}
+
+.ld-th {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--cont-textMuted, #6b7280);
+  white-space: nowrap;
+}
+
+.ld-row {
+  border-color: var(--cont-border, #2a2a2a);
+  transition: background-color 0.1s;
+}
+.ld-row:hover {
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.ld-totals-row {
+  border-color: var(--cont-border, #2a2a2a);
+  background-color: rgba(96, 165, 250, 0.05);
+}
+
+/* ── Texto por columna ───────────────────────────────────────── */
+.ld-text-folio       { color: var(--cont-textMuted, #6b7280); }
+.ld-text-fecha       { color: var(--cont-text, #e5e5e5); }
+.ld-text-comprobante { color: var(--cont-secondary, #60A5FA); }
+.ld-text-cuenta-cod  { color: var(--cont-primary, #A78BFA); }
+.ld-text-muted       { color: var(--cont-textMuted, #6b7280); }
+.ld-text-deb         { color: var(--cont-secondary, #60A5FA); }
+.ld-text-cred        { color: var(--cont-success, #4ADE80); }
+.ld-text-err         { color: var(--cont-danger, #EF4444); }
+.ld-text-totals-label { color: var(--cont-textMuted, #6b7280); }
+
+/* ── Spinner ─────────────────────────────────────────────────── */
+.ld-spinner {
+  border-color: var(--cont-secondary, #60A5FA);
+  border-right-color: transparent;
+}

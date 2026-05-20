@@ -1,0 +1,19 @@
+{# Contrato de consultoría — Ley 80/1993 art. 32 num. 2 #}
+<h1>CONTRATO DE CONSULTORÍA No. {{ contrato.numero }}</h1>
+<p>Entre <strong>{{ entidad.nombre }}</strong> y <strong>{{ contratista.nombre }}</strong>
+se celebra contrato de consultoría por
+{{ contrato.valor | currency_cop }}.</p>
+
+<h2>1. Objeto</h2>
+<p>{{ contrato.objeto }}</p>
+
+<h2>2. Productos entregables</h2>
+<ul>
+{% for p in contrato.productos %}<li>{{ p }}</li>{% endfor %}
+</ul>
+
+<h2>3. Plazo</h2>
+<p>{{ contrato.plazo_meses }} meses contados desde el acta de inicio.</p>
+
+<h2>4. Supervisión</h2>
+<p>{{ supervision.cargo }}: {{ supervision.responsable }}.</p>

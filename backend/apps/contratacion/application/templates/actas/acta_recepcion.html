@@ -1,0 +1,382 @@
+{% extends "base/base_document.html" %}
+
+{% block title %}Acta de Recepción - Contrato {{ contrato.numero }}{% endblock %}
+
+{% block document_title %}ACTA DE RECEPCIÓN A SATISFACCIÓN<br>CONTRATO No. {{ contrato.numero }}{% endblock %}
+
+{% block content %}
+<!-- INFORMACIÓN DEL ACTA -->
+<div class="clausula">
+    <div class="info-block">
+        <table style="border: none;">
+            <tr>
+                <td style="width: 35%; border: none; font-weight: bold;">Acta de Recepción No:</td>
+                <td style="border: none;">{{ acta.numero_acta }}</td>
+            </tr>
+            <tr>
+                <td style="border: none; font-weight: bold;">Fecha del Acta:</td>
+                <td style="border: none;">{{ acta.fecha_acta|fecha_larga }}</td>
+            </tr>
+            <tr>
+                <td style="border: none; font-weight: bold;">Lugar:</td>
+                <td style="border: none;">{{ acta.lugar_suscripcion }}</td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<!-- 1. PARTES INTERVINIENTES -->
+<div class="clausula">
+    <div class="clausula-titulo">1. PARTES INTERVINIENTES</div>
+    <div class="clausula-contenido">
+        <p>
+            En {{ acta.lugar_suscripcion }}, siendo las {{ acta.hora_suscripcion }}, se reunieron para la
+            recepción formal del objeto del contrato:
+        </p>
+
+        <h3>Por parte de EL CONTRATANTE:</h3>
+        <ul>
+            <li>
+                <strong>{{ responsables.ordenador_gasto.nombre|upper }}</strong><br>
+                {{ responsables.ordenador_gasto.cargo }}<br>
+                {{ responsables.ordenador_gasto.tipo_identificacion }}: {{ responsables.ordenador_gasto.identificacion }}
+            </li>
+            {% if supervisor %}
+            <li>
+                <strong>{{ supervisor.nombre_completo|upper }}</strong><br>
+                {{ supervisor.cargo }} - Supervisor del Contrato<br>
+                {{ supervisor.tipo_identificacion }}: {{ supervisor.identificacion }}
+            </li>
+            {% endif %}
+        </ul>
+
+        <h3>Por parte de EL CONTRATISTA:</h3>
+        <ul>
+            <li>
+                <strong>{{ contratista.nombre_completo|upper }}</strong><br>
+                {{ contratista.tipo_identificacion }}: {{ contratista.identificacion }}<br>
+                Dirección: {{ contratista.direccion }}<br>
+                Teléfono: {{ contratista.telefono }} | Email: {{ contratista.email }}
+            </li>
+        </ul>
+    </div>
+</div>
+
+<!-- 2. INFORMACIÓN DEL CONTRATO -->
+<div class="clausula">
+    <div class="clausula-titulo">2. INFORMACIÓN DEL CONTRATO</div>
+    <div class="clausula-contenido">
+        <table>
+            <tr>
+                <td style="width: 40%; font-weight: bold;">Número de Contrato:</td>
+                <td>{{ contrato.numero }}</td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Objeto del Contrato:</td>
+                <td>{{ contrato.objeto }}</td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Valor Total:</td>
+                <td><strong>{{ contrato.valor_total|moneda }}</strong> ({{ contrato.valor_total_letras }})</td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Plazo de Ejecución:</td>
+                <td>{{ contrato.plazo_dias }} días calendario</td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Fecha de Inicio:</td>
+                <td>{{ contrato.fecha_inicio|fecha_larga }}</td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Fecha de Terminación:</td>
+                <td>{{ contrato.fecha_terminacion|fecha_larga }}</td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Modalidad de Selección:</td>
+                <td>{{ contrato.modalidad_seleccion_display }}</td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<!-- 3. OBJETO RECIBIDO -->
+<div class="clausula">
+    <div class="clausula-titulo">3. DESCRIPCIÓN DEL OBJETO RECIBIDO</div>
+    <div class="clausula-contenido">
+        <p>
+            Se procedió a la recepción formal de los siguientes bienes, obras o servicios entregados por
+            EL CONTRATISTA:
+        </p>
+
+        {% if acta.items_recibidos %}
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 5%;">Ítem</th>
+                    <th style="width: 40%;">Descripción</th>
+                    <th style="width: 15%;">Cantidad Pactada</th>
+                    <th style="width: 15%;">Cantidad Recibida</th>
+                    <th style="width: 25%;">Observaciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in acta.items_recibidos %}
+                <tr>
+                    <td style="text-align: center;">{{ loop.index }}</td>
+                    <td>{{ item.descripcion }}</td>
+                    <td style="text-align: center;">{{ item.cantidad_pactada }}</td>
+                    <td style="text-align: center;">{{ item.cantidad_recibida }}</td>
+                    <td>{{ item.observaciones | default('') }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>{{ acta.descripcion_objeto_recibido | default('La totalidad del objeto contractual conforme a las especificaciones técnicas y condiciones pactadas.') }}</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- 4. VERIFICACIÓN DE CUMPLIMIENTO -->
+<div class="clausula">
+    <div class="clausula-titulo">4. VERIFICACIÓN DE CUMPLIMIENTO DE ESPECIFICACIONES</div>
+    <div class="clausula-contenido">
+        <p>
+            El supervisor verificó el cumplimiento de las especificaciones técnicas, calidad y demás
+            condiciones pactadas en el contrato:
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 10%;">No.</th>
+                    <th style="width: 50%;">Criterio de Verificación</th>
+                    <th style="width: 20%;">Resultado</th>
+                    <th style="width: 20%;">Observación</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if acta.criterios_verificacion %}
+                {% for criterio in acta.criterios_verificacion %}
+                <tr>
+                    <td style="text-align: center;">{{ loop.index }}</td>
+                    <td>{{ criterio.descripcion }}</td>
+                    <td style="text-align: center; font-weight: bold;
+                        {% if criterio.resultado == 'CUMPLE' %}color: green;{% else %}color: red;{% endif %}">
+                        {{ criterio.resultado }}
+                    </td>
+                    <td>{{ criterio.observacion | default('') }}</td>
+                </tr>
+                {% endfor %}
+                {% else %}
+                <tr>
+                    <td style="text-align: center;">1</td>
+                    <td>Cumplimiento del objeto contractual</td>
+                    <td style="text-align: center; font-weight: bold; color: green;">✓ CUMPLE</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td style="text-align: center;">2</td>
+                    <td>Calidad de los entregables/bienes/obras</td>
+                    <td style="text-align: center; font-weight: bold; color: green;">✓ CUMPLE</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td style="text-align: center;">3</td>
+                    <td>Cumplimiento de plazos</td>
+                    <td style="text-align: center; font-weight: bold; color: green;">✓ CUMPLE</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td style="text-align: center;">4</td>
+                    <td>Aportes al sistema de seguridad social</td>
+                    <td style="text-align: center; font-weight: bold; color: green;">✓ CUMPLE</td>
+                    <td></td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- 5. BALANCE FINANCIERO -->
+<div class="clausula">
+    <div class="clausula-titulo">5. BALANCE FINANCIERO DEL CONTRATO</div>
+    <div class="clausula-contenido">
+        <table>
+            <tr>
+                <td style="width: 45%; font-weight: bold;">Valor Total del Contrato:</td>
+                <td><strong>{{ contrato.valor_total|moneda }}</strong></td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Total Pagado:</td>
+                <td>{{ acta.total_pagado | moneda if acta.total_pagado else '______________' }}</td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Saldo Pendiente de Pago:</td>
+                <td>{{ acta.saldo_pendiente | moneda if acta.saldo_pendiente else '______________' }}</td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Multas impuestas (si aplica):</td>
+                <td>{{ acta.multas | moneda if acta.multas else 'No aplica' }}</td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Descuentos aplicados:</td>
+                <td>{{ acta.descuentos | moneda if acta.descuentos else 'No aplica' }}</td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<!-- 6. ESTADO DE LAS GARANTÍAS -->
+{% if garantias %}
+<div class="clausula">
+    <div class="clausula-titulo">6. ESTADO DE LAS GARANTÍAS</div>
+    <div class="clausula-contenido">
+        <p>Se verifica el estado de las garantías al momento de la recepción:</p>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 30%;">Tipo de Garantía</th>
+                    <th style="width: 20%;">Aseguradora</th>
+                    <th style="width: 15%;">Póliza No.</th>
+                    <th style="width: 15%;">Vencimiento</th>
+                    <th style="width: 20%;">Amparo requerido</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for garantia in garantias %}
+                <tr>
+                    <td>{{ garantia.tipo_garantia_display }}</td>
+                    <td>{{ garantia.aseguradora }}</td>
+                    <td>{{ garantia.numero_poliza }}</td>
+                    <td>{{ garantia.fecha_vencimiento|fecha }}</td>
+                    <td>{{ garantia.amparo_post_liquidacion | default('Vigente') }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <p style="margin-top: 10px; font-style: italic; font-size: 0.9em;">
+            Las garantías de calidad/estabilidad continuarán vigentes conforme a sus términos una vez liquidado el contrato.
+        </p>
+    </div>
+</div>
+{% endif %}
+
+<!-- 7. DECLARACIÓN DE RECEPCIÓN -->
+<div class="clausula">
+    <div class="clausula-titulo">7. DECLARACIÓN DE RECEPCIÓN A SATISFACCIÓN</div>
+    <div class="clausula-contenido">
+        {% if acta.recibido_a_satisfaccion %}
+        <div class="info-block" style="background-color: #d4edda; border-left: 4px solid #28a745;">
+            <p style="font-weight: bold; font-size: 1.1em;">
+                ✓ SE RECIBE A SATISFACCIÓN
+            </p>
+            <p>
+                EL CONTRATANTE declara que los bienes, obras o servicios objeto del contrato han sido recibidos
+                a entera satisfacción, en los términos y condiciones pactadas, dando cumplimiento total al objeto
+                contractual.
+            </p>
+        </div>
+        {% else %}
+        <div class="info-block" style="background-color: #fff3cd; border-left: 4px solid #ffc107;">
+            <p style="font-weight: bold;">
+                ⚠ RECEPCIÓN CONDICIONADA
+            </p>
+            <p>{{ acta.condiciones_recepcion }}</p>
+            <p>
+                EL CONTRATISTA deberá subsanar las observaciones indicadas dentro de
+                {{ acta.plazo_subsanacion | default('__') }} días hábiles.
+            </p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- 8. OBSERVACIONES FINALES -->
+<div class="clausula">
+    <div class="clausula-titulo">8. OBSERVACIONES</div>
+    <div class="clausula-contenido">
+        {% if acta.observaciones %}
+        {{ acta.observaciones }}
+        {% else %}
+        <p>Sin observaciones adicionales.</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- 9. PRÓXIMOS PASOS — LIQUIDACIÓN -->
+<div class="clausula">
+    <div class="clausula-titulo">9. PRÓXIMOS PASOS</div>
+    <div class="clausula-contenido">
+        <p>
+            Con la suscripción de la presente acta de recepción a satisfacción, las partes procederán dentro
+            del plazo legal establecido en el artículo 60 de la Ley 80 de 1993 a suscribir el Acta de
+            Liquidación del contrato, en la cual se realizarán los ajustes, revisiones y reconocimientos
+            a que haya lugar.
+        </p>
+        {% if acta.saldo_pendiente and acta.saldo_pendiente > 0 %}
+        <p style="margin-top: 8px;">
+            El saldo pendiente de pago de <strong>{{ acta.saldo_pendiente|moneda }}</strong> se tramitará
+            de conformidad con los procedimientos administrativos y presupuestales de la entidad.
+        </p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- 10. CONSTANCIAS FINALES -->
+<div class="clausula">
+    <div class="clausula-titulo">10. CONSTANCIAS FINALES</div>
+    <div class="clausula-contenido">
+        <p>
+            En constancia de lo anterior, las partes suscriben la presente acta de recepción en
+            {{ acta.lugar_suscripcion }}, el {{ acta.fecha_acta|fecha_larga }}, en tres (3) ejemplares
+            del mismo tenor y valor.
+        </p>
+    </div>
+</div>
+
+<!-- Metadatos -->
+<div class="metadata">
+    <strong>Información del Acta:</strong><br>
+    Acta de Recepción No. {{ acta.numero_acta }} - Contrato {{ contrato.numero }}<br>
+    Generada automáticamente por GESPRECON el {{ metadata.fecha_generacion|fecha }}<br>
+    Estado del Contrato: {{ contrato.estado_display }} | Vigencia {{ metadata.vigencia }}
+</div>
+
+{% endblock %}
+
+{% block firmas %}
+<div class="page-break"></div>
+<div class="firmas no-break">
+    <h2 class="text-center" style="margin-bottom: 80px;">FIRMAS DEL ACTA DE RECEPCIÓN</h2>
+
+    <div class="firma-bloque">
+        <div class="firma-linea">
+            <div class="firma-nombre">{{ responsables.ordenador_gasto.nombre|upper }}</div>
+            <div class="firma-cargo">{{ responsables.ordenador_gasto.cargo }}</div>
+            <div class="firma-cargo">{{ responsables.ordenador_gasto.tipo_identificacion }}: {{ responsables.ordenador_gasto.identificacion }}</div>
+            <div class="firma-cargo" style="margin-top: 10px;"><strong>EL CONTRATANTE</strong></div>
+        </div>
+    </div>
+
+    <div class="firma-bloque" style="float: right;">
+        <div class="firma-linea">
+            <div class="firma-nombre">{{ contratista.nombre_completo|upper }}</div>
+            <div class="firma-cargo">{{ contratista.tipo_identificacion }}: {{ contratista.identificacion }}</div>
+            <div class="firma-cargo" style="margin-top: 10px;"><strong>EL CONTRATISTA</strong></div>
+        </div>
+    </div>
+
+    {% if supervisor %}
+    <div style="clear: both; margin-top: 100px; text-align: center;">
+        <div class="firma-linea" style="width: 50%; margin: 0 auto;">
+            <div class="firma-nombre">{{ supervisor.nombre_completo|upper }}</div>
+            <div class="firma-cargo">{{ supervisor.cargo }}</div>
+            <div class="firma-cargo">{{ supervisor.tipo_identificacion }}: {{ supervisor.identificacion }}</div>
+            <div class="firma-cargo" style="margin-top: 10px;"><strong>SUPERVISOR DEL CONTRATO</strong></div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

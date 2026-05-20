@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gesprecon.example/events/presupuesto/gasto_actualizado.v1.schema.json",
+  "title": "presupuesto.gasto.actualizado.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["gasto_id", "changed_fields", "tenant_id"],
+  "properties": {
+    "gasto_id":       { "type": "string", "format": "uuid" },
+    "changed_fields": { "type": "array", "items": { "type": "string" } },
+    "tenant_id":      { "type": "string", "format": "uuid" }
+  }
+}

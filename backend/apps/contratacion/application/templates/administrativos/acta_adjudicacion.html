@@ -1,0 +1,271 @@
+{% extends "base/base_document.html" %}
+
+{% block title %}Acta de Adjudicación - Proceso {{ estudio.numero_estudio }}{% endblock %}
+
+{% block document_title %}ACTA DE ADJUDICACIÓN<br>PROCESO No. {{ estudio.numero_estudio }}{% endblock %}
+
+{% block content %}
+<!-- INFORMACIÓN DEL ACTA -->
+<div class="clausula">
+    <div class="info-block">
+        <table style="border: none;">
+            <tr>
+                <td style="width: 35%; border: none; font-weight: bold;">Acta No:</td>
+                <td style="border: none;">{{ acto.numero_acta }}</td>
+            </tr>
+            <tr>
+                <td style="border: none; font-weight: bold;">Fecha:</td>
+                <td style="border: none;">{{ acto.fecha_acta|fecha_larga }}</td>
+            </tr>
+            <tr>
+                <td style="border: none; font-weight: bold;">Lugar:</td>
+                <td style="border: none;">{{ acto.lugar_acta | default(empresa.municipio) }}</td>
+            </tr>
+            <tr>
+                <td style="border: none; font-weight: bold;">Proceso de Selección No.:</td>
+                <td style="border: none;">{{ estudio.numero_estudio }}</td>
+            </tr>
+            <tr>
+                <td style="border: none; font-weight: bold;">Modalidad:</td>
+                <td style="border: none;">{{ estudio.modalidad_seleccion_display }}</td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<!-- 1. OBJETO DEL PROCESO -->
+<div class="clausula">
+    <div class="clausula-titulo">1. OBJETO DEL PROCESO DE SELECCIÓN</div>
+    <div class="clausula-contenido">
+        <p>{{ estudio.objeto_estudio }}</p>
+        <div class="info-block">
+            <strong>Presupuesto Oficial:</strong> {{ estudio.valor_estimado|moneda }}<br>
+            <strong>Plazo estimado:</strong> {{ estudio.plazo_dias }} días calendario<br>
+            <strong>CDP No.:</strong> {{ presupuestal.numero_cdp }} | Rubro: {{ presupuestal.rubro }}
+        </div>
+    </div>
+</div>
+
+<!-- 2. INTEGRANTES DEL COMITÉ -->
+<div class="clausula">
+    <div class="clausula-titulo">2. INTEGRANTES DEL COMITÉ EVALUADOR</div>
+    <div class="clausula-contenido">
+        <p>La presente audiencia de adjudicación fue presidida y el acta suscrita por los siguientes funcionarios:</p>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 40%;">Nombre</th>
+                    <th style="width: 35%;">Cargo</th>
+                    <th style="width: 25%;">Función en el proceso</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>{{ responsables.ordenador_gasto.nombre|upper }}</td>
+                    <td>{{ responsables.ordenador_gasto.cargo }}</td>
+                    <td>Ordenador del Gasto</td>
+                </tr>
+                {% if acto.integrantes_comite %}
+                {% for miembro in acto.integrantes_comite %}
+                <tr>
+                    <td>{{ miembro.nombre|upper }}</td>
+                    <td>{{ miembro.cargo }}</td>
+                    <td>{{ miembro.funcion }}</td>
+                </tr>
+                {% endfor %}
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- 3. PROPUESTAS RECIBIDAS -->
+<div class="clausula">
+    <div class="clausula-titulo">3. PROPUESTAS RECIBIDAS</div>
+    <div class="clausula-contenido">
+        <p>
+            Dentro del plazo establecido en el pliego de condiciones se recibieron
+            <strong>{{ acto.numero_propuestas_recibidas | default('__') }}</strong> propuesta(s):
+        </p>
+        {% if acto.proponentes %}
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 5%;">No.</th>
+                    <th style="width: 40%;">Proponente</th>
+                    <th style="width: 20%;">Identificación</th>
+                    <th style="width: 20%;">Valor Propuesta</th>
+                    <th style="width: 15%;">Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for proponente in acto.proponentes %}
+                <tr>
+                    <td style="text-align: center;">{{ loop.index }}</td>
+                    <td>{{ proponente.nombre|upper }}</td>
+                    <td>{{ proponente.identificacion }}</td>
+                    <td style="text-align: right;">{{ proponente.valor_propuesta|moneda }}</td>
+                    <td style="text-align: center;">{{ proponente.estado_habilitacion }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>Ver listado de proponentes en el expediente del proceso.</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- 4. RESULTADO DE LA EVALUACIÓN -->
+<div class="clausula">
+    <div class="clausula-titulo">4. RESULTADO DE LA EVALUACIÓN Y CALIFICACIÓN</div>
+    <div class="clausula-contenido">
+        <p>
+            El comité evaluador, con base en los criterios de selección objetivos establecidos en el pliego
+            de condiciones, calificó las propuestas habilitadas así:
+        </p>
+
+        {% if acto.tabla_evaluacion %}
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 30%;">Proponente</th>
+                    <th style="width: 20%;">Propuesta Económica</th>
+                    <th style="width: 15%;">P. Técnico</th>
+                    <th style="width: 15%;">P. Económico</th>
+                    <th style="width: 10%;">Otros</th>
+                    <th style="width: 10%;">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for fila in acto.tabla_evaluacion %}
+                <tr {% if fila.adjudicatario %}style="background-color: #d4edda; font-weight: bold;"{% endif %}>
+                    <td>{{ fila.proponente }}</td>
+                    <td style="text-align: right;">{{ fila.valor_propuesta|moneda }}</td>
+                    <td style="text-align: center;">{{ fila.puntaje_tecnico }}</td>
+                    <td style="text-align: center;">{{ fila.puntaje_economico }}</td>
+                    <td style="text-align: center;">{{ fila.otros_puntajes | default(0) }}</td>
+                    <td style="text-align: center;"><strong>{{ fila.puntaje_total }}</strong>{% if fila.adjudicatario %} ★{% endif %}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <p style="font-size: 0.85em; margin-top: 5px;">★ Adjudicatario</p>
+        {% endif %}
+
+        {% if acto.observaciones_evaluacion %}
+        <p style="margin-top: 10px;"><strong>Observaciones al proceso de evaluación:</strong></p>
+        <p>{{ acto.observaciones_evaluacion }}</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- 5. DECISIÓN DE ADJUDICACIÓN -->
+<div class="clausula">
+    <div class="clausula-titulo">5. DECISIÓN DE ADJUDICACIÓN</div>
+    <div class="clausula-contenido">
+        <div class="info-block" style="background-color: #d4edda; border-left: 4px solid #28a745;">
+            <p style="font-weight: bold; font-size: 1.05em;">ADJUDICADO A:</p>
+            <p>
+                <strong>{{ contratista.nombre_completo|upper }}</strong><br>
+                {{ contratista.tipo_identificacion }} No. {{ contratista.identificacion }}<br>
+                {% if contratista.direccion %}Dirección: {{ contratista.direccion }}<br>{% endif %}
+                {% if contratista.telefono %}Teléfono: {{ contratista.telefono }}<br>{% endif %}
+                {% if contratista.email %}Email: {{ contratista.email }}{% endif %}
+            </p>
+            <p>
+                <strong>Valor de la propuesta adjudicada:</strong> {{ contrato.valor_total|moneda }}
+                ({{ contrato.valor_total_letras }})
+            </p>
+            <p>
+                <strong>Puntaje obtenido:</strong> {{ acto.puntaje_adjudicatario | default('___') }} puntos
+            </p>
+        </div>
+
+        <p style="margin-top: 15px;">
+            <strong>Fundamento de la decisión:</strong> El proponente {{ contratista.nombre_completo }}
+            resultó habilitado y obtuvo el mayor puntaje en la evaluación definitiva, conforme a los
+            criterios de selección objetivos establecidos en el pliego de condiciones, por lo que se
+            procede a su adjudicación de conformidad con los artículos 24, 25, 26 y 29 de la Ley 80
+            de 1993.
+        </p>
+    </div>
+</div>
+
+<!-- 6. OBSERVACIONES PRESENTADAS EN AUDIENCIA -->
+<div class="clausula">
+    <div class="clausula-titulo">6. OBSERVACIONES PRESENTADAS EN AUDIENCIA</div>
+    <div class="clausula-contenido">
+        {% if acto.observaciones_audiencia %}
+        <p>Durante la audiencia de adjudicación se presentaron las siguientes observaciones:</p>
+        {{ acto.observaciones_audiencia }}
+        {% else %}
+        <p>No se presentaron observaciones durante la audiencia de adjudicación.</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- 7. PRÓXIMOS PASOS -->
+<div class="clausula">
+    <div class="clausula-titulo">7. PRÓXIMOS PASOS</div>
+    <div class="clausula-contenido">
+        <p>Una vez en firme la adjudicación, el adjudicatario deberá:</p>
+        <ol>
+            <li>Suscribir el contrato dentro de los {{ acto.dias_suscripcion_contrato | default(3) }} días
+                hábiles siguientes a la ejecutoria del acto de adjudicación.</li>
+            <li>Constituir las garantías exigidas en el pliego de condiciones, dentro del plazo establecido.</li>
+            <li>Realizar el registro presupuestal (RP) correspondiente.</li>
+            <li>Publicar el contrato en el SECOP II.</li>
+        </ol>
+    </div>
+</div>
+
+<!-- 8. CONSTANCIAS FINALES -->
+<div class="clausula">
+    <div class="clausula-titulo">8. CONSTANCIAS FINALES</div>
+    <div class="clausula-contenido">
+        <p>
+            En constancia de lo anterior, firman la presente acta los integrantes del comité evaluador
+            en {{ acto.lugar_acta | default(empresa.municipio) }}, el {{ acto.fecha_acta|fecha_larga }}.
+        </p>
+    </div>
+</div>
+
+<!-- Metadatos -->
+<div class="metadata">
+    <strong>Información del Documento:</strong><br>
+    Acta de Adjudicación No. {{ acto.numero_acta }} — Proceso {{ estudio.numero_estudio }}<br>
+    Generada automáticamente por GESPRECON el {{ metadata.fecha_generacion|fecha }}<br>
+    Modalidad: {{ estudio.modalidad_seleccion_display }} | Vigencia {{ metadata.vigencia }}
+</div>
+
+{% endblock %}
+
+{% block firmas %}
+<div class="page-break"></div>
+<div class="firmas no-break">
+    <h2 class="text-center" style="margin-bottom: 60px;">FIRMAS DEL ACTA DE ADJUDICACIÓN</h2>
+
+    <div class="firma-bloque">
+        <div class="firma-linea">
+            <div class="firma-nombre">{{ responsables.ordenador_gasto.nombre|upper }}</div>
+            <div class="firma-cargo">{{ responsables.ordenador_gasto.cargo }}</div>
+            <div class="firma-cargo">C.C. {{ responsables.ordenador_gasto.identificacion }}</div>
+            <div class="firma-cargo" style="margin-top: 10px;"><strong>Ordenador del Gasto</strong></div>
+        </div>
+    </div>
+
+    {% if acto.integrantes_comite %}
+    {% for miembro in acto.integrantes_comite %}
+    <div class="firma-bloque" {% if loop.index is odd %}{% else %}style="float: right;"{% endif %}>
+        <div class="firma-linea">
+            <div class="firma-nombre">{{ miembro.nombre|upper }}</div>
+            <div class="firma-cargo">{{ miembro.cargo }}</div>
+            <div class="firma-cargo" style="margin-top: 10px;"><strong>{{ miembro.funcion }}</strong></div>
+        </div>
+    </div>
+    {% if loop.index is even %}<div style="clear: both;"></div>{% endif %}
+    {% endfor %}
+    {% endif %}
+</div>
+{% endblock %}

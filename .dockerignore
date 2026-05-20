@@ -1,0 +1,46 @@
+# Git
+.git
+.gitignore
+
+# Python
+__pycache__
+*.py[cod]
+*$py.class
+*.so
+.Python
+.env
+.venv
+venv/
+ENV/
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+
+# Django
+*.log
+local_settings.py
+db.sqlite3
+backend/media/
+
+# Tests
+.coverage
+htmlcov/
+.tox
+.pytest_cache/
+
+# Docs
+docs/
+*.md
+
+# Misc
+*.bak
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Frontend (se compila en el Dockerfile)
+frontend/node_modules/
+frontend/dist/

@@ -1,0 +1,29 @@
+/* Estilos para PresupuestalDashboardPage con soporte dark mode */
+
+.aging-item {
+  border-left-width: 4px;
+  border-left-style: solid;
+  border-left-color: var(--aging-border-color, #3b82f6);
+  transition: all 200ms ease-in-out;
+}
+
+.aging-item:hover {
+  border-left-width: 6px;
+}
+
+.aging-value {
+  color: var(--aging-value-color, currentColor);
+  transition: color 200ms ease-in-out;
+}
+
+/* Soporte para preferencias de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  .aging-item,
+  .aging-value {
+    transition: none;
+  }
+  
+  .aging-item:hover {
+    border-left-width: 4px;
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gesprecon.example/events/iam/tenant_updated.v1.schema.json",
+  "title": "iam.tenant.updated.v1",
+  "description": "Emitido cuando iam-service actualiza un tenant (no incluye soft-delete). Producer: iam-service.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["tenant_id", "schema_name", "domain", "nombre", "nit", "changed_fields"],
+  "properties": {
+    "tenant_id":      { "type": "string", "format": "uuid" },
+    "schema_name":    { "type": "string", "minLength": 1, "maxLength": 63 },
+    "domain":         { "type": "string", "minLength": 1, "maxLength": 253 },
+    "nombre":         { "type": "string", "minLength": 1, "maxLength": 200 },
+    "nit":            { "type": "string", "pattern": "^\\d{9,12}-\\d$" },
+    "changed_fields": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "description": "Lista de campos modificados en esta operación."
+    }
+  }
+}

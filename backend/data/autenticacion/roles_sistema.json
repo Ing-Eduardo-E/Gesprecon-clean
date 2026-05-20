@@ -1,0 +1,29 @@
+[
+  {
+    "codigo": "SUPERADMIN",
+    "nombre": "SuperAdministrador",
+    "descripcion": "Administrador único del sistema con acceso total a todas las funciones y empresas. Rol reservado para el proveedor de software.",
+    "nivel_jerarquico": 1,
+    "rol_padre_codigo": null,
+    "es_sistema": true,
+    "activo": true
+  },
+  {
+    "codigo": "ADMIN_GENERAL",
+    "nombre": "Administrador General",
+    "descripcion": "Administrador general de la empresa con acceso completo a todos los módulos y configuraciones de su entidad.",
+    "nivel_jerarquico": 2,
+    "rol_padre_codigo": "SUPERADMIN",
+    "es_sistema": true,
+    "activo": true
+  },
+  {
+    "codigo": "USUARIO",
+    "nombre": "Usuario",
+    "descripcion": "Usuario operativo con permisos configurables según las necesidades del cargo. Los permisos se asignan individualmente.",
+    "nivel_jerarquico": 3,
+    "rol_padre_codigo": "ADMIN_GENERAL",
+    "es_sistema": true,
+    "activo": true
+  }
+]

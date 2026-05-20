@@ -1,0 +1,572 @@
+{% extends "base/base_document.html" %}
+
+{% block title %}Contrato de Suministro{% endblock %}
+
+{% block document_title %}CONTRATO DE SUMINISTRO<br>No. {{ contrato.numero }}{% endblock %}
+
+{% block content %}
+<!-- PARTES CONTRATANTES -->
+<div class="clausula">
+    <p class="text-justify">
+        {% if empresa.es_eice %}
+        Entre los suscritos a saber: <strong>{{ empresa.razon_social }}</strong>, Empresa Industrial y Comercial del
+        Estado — {{ empresa.tipo_entidad }}, identificada con NIT {{ empresa.nit }}, representada legalmente por
+        <strong>{{ responsables.ordenador_gasto.nombre|upper }}</strong>, en su calidad de
+        {{ responsables.ordenador_gasto.cargo }}, quien en adelante se denominará <strong>LA EMPRESA</strong>,
+        por una parte, y por la otra
+        <strong>{{ contratista.nombre_completo|upper }}</strong>, identificado(a) con {{ contratista.tipo_identificacion }}
+        No. {{ contratista.identificacion }}, quien en adelante se denominará <strong>EL PROVEEDOR</strong>,
+        hemos convenido celebrar el presente contrato de suministro, el cual se regirá por las normas aplicables
+        a las EICE y las disposiciones técnicas que le son inherentes:
+        {% else %}
+        Entre los suscritos a saber: <strong>{{ empresa.razon_social }}</strong>, entidad pública del orden
+        {{ empresa.tipo_entidad }}, identificada con NIT {{ empresa.nit }}, representada legalmente por
+        <strong>{{ responsables.ordenador_gasto.nombre|upper }}</strong>, identificado(a) con cédula de ciudadanía
+        No. {{ responsables.ordenador_gasto.identificacion }}, en su calidad de {{ responsables.ordenador_gasto.cargo }},
+        quien en adelante se denominará <strong>EL CONTRATANTE</strong>, por una parte, y por la otra
+        <strong>{{ contratista.nombre_completo|upper }}</strong>, identificado(a) con {{ contratista.tipo_identificacion }}
+        No. {{ contratista.identificacion }}, quien en adelante se denominará <strong>EL PROVEEDOR</strong>,
+        hemos convenido celebrar el presente contrato de suministro de bienes, de conformidad con el artículo 32
+        numeral 4 de la Ley 80 de 1993, regido por las siguientes cláusulas:
+        {% endif %}
+    </p>
+</div>
+
+<!-- CLÁUSULA PRIMERA - OBJETO -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA PRIMERA - OBJETO DEL CONTRATO</div>
+    <div class="clausula-contenido">
+        <p>{{ contrato.objeto }}</p>
+        <p style="margin-top: 8px;">
+            El presente contrato corresponde a un contrato de suministro en los términos del artículo 32,
+            numeral 4 de la Ley 80 de 1993, y fue seleccionado mediante
+            <strong>{{ contrato.modalidad_seleccion_display }}</strong>.
+        </p>
+    </div>
+</div>
+
+<!-- CLÁUSULA SEGUNDA - ESPECIFICACIONES TÉCNICAS DE LOS BIENES -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA SEGUNDA - ESPECIFICACIONES TÉCNICAS Y RELACIÓN DE BIENES</div>
+    <div class="clausula-contenido">
+        <p>
+            Los bienes objeto del presente contrato deberán cumplir con las siguientes especificaciones técnicas
+            y cantidades:
+        </p>
+        {{ contrato.alcance_actividades }}
+
+        <p style="margin-top: 15px;"><strong>Relación de Bienes:</strong></p>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 5%;">Ítem</th>
+                    <th style="width: 30%;">Descripción del Bien</th>
+                    <th style="width: 15%;">Unidad</th>
+                    <th style="width: 10%;">Cantidad</th>
+                    <th style="width: 20%;">Valor Unitario</th>
+                    <th style="width: 20%;">Valor Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if contrato.items_suministro %}
+                {% for item in contrato.items_suministro %}
+                <tr>
+                    <td style="text-align: center;">{{ loop.index }}</td>
+                    <td>{{ item.descripcion }}</td>
+                    <td style="text-align: center;">{{ item.unidad }}</td>
+                    <td style="text-align: center;">{{ item.cantidad }}</td>
+                    <td style="text-align: right;">{{ item.valor_unitario|moneda }}</td>
+                    <td style="text-align: right;">{{ item.valor_total|moneda }}</td>
+                </tr>
+                {% endfor %}
+                {% else %}
+                <tr>
+                    <td colspan="6" style="text-align: center; font-style: italic;">
+                        Ver especificaciones técnicas adjuntas que hacen parte integral del contrato
+                    </td>
+                </tr>
+                {% endif %}
+            </tbody>
+            <tfoot>
+                <tr style="font-weight: bold; background-color: #e9e9e9;">
+                    <td colspan="5" style="text-align: right;">TOTAL</td>
+                    <td style="text-align: right;">{{ contrato.valor_total|moneda }}</td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <p style="margin-top: 10px; font-size: 0.9em; font-style: italic;">
+            Los bienes deberán ser nuevos, originales, sin uso, con garantía del fabricante y cumplir
+            con todas las normas técnicas colombianas (NTC) e internacionales aplicables.
+        </p>
+    </div>
+</div>
+
+<!-- CLÁUSULA TERCERA - VALOR -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA TERCERA - VALOR DEL CONTRATO</div>
+    <div class="clausula-contenido">
+        <p>
+            El valor del presente contrato asciende a la suma de <strong>{{ contrato.valor_total|moneda }}</strong>
+            ({{ contrato.valor_total_letras }}), incluidos el IVA y todos los impuestos, tasas y contribuciones
+            a que haya lugar.
+        </p>
+
+        {% if contrato.valor_adiciones > 0 %}
+        <p>
+            <strong>Adiciones:</strong> Se han realizado adiciones por valor de {{ contrato.valor_adiciones|moneda }},
+            para un valor final del contrato de <strong>{{ contrato.valor_final|moneda }}</strong>.
+        </p>
+        {% endif %}
+
+        <div class="info-block">
+            <strong>Disponibilidad Presupuestal:</strong><br>
+            CDP No. {{ presupuestal.numero_cdp }} | RP No. {{ presupuestal.numero_rp }}<br>
+            Rubro: {{ presupuestal.rubro }} - {{ presupuestal.descripcion_rubro }}<br>
+            Fuente: {{ presupuestal.fuente_financiacion }}
+        </div>
+    </div>
+</div>
+
+<!-- CLÁUSULA CUARTA - FORMA DE PAGO -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA CUARTA - FORMA Y CONDICIONES DE PAGO</div>
+    <div class="clausula-contenido">
+        <p>{{ contrato.forma_pago_descripcion }}</p>
+        <p style="margin-top: 8px;">
+            El pago se realizará dentro de los treinta (30) días calendario siguientes a la presentación de la
+            factura o cuenta de cobro, previa recepción a satisfacción de los bienes por parte del supervisor
+            y verificación del cumplimiento de las especificaciones técnicas pactadas.
+        </p>
+
+        <h3>Cronograma de Pagos</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 10%;">Cuota</th>
+                    <th style="width: 30%;">Concepto / Entrega</th>
+                    <th style="width: 20%;">Valor</th>
+                    <th style="width: 15%;">%</th>
+                    <th style="width: 15%;">Fecha</th>
+                    <th style="width: 10%;">Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pago in cronograma_pagos %}
+                <tr>
+                    <td style="text-align: center;">{{ pago.numero_cuota }}</td>
+                    <td>{{ pago.concepto }}</td>
+                    <td style="text-align: right;">{{ pago.valor|moneda }}</td>
+                    <td style="text-align: right;">{{ pago.porcentaje }}%</td>
+                    <td>{{ pago.fecha_pago|fecha }}</td>
+                    <td style="text-align: center;">{{ pago.estado }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr style="font-weight: bold; background-color: #e9e9e9;">
+                    <td colspan="2">TOTAL</td>
+                    <td style="text-align: right;">{{ contrato.valor_total|moneda }}</td>
+                    <td style="text-align: right;">100%</td>
+                    <td colspan="2"></td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <p style="margin-top: 15px;">
+            <strong>Requisitos para el pago:</strong> Acta de recibo a satisfacción suscrita por el supervisor,
+            factura o cuenta de cobro con los requisitos legales, certificado de aportes al sistema de seguridad
+            social integral vigente, y garantías aprobadas (si aplica).
+        </p>
+
+        <p>
+            <strong>Cuenta Bancaria:</strong> Los pagos se efectuarán mediante transferencia electrónica a la
+            cuenta {{ contrato.tipo_cuenta }} No. {{ contrato.numero_cuenta }} del {{ contrato.banco }},
+            a nombre de {{ contratista.nombre_completo }}.
+        </p>
+    </div>
+</div>
+
+<!-- CLÁUSULA QUINTA - PLAZO Y LUGAR DE ENTREGA -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA QUINTA - PLAZO Y LUGAR DE ENTREGA</div>
+    <div class="clausula-contenido">
+        <p>
+            EL PROVEEDOR se obliga a entregar los bienes objeto del presente contrato dentro de los
+            <strong>{{ contrato.plazo_dias }} días calendario</strong>
+            ({{ contrato.plazo_meses }} meses aproximadamente) siguientes a la suscripción del acta de inicio
+            del contrato.
+        </p>
+
+        <div class="info-block">
+            <strong>Lugar de Entrega:</strong> {{ contrato.lugar_ejecucion | default('Instalaciones de ' + empresa.razon_social + ' — ' + empresa.direccion) }}<br>
+            <strong>Fecha de Suscripción:</strong> {{ contrato.fecha_suscripcion|fecha_larga }}<br>
+            <strong>Fecha de Inicio:</strong> {{ contrato.fecha_inicio|fecha_larga }}<br>
+            <strong>Fecha Límite de Entrega:</strong> {{ contrato.fecha_terminacion|fecha_larga }}
+        </div>
+
+        <p style="margin-top: 8px;">
+            La entrega se realizará en días hábiles, en horario de 8:00 a.m. a 5:00 p.m., previa coordinación
+            con el supervisor del contrato. EL CONTRATANTE no asumirá costos de transporte, flete o instalación
+            salvo acuerdo expreso.
+        </p>
+
+        {% if contrato.prorrogas %}
+        <p style="margin-top: 10px;"><strong>Prórrogas:</strong></p>
+        <ul>
+            {% for prorroga in contrato.prorrogas %}
+            <li>Prórroga {{ prorroga.numero }}: {{ prorroga.dias_adicionales }} días - Nueva fecha: {{ prorroga.nueva_fecha_terminacion|fecha }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </div>
+</div>
+
+<!-- CLÁUSULA SEXTA - RECEPCIÓN Y PROTOCOLO DE ACEPTACIÓN -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA SEXTA - RECEPCIÓN Y PROTOCOLO DE ACEPTACIÓN DE BIENES</div>
+    <div class="clausula-contenido">
+        <p>
+            La recepción de los bienes estará sujeta al siguiente protocolo de aceptación:
+        </p>
+        <ol>
+            <li><strong>Recepción provisional:</strong> Se realizará al momento de la entrega física, verificando
+                cantidades, marcas, modelos y estado general de los bienes, conforme a las especificaciones
+                técnicas del contrato.</li>
+            <li><strong>Período de prueba:</strong> El supervisor dispondrá de hasta diez (10) días hábiles
+                para realizar las pruebas técnicas y verificar el funcionamiento de los bienes.</li>
+            <li><strong>Recepción definitiva:</strong> Superado satisfactoriamente el período de prueba,
+                se suscribirá el acta de recibo definitivo a satisfacción, que habilita el trámite del pago.</li>
+            <li><strong>Rechazo de bienes:</strong> EL CONTRATANTE podrá rechazar bienes que no cumplan las
+                especificaciones técnicas, estén defectuosos o no correspondan a los solicitados. EL PROVEEDOR
+                deberá reemplazarlos dentro de los cinco (5) días hábiles siguientes a la notificación.</li>
+        </ol>
+    </div>
+</div>
+
+<!-- CLÁUSULA SÉPTIMA - GARANTÍA DE LOS BIENES -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA SÉPTIMA - GARANTÍA TÉCNICA DE LOS BIENES</div>
+    <div class="clausula-contenido">
+        <p>
+            EL PROVEEDOR garantiza que los bienes entregados serán nuevos, sin uso, libres de defectos de
+            fabricación y materiales, y que cumplirán con las especificaciones técnicas pactadas.
+        </p>
+        <p style="margin-top: 8px;">
+            La garantía técnica del fabricante sobre los bienes tendrá una vigencia mínima de
+            <strong>{{ contrato.garantia_bienes_meses | default('12') }} meses</strong> contados a partir del
+            acta de recibo definitivo, período durante el cual EL PROVEEDOR deberá atender de forma oportuna
+            y sin costo adicional cualquier falla o defecto imputable a la fabricación.
+        </p>
+    </div>
+</div>
+
+<!-- CLÁUSULA OCTAVA - OBLIGACIONES DEL PROVEEDOR -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA OCTAVA - OBLIGACIONES DEL PROVEEDOR</div>
+    <div class="clausula-contenido">
+        <p>Además de las obligaciones derivadas del objeto del contrato, EL PROVEEDOR se obliga a:</p>
+        <ol>
+            {% for obligacion in contrato.obligaciones_contratista %}
+            <li>{{ obligacion }}</li>
+            {% endfor %}
+            <li>Entregar los bienes en las condiciones técnicas, cantidades y plazos pactados.</li>
+            <li>Suministrar manuales de usuario, certificados de garantía y demás documentación técnica
+                de los bienes entregados.</li>
+            <li>Prestar soporte técnico durante el período de garantía.</li>
+            <li>Cumplir con el protocolo de recepción y reemplazar los bienes rechazados en el plazo acordado.</li>
+            <li>Presentar los registros sanitarios, certificados de calidad o demás permisos exigidos por la
+                normativa colombiana para los bienes suministrados.</li>
+        </ol>
+    </div>
+</div>
+
+<!-- CLÁUSULA NOVENA - OBLIGACIONES DEL CONTRATANTE -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA NOVENA - OBLIGACIONES DEL CONTRATANTE</div>
+    <div class="clausula-contenido">
+        <p>EL CONTRATANTE se obliga a:</p>
+        <ol>
+            {% for obligacion in contrato.obligaciones_contratante %}
+            <li>{{ obligacion }}</li>
+            {% endfor %}
+            <li>Designar el supervisor del contrato para la recepción de los bienes.</li>
+            <li>Tramitar el pago dentro del plazo establecido, previa recepción satisfactoria.</li>
+            <li>Proporcionar el espacio o área de recepción en las condiciones adecuadas para el almacenamiento.</li>
+        </ol>
+    </div>
+</div>
+
+<!-- CLÁUSULA DÉCIMA - SUPERVISIÓN -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA DÉCIMA - SUPERVISIÓN</div>
+    <div class="clausula-contenido">
+        {% if supervisor %}
+        <p>
+            La supervisión del presente contrato estará a cargo de
+            <strong>{{ supervisor.nombre_completo }}</strong>,
+            quien ostenta el cargo de {{ supervisor.cargo }}, o quien haga sus veces, de conformidad con
+            el artículo 83 de la Ley 1474 de 2011.
+        </p>
+        {% elif responsables.supervisor %}
+        <p>
+            La supervisión del presente contrato estará a cargo de
+            <strong>{{ responsables.supervisor.nombre }}</strong>,
+            quien ostenta el cargo de {{ responsables.supervisor.cargo }}, o quien haga sus veces.
+        </p>
+        {% else %}
+        <p>
+            La entidad designará el supervisor del presente contrato mediante acto administrativo,
+            de conformidad con el artículo 83 de la Ley 1474 de 2011.
+        </p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- CLÁUSULA DÉCIMA PRIMERA - GARANTÍAS -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA DÉCIMA PRIMERA - GARANTÍAS</div>
+    <div class="clausula-contenido">
+        {% if garantias %}
+        <p>
+            EL PROVEEDOR se obliga a constituir y presentar a favor de EL CONTRATANTE las siguientes garantías:
+        </p>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 35%;">Tipo de Garantía</th>
+                    <th style="width: 20%;">Porcentaje</th>
+                    <th style="width: 25%;">Vigencia</th>
+                    <th style="width: 20%;">Amparo</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for garantia in garantias %}
+                <tr>
+                    <td>{{ garantia.tipo_garantia_display }}</td>
+                    <td>{{ garantia.porcentaje_cobertura }}%</td>
+                    <td>{{ garantia.vigencia }}</td>
+                    <td>{{ garantia.valor_asegurado|moneda }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>
+            EL PROVEEDOR deberá constituir las siguientes garantías mínimas para contratos de suministro:
+        </p>
+        <ul>
+            <li><strong>Cumplimiento:</strong> 10% del valor del contrato — vigencia: plazo del contrato + 4 meses</li>
+            <li><strong>Calidad de los bienes:</strong> 10% del valor del contrato — vigencia: garantía técnica del fabricante</li>
+        </ul>
+        {% endif %}
+    </div>
+</div>
+
+<!-- CLÁUSULA DÉCIMA SEGUNDA - INHABILIDADES E INCOMPATIBILIDADES -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA DÉCIMA SEGUNDA - INHABILIDADES E INCOMPATIBILIDADES</div>
+    <div class="clausula-contenido">
+        <p>
+            EL PROVEEDOR declara bajo la gravedad del juramento que no se encuentra incurso en ninguna de las
+            causales de inhabilidad e incompatibilidad establecidas en la Constitución Política y en la Ley,
+            especialmente las contempladas en los artículos 8 y 9 de la Ley 80 de 1993, modificados por la
+            Ley 1474 de 2011.
+        </p>
+    </div>
+</div>
+
+<!-- CLÁUSULA DÉCIMA TERCERA - MULTAS -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA DÉCIMA TERCERA - MULTAS</div>
+    <div class="clausula-contenido">
+        <p>
+            En caso de mora en la entrega de los bienes o incumplimiento parcial de las obligaciones contractuales
+            por parte de EL PROVEEDOR, EL CONTRATANTE podrá imponer multas hasta por un valor diario del
+            {{ contrato.multa_diaria_porcentaje }}% del valor total del contrato, sin que el total de las multas
+            supere el {{ contrato.multa_maxima_porcentaje }}% del valor del contrato.
+        </p>
+    </div>
+</div>
+
+<!-- CLÁUSULA DÉCIMA CUARTA - CLÁUSULA PENAL -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA DÉCIMA CUARTA - CLÁUSULA PENAL PECUNIARIA</div>
+    <div class="clausula-contenido">
+        <p>
+            En caso de declaratoria de incumplimiento total del contrato, EL PROVEEDOR deberá pagar a EL CONTRATANTE
+            a título de cláusula penal pecuniaria, una suma equivalente al {{ contrato.clausula_penal_porcentaje }}%
+            del valor total del contrato, esto es <strong>{{ contrato.valor_clausula_penal|moneda }}</strong>.
+        </p>
+    </div>
+</div>
+
+<!-- CLÁUSULA DÉCIMA QUINTA - CADUCIDAD -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA DÉCIMA QUINTA - CADUCIDAD</div>
+    <div class="clausula-contenido">
+        <p>
+            En caso de incumplimiento grave de las obligaciones a cargo de EL PROVEEDOR, EL CONTRATANTE podrá
+            declarar la caducidad del contrato mediante acto administrativo debidamente motivado, de conformidad
+            con el artículo 18 de la Ley 80 de 1993 y el artículo 86 de la Ley 1474 de 2011.
+        </p>
+    </div>
+</div>
+
+<!-- CLÁUSULA DÉCIMA SEXTA - TERMINACIÓN ANTICIPADA -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA DÉCIMA SEXTA - TERMINACIÓN ANTICIPADA</div>
+    <div class="clausula-contenido">
+        <p>
+            EL CONTRATANTE podrá dar por terminado de manera anticipada el presente contrato, cuando concurran
+            razones de interés público, o cuando por causas no imputables a las partes se haga imposible la
+            ejecución del objeto contractual, de conformidad con el artículo 17 de la Ley 80 de 1993.
+        </p>
+    </div>
+</div>
+
+<!-- CLÁUSULA DÉCIMA SÉPTIMA - RÉGIMEN LEGAL -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA DÉCIMA SÉPTIMA - RÉGIMEN LEGAL APLICABLE</div>
+    <div class="clausula-contenido">
+        <p>El presente contrato se rige por:</p>
+        {% if normas_aplicables %}
+        <ul>
+            {% for norma in normas_aplicables %}<li>{{ norma.titulo_corto }} - {{ norma.descripcion }}</li>{% endfor %}
+            <li>Código de Comercio — artículos 968 a 980 (contrato de suministro)</li>
+            <li>Código Civil en lo no previsto en las normas anteriores</li>
+        </ul>
+        {% elif empresa.regimen_contractual == 'DERECHO_PRIVADO_SPD' %}
+        <ul>
+            <li>Ley 142 de 1994, artículo 31 - Régimen de los Servicios Públicos Domiciliarios</li>
+            <li>Ley 689 de 2001 - Modificaciones a la Ley 142 de 1994</li>
+            <li>Manual de Contratación de {{ empresa.razon_social }}</li>
+            <li>Código de Comercio — artículos 968 a 980 (contrato de suministro)</li>
+            <li>Código Civil en lo aplicable</li>
+        </ul>
+        {% else %}
+        <ul>
+            <li>Ley 80 de 1993 - Estatuto General de Contratación, artículo 32 numeral 4 (suministro)</li>
+            <li>Ley 1150 de 2007 - Modificaciones al Estatuto General de Contratación</li>
+            <li>Decreto 1082 de 2015 - Decreto Único Reglamentario</li>
+            <li>Ley 1474 de 2011 - Estatuto Anticorrupción</li>
+            <li>Código de Comercio — artículos 968 a 980 (contrato de suministro)</li>
+            <li>Código Civil en lo no previsto en las normas anteriores</li>
+        </ul>
+        {% endif %}
+    </div>
+</div>
+
+<!-- CLÁUSULA DÉCIMA OCTAVA - SOLUCIÓN DE CONTROVERSIAS -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA DÉCIMA OCTAVA - SOLUCIÓN DE CONTROVERSIAS</div>
+    <div class="clausula-contenido">
+        <p>
+            Las partes acuerdan que en caso de surgir controversias en la ejecución del presente contrato,
+            acudirán en primera instancia al arreglo directo, y de no ser posible, a los mecanismos alternativos
+            de solución de conflictos establecidos en la Ley 446 de 1998 y la Ley 640 de 2001.
+        </p>
+        <p>
+            De no lograrse acuerdo, las partes acudirán a la jurisdicción de lo Contencioso Administrativo,
+            de conformidad con lo establecido en el artículo 75 de la Ley 80 de 1993.
+        </p>
+    </div>
+</div>
+
+<!-- CLÁUSULA DÉCIMA NOVENA - PERFECCIONAMIENTO Y EJECUCIÓN -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA DÉCIMA NOVENA - PERFECCIONAMIENTO Y EJECUCIÓN</div>
+    <div class="clausula-contenido">
+        <p>
+            El presente contrato se perfecciona con la firma de las partes y para su ejecución se requiere:
+        </p>
+        <ol>
+            <li>Aprobación de las garantías (si aplica)</li>
+            <li>Registro presupuestal (RP No. {{ presupuestal.numero_rp }})</li>
+            <li>Publicación en el SECOP II</li>
+            <li>Suscripción del acta de inicio</li>
+        </ol>
+    </div>
+</div>
+
+<!-- CLÁUSULA VIGÉSIMA - DOCUMENTOS DEL CONTRATO -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA VIGÉSIMA - DOCUMENTOS DEL CONTRATO</div>
+    <div class="clausula-contenido">
+        <p>Hacen parte integral del presente contrato:</p>
+        <ol>
+            <li>Certificado de Disponibilidad Presupuestal (CDP) No. {{ presupuestal.numero_cdp }}</li>
+            <li>Registro Presupuestal (RP) No. {{ presupuestal.numero_rp }}</li>
+            <li>Estudio Previo y Análisis del Sector</li>
+            <li>Especificaciones técnicas de los bienes</li>
+            <li>Propuesta económica presentada por EL PROVEEDOR</li>
+            <li>Fichas técnicas y catálogos de los bienes (si aplica)</li>
+            <li>Garantías constituidas (si aplica)</li>
+        </ol>
+    </div>
+</div>
+
+<!-- INFORMACIÓN DE SUSCRIPCIÓN -->
+<div class="clausula">
+    <div class="clausula-titulo">SUSCRIPCIÓN DEL CONTRATO</div>
+    <div class="clausula-contenido">
+        <p>
+            El presente contrato se firma en {{ contrato.lugar_suscripcion }}, a los {{ contrato.fecha_suscripcion|fecha_larga }}.
+        </p>
+    </div>
+</div>
+
+<!-- Metadatos -->
+<div class="metadata">
+    <strong>Información del Documento:</strong><br>
+    Contrato de Suministro No. {{ contrato.numero }} - Vigencia {{ metadata.vigencia }}<br>
+    Generado automáticamente por GESPRECON el {{ metadata.fecha_generacion|fecha }}<br>
+    Modalidad: {{ contrato.modalidad_seleccion_display }} | Estado: {{ contrato.estado_display }}
+</div>
+
+{% endblock %}
+
+{% block firmas %}
+<div class="page-break"></div>
+<div class="firmas no-break">
+    <h2 class="text-center" style="margin-bottom: 80px;">FIRMAS DEL CONTRATO DE SUMINISTRO</h2>
+
+    <div class="firma-bloque">
+        <div class="firma-linea">
+            <div class="firma-nombre">{{ responsables.ordenador_gasto.nombre|upper }}</div>
+            <div class="firma-cargo">{{ responsables.ordenador_gasto.cargo }}</div>
+            <div class="firma-cargo">C.C. {{ responsables.ordenador_gasto.identificacion }}</div>
+            <div class="firma-cargo" style="margin-top: 10px;"><strong>EL CONTRATANTE</strong></div>
+            <div class="firma-cargo">{{ empresa.razon_social }}</div>
+        </div>
+    </div>
+
+    <div class="firma-bloque" style="float: right;">
+        <div class="firma-linea">
+            <div class="firma-nombre">{{ contratista.nombre_completo|upper }}</div>
+            <div class="firma-cargo">{{ contratista.tipo_identificacion }}: {{ contratista.identificacion }}</div>
+            <div class="firma-cargo">{{ contratista.direccion }}</div>
+            <div class="firma-cargo" style="margin-top: 10px;"><strong>EL PROVEEDOR</strong></div>
+        </div>
+    </div>
+
+    {% if supervisor %}
+    <div style="clear: both; margin-top: 100px; text-align: center;">
+        <div class="firma-linea" style="width: 50%; margin: 0 auto;">
+            <div class="firma-nombre">{{ supervisor.nombre_completo|upper }}</div>
+            <div class="firma-cargo">{{ supervisor.cargo }}</div>
+            <div class="firma-cargo">{{ supervisor.tipo_identificacion }}: {{ supervisor.identificacion }}</div>
+            <div class="firma-cargo" style="margin-top: 10px;"><strong>SUPERVISOR DEL CONTRATO</strong></div>
+        </div>
+    </div>
+    {% elif responsables.supervisor %}
+    <div style="clear: both; margin-top: 100px; text-align: center;">
+        <div class="firma-linea" style="width: 50%; margin: 0 auto;">
+            <div class="firma-nombre">{{ responsables.supervisor.nombre|upper }}</div>
+            <div class="firma-cargo">{{ responsables.supervisor.cargo }}</div>
+            <div class="firma-cargo" style="margin-top: 10px;"><strong>SUPERVISOR DEL CONTRATO</strong></div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,55 @@
+{
+  "hooks": {
+
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 10,
+            "statusMessage": "🔒 Verificando archivo protegido...",
+            "command": "python3 -c \"\nimport json, sys\ndata = json.load(sys.stdin)\npath = data.get('tool_input', {}).get('file_path', '')\nbloqueados = ['.env', '.env.local', '.env.production', 'id_rsa', 'id_ed25519', '.pem', '.p12', '.pfx', '.key']\nif any(b in path for b in bloqueados):\n    print(f'BLOQUEADO GLOBAL: {path} es un archivo sensible. Edítalo manualmente.', file=sys.stderr)\n    sys.exit(2)\nsys.exit(0)\n\""
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 10,
+            "statusMessage": "🔍 Verificando comando bash...",
+            "command": "python3 -c \"\nimport json, sys\ndata = json.load(sys.stdin)\ncmd = data.get('tool_input', {}).get('command', '').lower()\npeligrosos = ['rm -rf /', 'mkfs', ':(){ :|:& };:', 'dd if=/dev/zero', 'chmod -r 777 /']\nif any(p in cmd for p in peligrosos):\n    print(f'BLOQUEADO GLOBAL: comando potencialmente destructivo detectado.', file=sys.stderr)\n    sys.exit(2)\nsys.exit(0)\n\""
+          }
+        ]
+      }
+    ],
+
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "jq -r '\"[\" + (now | strftime(\"%Y-%m-%d %H:%M:%S\")) + \"] BASH: \" + (.tool_input.command // \"\")' >> ~/.claude/bash_history.log 2>/dev/null || true"
+          }
+        ]
+      }
+    ],
+
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "echo \"[$(date '+%Y-%m-%d %H:%M:%S')] Sesión finalizada en: $(pwd)\" >> ~/.claude/sessions.log 2>/dev/null || true"
+          }
+        ]
+      }
+    ]
+
+  }
+}

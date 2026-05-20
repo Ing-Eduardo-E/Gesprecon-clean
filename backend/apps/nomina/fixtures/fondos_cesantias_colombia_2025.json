@@ -1,0 +1,67 @@
+[
+  {
+    "model": "nomina.fondocesantias",
+    "pk": 1,
+    "fields": {
+      "codigo": "FNA001",
+      "nombre": "Fondo Nacional del Ahorro",
+      "nombre_corto": "FNA",
+      "codigo_pila": "FNA001",
+      "nit": "899999284-0",
+      "es_fna": true,
+      "is_active": true
+    }
+  },
+  {
+    "model": "nomina.fondocesantias",
+    "pk": 2,
+    "fields": {
+      "codigo": "CES-POR",
+      "nombre": "Porvenir Cesantías",
+      "nombre_corto": "Porvenir",
+      "codigo_pila": "230301",
+      "nit": "800224808-8",
+      "es_fna": false,
+      "is_active": true
+    }
+  },
+  {
+    "model": "nomina.fondocesantias",
+    "pk": 3,
+    "fields": {
+      "codigo": "CES-PRO",
+      "nombre": "Protección Cesantías",
+      "nombre_corto": "Protección",
+      "codigo_pila": "230401",
+      "nit": "800229739-0",
+      "es_fna": false,
+      "is_active": true
+    }
+  },
+  {
+    "model": "nomina.fondocesantias",
+    "pk": 4,
+    "fields": {
+      "codigo": "CES-COL",
+      "nombre": "Colfondos Cesantías",
+      "nombre_corto": "Colfondos",
+      "codigo_pila": "230501",
+      "nit": "800198644-5",
+      "es_fna": false,
+      "is_active": true
+    }
+  },
+  {
+    "model": "nomina.fondocesantias",
+    "pk": 5,
+    "fields": {
+      "codigo": "CES-SKA",
+      "nombre": "Skandia Cesantías",
+      "nombre_corto": "Skandia",
+      "codigo_pila": "231001",
+      "nit": "800253055-9",
+      "es_fna": false,
+      "is_active": true
+    }
+  }
+]

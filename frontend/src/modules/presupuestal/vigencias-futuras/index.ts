@@ -1,0 +1,5 @@
+export { VigenciasFuturasPage } from './pages/VigenciasFuturasPage'
+export * from './types/vigencia-futura.types'
+export * from './hooks/useVigenciasFuturas'
+export * from './services/vigencias-futuras.service'
+export * from './components'

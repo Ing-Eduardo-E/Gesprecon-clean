@@ -1,0 +1,152 @@
+[
+  {
+    "codigo": "001",
+    "nombre": "Banco de Bogotá S.A.",
+    "is_active": true
+  },
+  {
+    "codigo": "002",
+    "nombre": "Banco Popular S.A.",
+    "is_active": true
+  },
+  {
+    "codigo": "006",
+    "nombre": "Itaú Corpbanca Colombia S.A.",
+    "is_active": true
+  },
+  {
+    "codigo": "007",
+    "nombre": "Bancolombia S.A.",
+    "is_active": true
+  },
+  {
+    "codigo": "009",
+    "nombre": "Citibank Colombia S.A.",
+    "is_active": true
+  },
+  {
+    "codigo": "012",
+    "nombre": "GNB Sudameris S.A.",
+    "is_active": true
+  },
+  {
+    "codigo": "013",
+    "nombre": "BBVA Colombia S.A.",
+    "is_active": true
+  },
+  {
+    "codigo": "019",
+    "nombre": "Scotiabank Colpatria S.A.",
+    "is_active": true
+  },
+  {
+    "codigo": "023",
+    "nombre": "Banco de Occidente S.A.",
+    "is_active": true
+  },
+  {
+    "codigo": "031",
+    "nombre": "Bancoldex S.A.",
+    "is_active": true
+  },
+  {
+    "codigo": "032",
+    "nombre": "Banco Caja Social S.A.",
+    "is_active": true
+  },
+  {
+    "codigo": "040",
+    "nombre": "Banco Agrario de Colombia S.A.",
+    "is_active": true
+  },
+  {
+    "codigo": "041",
+    "nombre": "JP Morgan Colombia S.A.",
+    "is_active": true
+  },
+  {
+    "codigo": "051",
+    "nombre": "Banco Davivienda S.A.",
+    "is_active": true
+  },
+  {
+    "codigo": "052",
+    "nombre": "Banco AV Villas S.A.",
+    "is_active": true
+  },
+  {
+    "codigo": "053",
+    "nombre": "Banco W S.A.",
+    "is_active": true
+  },
+  {
+    "codigo": "059",
+    "nombre": "Bancamía S.A.",
+    "is_active": true
+  },
+  {
+    "codigo": "060",
+    "nombre": "Banco Pichincha S.A.",
+    "is_active": true
+  },
+  {
+    "codigo": "061",
+    "nombre": "Bancoomeva S.A.",
+    "is_active": true
+  },
+  {
+    "codigo": "062",
+    "nombre": "Banco Falabella S.A.",
+    "is_active": true
+  },
+  {
+    "codigo": "063",
+    "nombre": "Banco Finandina S.A.",
+    "is_active": true
+  },
+  {
+    "codigo": "066",
+    "nombre": "Coopcentral",
+    "is_active": true
+  },
+  {
+    "codigo": "067",
+    "nombre": "Mibanco S.A.",
+    "is_active": true
+  },
+  {
+    "codigo": "069",
+    "nombre": "Serfinansa S.A.",
+    "is_active": true
+  },
+  {
+    "codigo": "070",
+    "nombre": "Lulo Bank S.A.",
+    "is_active": true
+  },
+  {
+    "codigo": "283",
+    "nombre": "CFA - Cooperativa Financiera de Antioquia",
+    "is_active": true
+  },
+  {
+    "codigo": "292",
+    "nombre": "Confiar Cooperativa Financiera",
+    "is_active": true
+  },
+  {
+    "codigo": "370",
+    "nombre": "Coltefinanciera S.A.",
+    "is_active": true
+  },
+  {
+    "codigo": "507",
+    "nombre": "Nequi (Bancolombia)",
+    "is_active": true
+  },
+  {
+    "codigo": "550",
+    "nombre": "DaviPlata (Davivienda)",
+    "is_active": true
+  }
+]

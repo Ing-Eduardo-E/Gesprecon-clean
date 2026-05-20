@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gesprecon.example/events/contratacion/contrato_actualizado.v1.schema.json",
+  "title": "contratacion.contrato.actualizado.v1",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["contrato_id", "changed_fields", "tenant_id"],
+  "properties": {
+    "contrato_id":    { "type": "string", "format": "uuid" },
+    "changed_fields": { "type": "array", "items": { "type": "string" } },
+    "tenant_id":      { "type": "string", "format": "uuid" }
+  }
+}

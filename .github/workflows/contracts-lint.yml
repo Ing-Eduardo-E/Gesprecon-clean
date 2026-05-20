@@ -1,0 +1,80 @@
+name: CI — contracts (OpenAPI / AsyncAPI)
+
+on:
+  push:
+    branches: [master, main, develop, nomina]
+    paths:
+      - 'shared/contracts/**'
+      - 'shared/events/**'
+      - '.github/workflows/contracts-lint.yml'
+  pull_request:
+    paths:
+      - 'shared/contracts/**'
+      - 'shared/events/**'
+      - '.github/workflows/contracts-lint.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: contracts-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-openapi:
+    name: Validate OpenAPI 3.1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v3
+        with:
+          enable-cache: true
+
+      - name: Install Python 3.11
+        run: uv python install 3.11
+
+      - name: Install validator
+        run: uv tool install openapi-spec-validator
+
+      - name: Validate all OpenAPI specs
+        run: |
+          fail=0
+          for spec in shared/contracts/*.openapi.yaml; do
+            [ -f "$spec" ] || continue
+            echo ">>> $spec"
+            if ! uv tool run openapi-spec-validator "$spec"; then
+              fail=1
+            fi
+          done
+          exit $fail
+
+  lint-redocly:
+    name: Lint con Redocly
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs: validate-openapi
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install redocly cli
+        run: npm install -g @redocly/cli
+
+      - name: Lint specs
+        run: |
+          fail=0
+          for spec in shared/contracts/*.openapi.yaml; do
+            [ -f "$spec" ] || continue
+            echo ">>> $spec"
+            if ! redocly lint "$spec" --skip-rule operation-summary --skip-rule no-empty-servers; then
+              fail=1
+            fi
+          done
+          exit $fail
+        continue-on-error: true   # En F2.0 priorizamos validación de schema; lint estricto en F2.3+

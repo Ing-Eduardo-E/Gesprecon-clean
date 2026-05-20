@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gesprecon.example/events/presupuesto/ingreso_creado.v1.schema.json",
+  "title": "presupuesto.ingreso.creado.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["ingreso_id", "rubro_id", "valor_inicial", "tenant_id"],
+  "properties": {
+    "ingreso_id":    { "type": "string", "format": "uuid" },
+    "rubro_id":      { "type": "string", "format": "uuid" },
+    "valor_inicial": { "type": "string", "pattern": "^-?\\d+\\.\\d{2}$" },
+    "tenant_id":     { "type": "string", "format": "uuid" }
+  }
+}

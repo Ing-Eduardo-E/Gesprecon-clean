@@ -1,0 +1,174 @@
+/* EstadosFinancierosPage — External CSS classes */
+.ef-page {
+    padding: 1.5rem;
+    color: var(--cont-sidebar-text, #e5e5e5);
+}
+
+.ef-card {
+    background-color: var(--cont-sidebar-bg, #141414);
+    border: 1px solid var(--cont-sidebar-border, #2a2a2a);
+    border-radius: 8px;
+}
+
+/* Header */
+.ef-accent-dot {
+    background-color: #4ADE80;
+}
+
+.ef-text-green {
+    color: #4ADE80;
+}
+
+.ef-text-active {
+    color: var(--cont-sidebar-text-active, #fff);
+}
+
+.ef-text-muted {
+    color: var(--cont-sidebar-text-muted, #666);
+}
+
+.ef-border-muted {
+    border-color: var(--cont-sidebar-border);
+}
+
+.ef-btn-primary {
+    background-color: #4ADE80;
+    color: #1A1A1A;
+}
+
+.ef-btn-primary:disabled {
+    opacity: 0.5;
+}
+
+.ef-btn-secondary {
+    border-color: var(--cont-sidebar-border);
+    color: var(--cont-sidebar-text-muted);
+}
+
+/* Spinner */
+.ef-spinner {
+    border-color: #4ADE80;
+    border-right-color: transparent;
+}
+
+/* Section header / row */
+.ef-section-header {
+    border-color: var(--cont-sidebar-border);
+}
+
+.ef-section-row {
+    border-color: var(--cont-sidebar-border);
+}
+
+.ef-section-total {
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+/* Tab button */
+.ef-tab {
+    border: 1px solid var(--cont-sidebar-border);
+    color: var(--cont-sidebar-text-muted);
+    background-color: transparent;
+}
+
+.ef-tab--active-blue {
+    background-color: #60A5FA;
+    color: #1A1A1A;
+    border-color: #60A5FA;
+}
+
+.ef-tab--active-green {
+    background-color: #4ADE80;
+    color: #1A1A1A;
+    border-color: #4ADE80;
+}
+
+.ef-tab--active-purple {
+    background-color: #A78BFA;
+    color: #1A1A1A;
+    border-color: #A78BFA;
+}
+
+.ef-tab--active-orange {
+    background-color: #FB923C;
+    color: #1A1A1A;
+    border-color: #FB923C;
+}
+
+/* ESF block header */
+.ef-esf-header {
+    border-color: var(--cont-sidebar-border);
+    background-color: rgba(96, 165, 250, 0.05);
+}
+
+.ef-esf-footer {
+    border-color: var(--cont-sidebar-border);
+    background-color: rgba(96, 165, 250, 0.08);
+}
+
+/* ERI block header */
+.ef-eri-header {
+    border-color: var(--cont-sidebar-border);
+    background-color: rgba(74, 222, 128, 0.05);
+}
+
+.ef-eri-footer {
+    border-color: var(--cont-sidebar-border);
+    background-color: rgba(74, 222, 128, 0.08);
+}
+
+/* Accent colors for renderSeccion */
+.ef-color-blue {
+    color: #60A5FA;
+}
+
+.ef-dot-blue {
+    background-color: #60A5FA;
+}
+
+.ef-color-red {
+    color: #EF4444;
+}
+
+.ef-dot-red {
+    background-color: #EF4444;
+}
+
+.ef-color-purple {
+    color: #A78BFA;
+}
+
+.ef-dot-purple {
+    background-color: #A78BFA;
+}
+
+.ef-color-green {
+    color: #4ADE80;
+}
+
+.ef-dot-green {
+    background-color: #4ADE80;
+}
+
+.ef-color-orange {
+    color: #FB923C;
+}
+
+.ef-dot-orange {
+    background-color: #FB923C;
+}
+
+/* Dynamic row indent via custom property */
+/* ef-row-indent removed — padding-left set programmatically via ref in RowEF */
+.ef-text-base { color: var(--cont-sidebar-text); }
+
+/* Badge cuadra/descuadrado - superavit/deficit */
+.ef-badge-ok {
+    background-color: rgba(74, 222, 128, 0.15);
+    color: #4ADE80;
+}
+
+.ef-badge-err {
+    background-color: rgba(239, 68, 68, 0.15);
+    color: #EF4444;
+}

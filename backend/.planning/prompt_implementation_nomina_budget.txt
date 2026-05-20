@@ -1,0 +1,225 @@
+# PROMPT PARA IMPLEMENTACIÓN: Detección Automática de Tipo de Entidad y Generación de Documentos Presupuestales
+
+## Contexto del Proyecto
+
+GESPRECON es un sistema multi-tenant para entidades públicas colombianas que maneja dos tipos de entidades:
+
+1. **EICE** (Empresas Industriales y Comerciales del Estado)
+   - Manejan múltiples centros de costos (C_ADM, C_ACU, C_ALC, C_ASE, C_SAL, C_EDU, C_CUL, C_DEP, C_OBR)
+   - Requieren distribución presupuestal por centros de costos
+   - Usan documentos presupuestales específicos de nómina (CDPNominaAnual, RPNominaMensual)
+
+2. **PÚBLICA** (Alcaldías, Personerías)
+   - Usan solo un centro: ADM (Administración Central)
+   - No requieren distribución por centros de costos
+   - Usan documentos presupuestales del módulo general (CertificadoDisponibilidadPresupuestal, RegistroPresupuestal)
+
+## Estado Actual del Código
+
+### Ya Implementado (NO DUPLICAR):
+
+1. **Modelos de nómina específicos (Enfoque 1 para EICE)**:
+   - `apps/nomina/infrastructure/models/cdp_anual.py` - `CDPNominaAnual`
+   - `apps/nomina/infrastructure/models/rp_mensual.py` - `RPNominaMensual`
+   - `apps/nomina/infrastructure/models/propuesta_cdp_anual.py` - `PropuestaCDPAnual`
+
+2. **Servicio de generación de CDPs (Enfoque 1)**:
+   - `apps/nomina/application/services/cdp_automatico_service.py` - `CDPAutomaticoService`
+
+3. **Integración con módulo presupuestal (Enfoque 2)**:
+   - `apps/nomina/infrastructure/models/nomina.py` - `PeriodoNomina` tiene FKs:
+     - `rp_global` → `presupuestal.RegistroPresupuestal`
+     - `op_nomina` → `presupuestal.ObligacionPresupuestal`
+     - `pp_nomina` → `presupuestal.PagoPresupuestal`
+
+4. **Use Case de aprobación**:
+   - `apps/nomina/application/use_cases/periodos_use_cases.py` - `AprobarPeriodoUseCase`
+     Ya maneja la creación de OP desde RP Global del módulo presupuestal
+
+5. **Centros de costos**:
+   - `apps/centros_costos/domain/value_objects/codigo_centro_costo.py` - ACU marcado como "solo para EICE, NO para PÚBLICAS"
+   - `apps/centros_costos/domain/value_objects/tipo_entidad.py` - PÚBLICA solo retorna ['ADM']
+   - `apps/centros_costos/infrastructure/models/centro_costo_model.py` - Validación de PÚBLICA sin ACU
+
+6. **Strategy Pattern Base (Creado en sesión anterior)**:
+   - `apps/nomina/application/strategies/estrategia_documentos_nomina.py` - Estructura base
+   - `apps/nomina/application/use_cases/generar_documentos_nomina_use_case.py` - Use Case base
+
+## Tareas de Implementación
+
+### Fase 1: Completar Estrategias de Documentos
+
+**Archivos a modificar/completar**:
+1. `apps/nomina/application/strategies/estrategia_documentos_nomina.py`
+   - Completar `EstrategiaDocumentosEICE.generar_documentos_periodo()` con lógica de CDPNominaAnual + RPNominaMensual
+   - Completar `EstrategiaDocumentosPublica.generar_documentos_periodo()` con lógica de CertificadoDisponibilidadPresupuestal + RegistroPresupuestal
+   - Implementar distribución por centros de costos para EICE
+
+### Fase 2: Completar Use Cases
+
+**Archivos a modificar/completar**:
+1. `apps/nomina/application/use_cases/generar_documentos_nomina_use_case.py`
+   - Implementar `GenerarDocumentosNominaUseCase.ejecutar()` con lógica de selección automática
+   - Implementar `ObtenerEnfoqueActivoUseCase.ejecutar()` para consultar info del enfoque activo
+
+### Fase 3: Crear API Endpoints
+
+**Archivos nuevos a crear**:
+1. `apps/nomina/presentation/api/documentos_presupuestales_views.py` - Views para generación de documentos
+2. `apps/nomina/presentation/serializers/documentos_presupuestales_serializers.py` - Serializers
+
+**Archivos a modificar**:
+1. `apps/nomina/urls.py` - Añadir rutas nuevas
+2. `apps/nomina/application/use_cases/__init__.py` - Exportar nuevos UseCases
+
+### Fase 4: Crear Script de Prueba Completo
+
+**Archivo nuevo**:
+1. `scripts_test_nomina_v3.py` - Script de prueba con detección automática:
+   - Crear empresa de prueba (EICE o PÚBLICA según parámetro)
+   - Crear empleado, parámetros, periodo
+   - Calcular nómina
+   - Consultar enfoque activo (ObtenerEnfoqueActivoUseCase)
+   - Generar documentos según enfoque (GenerarDocumentosNominaUseCase)
+   - Verificar documentos creados
+
+### Fase 5: Actualizar Documentación
+
+**Archivos a modificar**:
+1. `apps/nomina/MODULO_NOMINA.md` - Documentar los dos enfoques
+
+## Requerimientos Técnicos
+
+### Para EICE (Enfoque 1 - Documentos Específicos de Nómina):
+
+1. **CDPs Anuales** (2 por año):
+   - Tipo: `TipoApropiacionCDP.SALARIOS_JORNALES`
+   - Tipo: `TipoApropiacionCDP.APORTES_PATRONALES`
+   - Estados: `ELABORADO` → `EXPEDIDO` → `AJUSTADO`/`ANULADO`/`EXPIRADO`
+   - Distribución: JSON con centros de costos (C_ADM, C_ACU, C_ALC, C_ASE, etc.)
+
+2. **RPs Mensuales** (2 por período):
+   - Tipo: `TipoRPMensual.SALARIOS` (pago neto a empleados)
+   - Tipo: `TipoRPMensual.APORTES` (planillas PILA)
+   - Estados: `ELABORADO` → `REGISTRADO` → `LIQUIDADO`/`ANULADO`
+   - Vinculado a `CDPNominaAnual`
+   - Distribución: JSON con centros de costos
+
+3. **Servicio existente**: Usar `CDPAutomaticoService` donde sea posible
+
+### Para PÚBLICA (Enfoque 2 - Módulo Presupuestal General):
+
+1. **CDP Anual** (1 por año):
+   - Modelo: `presupuestal.CertificadoDisponibilidadPresupuestal`
+   - Tipo: `TipoOperacionCDP.TP1_NOMINA`
+   - Estado: `EstadoCDP.CERTIFICADO` (antes de usar)
+   - Centro: Solo ADM implícito
+
+2. **RP Global** (1 por año):
+   - Modelo: `presupuestal.RegistroPresupuestal`
+   - Estado: `EstadoRP.EXPEDIDO` (antes de usar)
+   - Vinculado al CDP anual
+   - Tipo: `TipoContratoRP.NOMINA`
+   - Centro: Solo ADM implícito
+
+3. **OP Mensual** (1 por período):
+   - Modelo: `presupuestal.ObligacionPresupuestal`
+   - Creada automáticamente en `AprobarPeriodoUseCase`
+   - Vinculada al RP Global
+   - Estado: `EstadoOP.ELABORADA` → `CAUSADA`
+
+4. **PP Mensual** (1 por período):
+   - Modelo: `presupuestal.PagoPresupuestal`
+   - Creada en `CerrarPeriodoUseCase`
+   - Vinculada a la OP
+
+## Reglas de Validación
+
+### EICE:
+- CDP anual debe tener distribución por centros de costos (suma = valor_total)
+- RP mensual debe validar saldo disponible en CDP anual
+- Cada empleado debe tener centro de costo asignado
+
+### PÚBLICA:
+- Solo se permite centro ADM (ningún otro)
+- No se requiere distribución por centros
+- RP Global debe tener saldo suficiente para OPs mensuales
+
+## Arquitectura a Implementar
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                    GenerarDocumentosNominaUseCase            │
+├─────────────────────────────────────────────────────────────────┤
+│  1. Obtener empresa del período                            │
+│  2. FabricaEstrategiasDocumentos.crear(empresa)            │
+│  3. estrategia.generar_documentos_periodo(...)              │
+└───────────────────────────┬─────────────────────────────────────┘
+                            │
+            ┌───────────────┴───────────────┐
+            │                               │
+    ┌───────▼────────┐          ┌──────▼──────────┐
+    │   EICE         │          │   PUBLICA       │
+    │   (4 centros)  │          │   (solo ADM)    │
+    └───────┬────────┘          └──────┬──────────┘
+            │                          │
+            ▼                          ▼
+    ┌───────▼────────┐          ┌──────▼──────────┐
+    │CDPNominaAnual  │          │CDP Presupuestal│
+    │RPNominaMensual │          │RP Presupuestal │
+    │(módulo nómina) │          │(módulo        │
+    │                │          │ presupuestal)   │
+    └────────────────┘          └────────────────┘
+```
+
+## Skills y Subagents a Utilizar
+
+### Recommended Skills:
+1. **architecture-patterns**: Para asegurar la implementación correcta de Strategy Pattern y Factory Pattern
+2. **test-driven-development**: Para crear tests de las estrategias y use cases
+3. **python-testing-patterns**: Para implementar pruebas con pytest
+
+### Recommended Subagents:
+1. **gsd-codebase-mapper**: Para mapear el código existente y evitar duplicaciones
+2. **gsd-planner**: Para crear planes detallados de cada fase
+3. **frontend-developer**: Si se requiere actualizar frontend para mostrar la información del enfoque activo
+
+## Checklist de Implementación
+
+- [ ] Completar `EstrategiaDocumentosEICE.generar_documentos_periodo()`
+- [ ] Completar `EstrategiaDocumentosPublica.generar_documentos_periodo()`
+- [ ] Completar `GenerarDocumentosNominaUseCase.ejecutar()`
+- [ ] Completar `ObtenerEnfoqueActivoUseCase.ejecutar()`
+- [ ] Crear views y serializers para API
+- [ ] Actualizar `apps/nomina/urls.py` con nuevas rutas
+- [ ] Crear script de prueba `scripts_test_nomina_v3.py`
+- [ ] Probar con empresa EICE (tipo='EICE')
+- [ ] Probar con empresa PÚBLICA (tipo='PUBLICA')
+- [ ] Verificar que no se duplica código existente
+- [ ] Actualizar documentación en `MODULO_NOMINA.md`
+- [ ] Crear tests unitarios para estrategias
+- [ ] Crear tests de integración para use cases
+
+## Consideraciones Importantes
+
+1. **NO DUPLICAR**: El servicio `CDPAutomaticoService` ya genera CDPs anuales para EICE. Reutilizarlo en `EstrategiaDocumentosEICE`.
+
+2. **INTEGRACIÓN EXISTENTE**: `AprobarPeriodoUseCase` ya crea OP desde RP Global. No re-implementar esta lógica.
+
+3. **CENTROS DE COSTO**: La validación de PÚBLICA solo con ADM ya está implementada en `centro_costo_model.py`. Reutilizarla.
+
+4. **MULTI-TENANT**: Todos los modelos tienen FK a `Empresa`. Asegurar que se filtra correctamente.
+
+5. **TRANSACCIONES**: Usar `@transaction.atomic` en todos los métodos que crean múltiples documentos.
+
+## Resultado Esperado
+
+Después de la implementación, el sistema debe:
+
+1. Detectar automáticamente el tipo de entidad (EICE o PÚBLICA)
+2. Seleccionar la estrategia adecuada para generar documentos presupuestales
+3. Generar los documentos correctos según el enfoque:
+   - EICE: CDPNominaAnual + RPNominaMensual con distribución por centros
+   - PÚBLICA: CDP + RP del módulo presupuestal (sin distribución)
+4. Proporcionar un endpoint API para consultar el enfoque activo
+5. Proporcionar un endpoint API para generar documentos según el enfoque

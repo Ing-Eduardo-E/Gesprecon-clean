@@ -1,0 +1,7 @@
+{# Otrosí de adición (límite 50% valor original — Ley 80 art. 40 par.) #}
+<h1>OTROSÍ DE ADICIÓN No. {{ otrosi.numero }}</h1>
+<p>Se adiciona al contrato {{ contrato.numero }} la suma de
+{{ otrosi.valor | currency_cop }} (equivalente al {{ otrosi.porcentaje }}%
+del valor inicial), respaldada en CDP {{ otrosi.cdp_numero }}.</p>
+<h2>Justificación técnica y jurídica</h2>
+<p>{{ otrosi.justificacion }}</p>

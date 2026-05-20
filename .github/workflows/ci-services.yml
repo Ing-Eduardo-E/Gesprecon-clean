@@ -1,0 +1,494 @@
+name: CI — services (core-platform + iam-service + presupuesto-service + procurement-service + contabilidad-service)
+
+on:
+  push:
+    branches: [master, main, develop, nomina, 'arquitectura/**']
+    paths:
+      - 'services/**'
+      - 'shared/gesprecon_commons/**'
+      - 'pyproject.toml'
+      - 'uv.lock'
+      - '.python-version'
+      - '.github/workflows/ci-services.yml'
+  pull_request:
+    paths:
+      - 'services/**'
+      - 'shared/gesprecon_commons/**'
+      - 'pyproject.toml'
+      - 'uv.lock'
+      - '.python-version'
+      - '.github/workflows/ci-services.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ci-services-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ${{ matrix.service }} — lint + test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - service: core-platform
+            package_dir: services/core-platform
+            package_name: core_platform
+          - service: iam-service
+            package_dir: services/iam-service
+            package_name: iam_service
+          - service: presupuesto-service
+            package_dir: services/presupuesto-service
+            package_name: presupuesto_service
+          - service: procurement-service
+            package_dir: services/procurement-service
+            package_name: procurement_service
+          - service: contabilidad-service
+            package_dir: services/contabilidad-service
+            package_name: contabilidad_service
+
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_USER: gesprecon
+          POSTGRES_PASSWORD: dev_password_change_me
+          POSTGRES_DB: test_${{ matrix.service }}
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+        ports:
+          - 5432:5432
+
+      redis:
+        image: redis:7-alpine
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+        ports:
+          - 6379:6379
+
+    env:
+      DATABASE_URL: postgresql://gesprecon:dev_password_change_me@localhost:5432/test_${{ matrix.service }}
+      REDIS_URL: redis://localhost:6379/0
+      SECRET_KEY: ci-secret-not-used-in-prod
+      DEBUG: 'False'
+      ENVIRONMENT: test
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v3
+        with:
+          enable-cache: true
+          cache-dependency-glob: |
+            pyproject.toml
+            uv.lock
+            ${{ matrix.package_dir }}/pyproject.toml
+
+      - name: Install Python 3.11
+        run: uv python install 3.11
+
+      - name: Sync workspace
+        run: uv sync --all-packages --no-progress
+
+      - name: Lint (ruff)
+        run: uv run ruff check ${{ matrix.package_dir }}
+
+      - name: Format check (ruff)
+        run: uv run ruff format --check ${{ matrix.package_dir }}
+
+      - name: Type check (pyright)
+        run: uv run pyright ${{ matrix.package_dir }}/${{ matrix.package_name }}
+        continue-on-error: true   # En F2.0 los servicios son stubs; relajar hasta B1+
+
+      - name: Tests
+        working-directory: ${{ matrix.package_dir }}
+        run: |
+          if [ -d tests ]; then
+            uv run pytest tests --cov=${{ matrix.package_name }} --cov-report=term
+          else
+            echo "Sin tests aún (stub F2.0)."
+          fi
+
+      - name: Django check (core-platform)
+        if: matrix.service == 'core-platform'
+        working-directory: ${{ matrix.package_dir }}
+        env:
+          DJANGO_SETTINGS_MODULE: core_platform.settings.test
+        run: uv run python manage.py check
+
+      - name: Django test runner (core-platform)
+        if: matrix.service == 'core-platform'
+        working-directory: ${{ matrix.package_dir }}
+        env:
+          DJANGO_SETTINGS_MODULE: core_platform.settings.test
+        run: uv run python manage.py test --verbosity=2
+
+      - name: Django check (iam-service)
+        if: matrix.service == 'iam-service'
+        working-directory: ${{ matrix.package_dir }}
+        env:
+          DJANGO_SETTINGS_MODULE: iam_service.settings.test
+        run: uv run python manage.py check
+
+      - name: Django pytest (iam-service)
+        if: matrix.service == 'iam-service'
+        working-directory: ${{ matrix.package_dir }}
+        env:
+          DJANGO_SETTINGS_MODULE: iam_service.settings.test
+        run: uv run pytest tests --verbose
+
+      - name: Django check (presupuesto-service)
+        if: matrix.service == 'presupuesto-service'
+        working-directory: ${{ matrix.package_dir }}
+        env:
+          DJANGO_SETTINGS_MODULE: presupuesto_service.settings.test
+        run: uv run python manage.py check
+
+      - name: Django pytest (presupuesto-service)
+        if: matrix.service == 'presupuesto-service'
+        working-directory: ${{ matrix.pack
+
+      - name: Django check (procurement-service)
+        if: matrix.service == 'procurement-service'
+        working-directory: ${{ matrix.package_dir }}
+        env:
+          DJANGO_SETTINGS_MODULE: procurement_service.settings.test
+        run: uv run python manage.py check
+
+      - name: Django pytest (procurement-service)
+        if: matrix.service == 'procurement-service'
+        working-directory: ${{ matrix.package_dir }}
+        env:
+          DJANGO_SETTINGS_MODULE: procurement_service.settings.test
+        run: uv run pytest tests --verboseage_dir }}
+        env:
+          DJANGO_SETTINGS_MODULE: presupuesto_service.settings.test
+        run: uv run pytest tests --verbose
+
+      - name: Django check (contabilidad-service)
+        if: matrix.service == 'contabilidad-service'
+        working-directory: ${{ matrix.package_dir }}
+        env:
+          DJANGO_SETTINGS_MODULE: contabilidad_service.settings.test
+        run: uv run python manage.py check
+
+      - name: Django pytest (contabilidad-service)
+        if: matrix.service == 'contabilidad-service'
+        working-directory: ${{ matrix.package_dir }}
+        env:
+          DJANGO_SETTINGS_MODULE: contabilidad_service.settings.test
+        run: uv run pytest tests --verbose
+
+  docker-image:
+    name: core-platform — docker build + healthz/readyz
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: test
+
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_USER: gesprecon
+          POSTGRES_PASSWORD: dev_password_change_me
+          POSTGRES_DB: core_platform_db
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+        ports:
+          - 5432:5432
+
+      redis:
+        image: redis:7-alpine
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+        ports:
+          - 6379:6379
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build core-platform image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: services/core-platform/Dockerfile
+          tags: core-platform:ci
+          load: true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Run container (background)
+        run: |
+          docker run -d --name core_platform_ci \
+            --network host \
+            -e DJANGO_SETTINGS_MODULE=core_platform.settings.prod \
+            -e SECRET_KEY=ci-secret-not-used-in-prod \
+            -e ALLOWED_HOSTS=localhost,127.0.0.1 \
+            -e SECURE_SSL_REDIRECT=False \
+            -e DATABASE_URL=postgresql://gesprecon:dev_password_change_me@localhost:5432/core_platform_db \
+            -e REDIS_URL=redis://localhost:6379/0 \
+            core-platform:ci
+
+      - name: Wait for /healthz
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8000/healthz/ > /tmp/healthz.json; then
+              echo "healthz OK:"; cat /tmp/healthz.json; echo
+              exit 0
+            fi
+            echo "Esperando healthz... ($i/30)"
+            sleep 2
+          done
+          echo "healthz no respondió" >&2
+          docker logs core_platform_ci || true
+          exit 1
+
+      - name: Probe /readyz
+        run: |
+          code=$(curl -s -o /tmp/readyz.json -w "%{http_code}" http://127.0.0.1:8000/readyz/)
+          echo "readyz HTTP $code:"; cat /tmp/readyz.json; echo
+          test "$code" = "200"
+
+      - name: Container logs (on failure)
+        if: failure()
+        run: docker logs core_platform_ci
+
+  docker-image-iam:
+    name: iam-service — docker build + healthz/readyz
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: test
+
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_USER: gesprecon
+          POSTGRES_PASSWORD: dev_password_change_me
+          POSTGRES_DB: iam_service_db
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+        ports:
+          - 5432:5432
+
+      redis:
+        image: redis:7-alpine
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+        ports:
+          - 6379:6379
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build iam-service image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: services/iam-service/Dockerfile
+          tags: iam-service:ci
+          load: true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Run migrations + bootstrap JWKS
+        run: |
+          docker run --rm \
+            --network host \
+            -e DJANGO_SETTINGS_MODULE=iam_service.settings.prod \
+            -e SECRET_KEY=ci-secret-not-used-in-prod \
+            -e ALLOWED_HOSTS=localhost,127.0.0.1 \
+            -e SECURE_SSL_REDIRECT=False \
+            -e DB_HOST=localhost -e DB_PORT=5432 \
+            -e DB_NAME=iam_service_db -e DB_USER=gesprecon -e DB_PASSWORD=dev_password_change_me \
+            -e REDIS_URL=redis://localhost:6379/1 \
+            iam-service:ci \
+            python manage.py migrate --noinput
+
+          docker run --rm \
+            --network host \
+            -e DJANGO_SETTINGS_MODULE=iam_service.settings.prod \
+            -e SECRET_KEY=ci-secret-not-used-in-prod \
+            -e ALLOWED_HOSTS=localhost,127.0.0.1 \
+            -e SECURE_SSL_REDIRECT=False \
+            -e DB_HOST=localhost -e DB_PORT=5432 \
+            -e DB_NAME=iam_service_db -e DB_USER=gesprecon -e DB_PASSWORD=dev_password_change_me \
+            -e REDIS_URL=redis://localhost:6379/1 \
+            iam-service:ci \
+            python manage.py rotate_jwks
+
+      - name: Run container (background)
+        run: |
+          docker run -d --name iam_service_ci \
+            --network host \
+            -e DJANGO_SETTINGS_MODULE=iam_service.settings.prod \
+            -e SECRET_KEY=ci-secret-not-used-in-prod \
+            -e ALLOWED_HOSTS=localhost,127.0.0.1 \
+            -e SECURE_SSL_REDIRECT=False \
+            -e DB_HOST=localhost -e DB_PORT=5432 \
+            -e DB_NAME=iam_service_db -e DB_USER=gesprecon -e DB_PASSWORD=dev_password_change_me \
+            -e REDIS_URL=redis://localhost:6379/1 \
+            iam-service:ci
+
+      - name: Wait for /healthz
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8000/healthz/ > /tmp/healthz.json; then
+              echo "healthz OK:"; cat /tmp/healthz.json; echo
+              exit 0
+            fi
+            echo "Esperando healthz... ($i/30)"
+            sleep 2
+          done
+          echo "healthz no respondió" >&2
+          docker logs iam_service_ci || true
+          exit 1
+
+      - name: Probe /readyz
+        run: |
+          code=$(curl -s -o /tmp/readyz.json -w "%{http_code}" http://127.0.0.1:8000/readyz/)
+          echo "readyz HTTP $code:"; cat /tmp/readyz.json; echo
+          test "$code" = "200"
+
+      - name: Probe /.well-known/jwks.json
+        run: |
+          code=$(curl -s -o /tmp/jwks.json -w "%{http_code}" http://127.0.0.1:8000/.well-known/jwks.json)
+          echo "jwks HTTP $code:"; cat /tmp/jwks.json; echo
+          test "$code" = "200"
+          grep -q '"keys"' /tmp/jwks.json
+          grep -q '"kty": *"RSA"' /tmp/jwks.json
+
+      - name: Container logs (on failure)
+        if: failure()
+        run: docker logs iam_service_ci
+
+  docker-image-presupuesto:
+    name: presupuesto-service — docker build + healthz/readyz
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: test
+
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_USER: gesprecon
+          POSTGRES_PASSWORD: dev_password_change_me
+          POSTGRES_DB: presupuesto_service_db
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+        ports:
+          - 5432:5432
+
+      redis:
+        image: redis:7-alpine
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+        ports:
+          - 6379:6379
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build presupuesto-service image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: services/presupuesto-service/Dockerfile
+          tags: presupuesto-service:ci
+          load: true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Run migrations
+        run: |
+          docker run --rm \
+            --network host \
+            -e DJANGO_SETTINGS_MODULE=presupuesto_service.settings.prod \
+            -e SECRET_KEY=ci-secret-not-used-in-prod \
+            -e ALLOWED_HOSTS=localhost,127.0.0.1 \
+            -e SECURE_SSL_REDIRECT=False \
+            -e DB_HOST=localhost -e DB_PORT=5432 \
+            -e DB_NAME=presupuesto_service_db -e DB_USER=gesprecon -e DB_PASSWORD=dev_password_change_me \
+            -e REDIS_URL=redis://localhost:6379/2 \
+            presupuesto-service:ci \
+            python manage.py migrate --noinput
+
+      - name: Run container (background)
+        run: |
+          docker run -d --name presupuesto_service_ci \
+            --network host \
+            -e DJANGO_SETTINGS_MODULE=presupuesto_service.settings.prod \
+            -e SECRET_KEY=ci-secret-not-used-in-prod \
+            -e ALLOWED_HOSTS=localhost,127.0.0.1 \
+            -e SECURE_SSL_REDIRECT=False \
+            -e DB_HOST=localhost -e DB_PORT=5432 \
+            -e DB_NAME=presupuesto_service_db -e DB_USER=gesprecon -e DB_PASSWORD=dev_password_change_me \
+            -e REDIS_URL=redis://localhost:6379/2 \
+            presupuesto-service:ci
+
+      - name: Wait for /healthz
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8000/healthz/ > /tmp/healthz.json; then
+              echo "healthz OK:"; cat /tmp/healthz.json; echo
+              exit 0
+            fi
+            echo "Esperando healthz... ($i/30)"
+            sleep 2
+          done
+          docker logs presupuesto_service_ci || true
+          exit 1
+
+      - name: Probe /readyz
+        run: |
+          code=$(curl -s -o /tmp/readyz.json -w "%{http_code}" http://127.0.0.1:8000/readyz/)
+          echo "readyz HTTP $code:"; cat /tmp/readyz.json; echo
+          test "$code" = "200"
+
+      - name: Probe /api/presupuesto/openapi.json
+        run: |
+          code=$(curl -s -o /tmp/openapi.json -w "%{http_code}" "http://127.0.0.1:8000/api/presupuesto/openapi.json?format=json")
+          echo "openapi HTTP $code"
+          test "$code" = "200"
+
+      - name: Container logs (on failure)
+        if: failure()
+        run: docker logs presupuesto_service_ci

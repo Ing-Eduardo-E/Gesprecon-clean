@@ -1,0 +1,5 @@
+/* Estilos para DocumentCountCard con colores dinámicos usando variables CSS */
+
+.document-letter-bg {
+  background-color: var(--document-letter-bg-color, #FFD600);
+}

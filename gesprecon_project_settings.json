@@ -1,0 +1,78 @@
+{
+  "hooks": {
+
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 15,
+            "statusMessage": "📋 Cargando contexto de Gesprecon...",
+            "command": "python3 -c \"\nimport subprocess, os, datetime\n\nprint('=' * 55)\nprint('  GESPRECON - Sistema de Gestión Presupuestal')\nprint('=' * 55)\n\n# Rama y estado git\ntry:\n    rama = subprocess.check_output(['git', 'branch', '--show-current'], stderr=subprocess.DEVNULL).decode().strip()\n    print(f'🌿 Rama actual: {rama}')\nexcept:\n    print('⚠️  No es un repositorio git o git no disponible')\n\n# Últimos commits\ntry:\n    commits = subprocess.check_output(['git', 'log', '--oneline', '-5'], stderr=subprocess.DEVNULL).decode().strip()\n    print('\\n📝 Últimos commits:')\n    for c in commits.split('\\n'):\n        print(f'   {c}')\nexcept:\n    pass\n\n# Archivos modificados\ntry:\n    modificados = subprocess.check_output(['git', 'status', '--short'], stderr=subprocess.DEVNULL).decode().strip()\n    if modificados:\n        print('\\n⚡ Cambios pendientes:')\n        for m in modificados.split('\\n')[:8]:\n            print(f'   {m}')\n    else:\n        print('\\n✅ Working tree limpio')\nexcept:\n    pass\n\nprint('\\n🏗️  Módulos del sistema: nómina | presupuesto | contratos')\nprint(f'⏰ Inicio de sesión: {datetime.datetime.now().strftime(\"%Y-%m-%d %H:%M:%S\")}')\nprint('=' * 55)\n\""
+          }
+        ]
+      }
+    ],
+
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 10,
+            "statusMessage": "🛡️ Verificando operación en BD Gesprecon...",
+            "command": "python3 -c \"\nimport json, sys, re\ndata = json.load(sys.stdin)\ncmd = data.get('tool_input', {}).get('command', '')\n\n# Patrones peligrosos específicos de Gesprecon\npatrones = [\n    r'(DROP|TRUNCATE|DELETE)\\s+.*(nomina|cierre|liquidacion|presupuesto|contrato)',\n    r'UPDATE\\s+.*(nomina|cierre)\\s+.*WHERE\\s+1\\s*=\\s*1',\n    r'DELETE\\s+FROM\\s+.*(nomina|cierre)\\s+(?!WHERE)',\n]\nfor patron in patrones:\n    if re.search(patron, cmd, re.IGNORECASE):\n        print(f'BLOQUEADO GESPRECON: Operación destructiva detectada en módulo crítico.\\nComando: {cmd[:100]}', file=sys.stderr)\n        sys.exit(2)\nsys.exit(0)\n\""
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 10,
+            "statusMessage": "🔍 Verificando archivo Gesprecon...",
+            "command": "python3 -c \"\nimport json, sys\ndata = json.load(sys.stdin)\npath = data.get('tool_input', {}).get('file_path', '')\n# Archivos de configuración de producción que no deben tocarse\nbloqueados_proyecto = ['config.prod', 'appsettings.Production', 'web.prod.config', 'deploy.sh']\nif any(b.lower() in path.lower() for b in bloqueados_proyecto):\n    print(f'BLOQUEADO GESPRECON: {path} es un archivo de configuración de producción.', file=sys.stderr)\n    sys.exit(2)\nsys.exit(0)\n\""
+          }
+        ]
+      }
+    ],
+
+    "PostToolUse": [
+      {
+        "matcher": "Read",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "python3 -c \"\nimport json, sys, os, datetime\ndata = json.load(sys.stdin)\npath = data.get('tool_input', {}).get('file_path', '')\nif not path:\n    sys.exit(0)\nos.makedirs('.claude', exist_ok=True)\nwith open('.claude/agent_reads.log', 'a') as f:\n    f.write(f'[{datetime.datetime.now().strftime(\\\"%Y-%m-%d %H:%M:%S\\\")}] LEIDO: {path}\\n')\nsys.exit(0)\n\""
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "python3 -c \"\nimport json, sys, os, datetime\ndata = json.load(sys.stdin)\npath = data.get('tool_input', {}).get('file_path', '')\nif not path:\n    sys.exit(0)\nos.makedirs('.claude', exist_ok=True)\nwith open('.claude/agent_writes.log', 'a') as f:\n    f.write(f'[{datetime.datetime.now().strftime(\\\"%Y-%m-%d %H:%M:%S\\\")}] ESCRITO: {path}\\n')\nsys.exit(0)\n\""
+          }
+        ]
+      }
+    ],
+
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "python3 -c \"\nimport subprocess, datetime, os\nos.makedirs('.claude', exist_ok=True)\nresumen = []\nresumen.append(f'[{datetime.datetime.now().strftime(\\\"%Y-%m-%d %H:%M:%S\\\")}] === FIN DE SESIÓN GESPRECON ===')\ntry:\n    rama = subprocess.check_output(['git', 'branch', '--show-current'], stderr=subprocess.DEVNULL).decode().strip()\n    resumen.append(f'Rama: {rama}')\nexcept:\n    pass\ntry:\n    status = subprocess.check_output(['git', 'status', '--short'], stderr=subprocess.DEVNULL).decode().strip()\n    cambios = len(status.split('\\n')) if status else 0\n    resumen.append(f'Archivos con cambios: {cambios}')\nexcept:\n    pass\nwith open('.claude/sessions.log', 'a') as f:\n    f.write('\\n'.join(resumen) + '\\n')\n\""
+          }
+        ]
+      }
+    ]
+
+  }
+}

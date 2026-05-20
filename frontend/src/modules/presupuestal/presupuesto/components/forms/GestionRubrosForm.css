@@ -1,0 +1,25 @@
+/**
+ * Estilos para GestionRubrosForm
+ * Extraídos de estilos inline para cumplir con mejores prácticas
+ */
+
+/* Fuente Space Grotesk para valores numéricos */
+.font-space-grotesk {
+  font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+}
+
+/* Fuente Space Grotesk con espaciado de letras para botones */
+.font-space-grotesk-spaced {
+  font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.03em;
+}
+
+/* Fuente IBM Plex Mono para campos de búsqueda */
+.font-ibm-plex-mono {
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+/* Sombra de ícono en header */
+.icon-drop-shadow {
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
+}

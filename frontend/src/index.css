@@ -1,0 +1,1869 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./styles/filter-components.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Estilos personalizados para GESPRECON */
+
+@theme inline {
+  /* Variables de radio */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* ── Colores del módulo autenticación (tema-aware) ────── */
+  /* Fondos */
+  --color-auth-bg: var(--auth-bg);
+  --color-auth-bg-card: var(--auth-bg-card);
+  --color-auth-bg-deep: var(--auth-bg-deep);
+  --color-auth-bg-inset: var(--auth-bg-inset);
+  /* Bordes */
+  --color-auth-border: var(--auth-border);
+  --color-auth-border-subtle: var(--auth-border-subtle);
+  /* Textos */
+  --color-auth-text: var(--auth-text);
+  --color-auth-text-secondary: var(--auth-text-secondary);
+  --color-auth-text-muted: var(--auth-text-muted);
+  /* Acentos */
+  --color-auth-accent: var(--auth-accent);
+  --color-auth-accent-hover: var(--auth-accent-hover);
+  --color-auth-accent-soft: var(--auth-accent-soft);
+  /* Branding panel */
+  --color-auth-brand-bg: var(--auth-brand-bg);
+  --color-auth-brand-text: var(--auth-brand-text);
+  --color-auth-brand-muted: var(--auth-brand-muted);
+  /* Welcome page */
+  --color-auth-welcome-bg: var(--auth-welcome-bg);
+  --color-auth-welcome-text: var(--auth-welcome-text);
+  --color-auth-welcome-muted: var(--auth-welcome-muted);
+  --color-auth-welcome-card: var(--auth-welcome-card);
+  --color-auth-welcome-card-border: var(--auth-welcome-card-border);
+  --color-auth-welcome-section-border: var(--auth-welcome-section-border);
+
+  /* ── Colores del módulo vigencias (tema-aware) ─────────── */
+  /* Fondos */
+  --color-vig-bg: var(--vig-bg);
+  --color-vig-bg-card: var(--vig-bg-card);
+  --color-vig-bg-deep: var(--vig-bg-deep);
+  --color-vig-bg-inset: var(--vig-bg-inset);
+  /* Bordes */
+  --color-vig-border: var(--vig-border);
+  --color-vig-border-subtle: var(--vig-border-subtle);
+  /* Textos */
+  --color-vig-text: var(--vig-text);
+  --color-vig-text-secondary: var(--vig-text-secondary);
+  --color-vig-text-muted: var(--vig-text-muted);
+
+  /* ── Colores del módulo nómina (tema-aware) ────────────── */
+  /* CSS vars legacy (compatibilidad) */
+  --nomina-bg: var(--nomin-bg);
+  --nomina-bg-card: var(--nomin-bg-card);
+  --nomina-bg-deep: var(--nomin-bg-deep);
+  --nomina-bg-inset: var(--nomin-bg-inset);
+  --nomina-border: var(--nomin-border);
+  --nomina-border-subtle: var(--nomin-border-subtle);
+  --nomina-text: var(--nomin-text);
+  --nomina-text-secondary: var(--nomin-text-secondary);
+  --nomina-text-muted: var(--nomin-text-muted);
+  /* Sidebar */
+  --nomina-sidebar-bg: var(--nomin-sidebar-bg);
+  --nomina-sidebar-text: var(--nomin-sidebar-text);
+  --nomina-sidebar-text-active: var(--nomin-sidebar-text-active);
+  --nomina-sidebar-text-muted: var(--nomin-sidebar-text-muted);
+  --nomina-sidebar-divider: var(--nomin-sidebar-divider);
+  --nomina-sidebar-hover: var(--nomin-sidebar-hover);
+  /* Accentos */
+  --nomina-accent-blue: #2563EB;
+  --nomina-accent-indigo: #7C3AED;
+  --nomina-accent-cyan: #06B6D4;
+  --nomina-accent-violet: #8B5CF6;
+  --nomina-accent-teal: #14B8A6;
+  /* ── Utilidades Tailwind para nómina (--color-* genera bg-*, text-*, border-*) */
+  --color-nomina-bg: var(--nomin-bg);
+  --color-nomina-bg-card: var(--nomin-bg-card);
+  --color-nomina-bg-deep: var(--nomin-bg-deep);
+  --color-nomina-bg-inset: var(--nomin-bg-inset);
+  --color-nomina-border: var(--nomin-border);
+  --color-nomina-border-subtle: var(--nomin-border-subtle);
+  --color-nomina-text: var(--nomin-text);
+  --color-nomina-text-secondary: var(--nomin-text-secondary);
+  --color-nomina-text-muted: var(--nomin-text-muted);
+  /* ── Variables semánticas de estado para nómina (tema-aware) */
+  --color-nomin-error-row: var(--nomin-error-row);
+  --color-nomin-error-text: var(--nomin-error-text);
+  --color-nomin-success-bg: var(--nomin-success-bg);
+  --color-nomin-success-border: var(--nomin-success-border);
+  --color-nomin-success-text: var(--nomin-success-text);
+  --color-nomin-confirm-btn: var(--nomin-confirm-btn);
+  --color-nomin-icon-pay: var(--nomin-icon-pay);
+  /* ── Nómina Electrónica DIAN — colores semánticos ────────── */
+  --color-nomin-ne-inset: var(--nomin-ne-inset);
+  --color-nomin-ne-accent: var(--nomin-ne-accent);
+  --color-nomin-ne-stat-gray-bg: var(--nomin-ne-stat-gray-bg);
+  --color-nomin-ne-stat-gray-text: var(--nomin-ne-stat-gray-text);
+  --color-nomin-ne-stat-blue-bg: var(--nomin-ne-stat-blue-bg);
+  --color-nomin-ne-stat-blue-text: var(--nomin-ne-stat-blue-text);
+  --color-nomin-ne-stat-yellow-bg: var(--nomin-ne-stat-yellow-bg);
+  --color-nomin-ne-stat-yellow-text: var(--nomin-ne-stat-yellow-text);
+  --color-nomin-ne-stat-green-bg: var(--nomin-ne-stat-green-bg);
+  --color-nomin-ne-stat-green-text: var(--nomin-ne-stat-green-text);
+  --color-nomin-ne-stat-red-bg: var(--nomin-ne-stat-red-bg);
+  --color-nomin-ne-stat-red-text: var(--nomin-ne-stat-red-text);
+  --color-nomin-ne-stat-purple-bg: var(--nomin-ne-stat-purple-bg);
+  --color-nomin-ne-stat-purple-text: var(--nomin-ne-stat-purple-text);
+  --color-nomin-ne-val-positive: var(--nomin-ne-val-positive);
+  --color-nomin-ne-val-negative: var(--nomin-ne-val-negative);
+  --color-nomin-ne-val-total: var(--nomin-ne-val-total);
+  --color-nomin-ne-ref-bg: var(--nomin-ne-ref-bg);
+  --color-nomin-ne-ref-border: var(--nomin-ne-ref-border);
+  --color-nomin-ne-ref-text: var(--nomin-ne-ref-text);
+
+  /* ── Colores del módulo comercial (tema-aware) ────────────── */
+  /* Fondos */
+  --color-comercial-bg: var(--comercial-bg);
+  --color-comercial-bg-card: var(--comercial-bg-card);
+  --color-comercial-bg-deep: var(--comercial-bg-deep);
+  --color-comercial-bg-inset: var(--comercial-bg-inset);
+  /* Bordes */
+  --color-comercial-border: var(--comercial-border);
+  --color-comercial-border-subtle: var(--comercial-border-subtle);
+  /* Textos */
+  --color-comercial-text: var(--comercial-text);
+  --color-comercial-text-secondary: var(--comercial-text-secondary);
+  --color-comercial-text-muted: var(--comercial-text-muted);
+  /* Sidebar */
+  --color-comercial-sidebar-bg: var(--comercial-sidebar-bg);
+  --color-comercial-sidebar-text: var(--comercial-sidebar-text);
+  --color-comercial-sidebar-text-active: var(--comercial-sidebar-text-active);
+  --color-comercial-sidebar-text-muted: var(--comercial-sidebar-text-muted);
+  --color-comercial-sidebar-divider: var(--comercial-sidebar-divider);
+  --color-comercial-sidebar-hover: var(--comercial-sidebar-hover);
+  --color-comercial-sidebar-account: var(--comercial-sidebar-account);
+  /* Accentos */
+  --color-comercial-accent-cyan: #06B6D4;
+  --color-comercial-accent-teal: #14B8A6;
+  --color-comercial-accent-blue: #3B82F6;
+  --color-comercial-accent-green: #10B981;
+
+  /* ── Colores del módulo beneficiarios (tema-aware) ─────────── */
+  /* Fondos */
+  --color-benef-bg: var(--benef-bg);
+  --color-benef-bg-card: var(--benef-bg-card);
+  --color-benef-bg-deep: var(--benef-bg-deep);
+  --color-benef-bg-inset: var(--benef-bg-inset);
+  /* Bordes */
+  --color-benef-border: var(--benef-border);
+  --color-benef-border-subtle: var(--benef-border-subtle);
+  /* Textos */
+  --color-benef-text: var(--benef-text);
+  --color-benef-text-secondary: var(--benef-text-secondary);
+  --color-benef-text-muted: var(--benef-text-muted);
+  /* Sidebar */
+  --color-benef-sidebar-bg: var(--benef-sidebar-bg);
+  --color-benef-sidebar-text: var(--benef-sidebar-text);
+  --color-benef-sidebar-text-active: var(--benef-sidebar-text-active);
+  --color-benef-sidebar-text-muted: var(--benef-sidebar-text-muted);
+  --color-benef-sidebar-divider: var(--benef-sidebar-divider);
+  --color-benef-sidebar-hover: var(--benef-sidebar-hover);
+  /* Accentos (no cambian con tema — colores de marca/tipo) */
+  --color-benef-accent-orange: #F97316;
+  --color-benef-accent-amber: #F59E0B;
+  --color-benef-accent-blue: #3B82F6;
+  --color-benef-accent-emerald: #10B981;
+  --color-benef-accent-violet: #8B5CF6;
+  --color-benef-accent-rose: #F43F5E;
+
+  /* ── Colores del módulo viáticos (tema-aware) ──────────────── */
+  /* Fondos */
+  --color-viat-bg: var(--viat-bg);
+  --color-viat-bg-card: var(--viat-bg-card);
+  --color-viat-bg-deep: var(--viat-bg-deep);
+  --color-viat-bg-inset: var(--viat-bg-inset);
+  /* Bordes */
+  --color-viat-border: var(--viat-border);
+  --color-viat-border-subtle: var(--viat-border-subtle);
+  /* Textos */
+  --color-viat-text: var(--viat-text);
+  --color-viat-text-secondary: var(--viat-text-secondary);
+  --color-viat-text-muted: var(--viat-text-muted);
+  /* Sidebar */
+  --color-viat-sidebar-bg: var(--viat-sidebar-bg);
+  --color-viat-sidebar-text: var(--viat-sidebar-text);
+  --color-viat-sidebar-text-active: var(--viat-sidebar-text-active);
+  --color-viat-sidebar-text-muted: var(--viat-sidebar-text-muted);
+  --color-viat-sidebar-divider: var(--viat-sidebar-divider);
+  --color-viat-sidebar-hover: var(--viat-sidebar-hover);
+  /* Acentos (estáticos — colores de identidad del módulo viáticos) */
+  --color-viat-accent-emerald: #059669;
+  --color-viat-accent-teal: #0D9488;
+  --color-viat-accent-sky: #0EA5E9;
+  --color-viat-accent-amber: #D97706;
+  --color-viat-accent-rose: #E11D48;
+  --color-viat-accent-lime: #65A30D;
+
+  /* ── Colores del módulo contabilidad (tema-aware) ─────────── */
+  /* Fondos */
+  --color-cont-bg: var(--cont-background);
+  --color-cont-bg-card: var(--cont-card);
+  --color-cont-bg-surface: var(--cont-surface);
+  --color-cont-bg-inset: var(--cont-borderLight);
+  /* Bordes */
+  --color-cont-border: var(--cont-border);
+  --color-cont-border-light: var(--cont-borderLight);
+  /* Textos */
+  --color-cont-text: var(--cont-text);
+  --color-cont-text-muted: var(--cont-textMuted);
+  --color-cont-text-active: var(--cont-textActive);
+  /* Colores semánticos */
+  --color-cont-primary: var(--cont-primary);
+  --color-cont-success: var(--cont-success);
+  --color-cont-danger: var(--cont-danger);
+  --color-cont-warning: var(--cont-warning);
+  /* Acentos púrpura (estáticos — colores de identidad del módulo) */
+  --color-cont-accent-purple: #A78BFA;
+  --color-cont-accent-indigo: #818CF8;
+  --color-cont-accent-violet: #7C3AED;
+  --color-cont-accent-blue: #3B82F6;
+
+  /* ── Colores del módulo presupuestal (tema-aware) ─────────── */
+  /* Fondos */
+  --color-pres-bg: var(--pres-bg);
+  --color-pres-bg-card: var(--pres-bg-card);
+  --color-pres-bg-deep: var(--pres-bg-deep);
+  --color-pres-bg-inset: var(--pres-bg-inset);
+  /* Bordes */
+  --color-pres-border: var(--pres-border);
+  --color-pres-border-subtle: var(--pres-border-subtle);
+  /* Textos */
+  --color-pres-text: var(--pres-text);
+  --color-pres-text-secondary: var(--pres-text-secondary);
+  --color-pres-text-muted: var(--pres-text-muted);
+  /* Sidebar */
+  --color-pres-sidebar-bg: var(--pres-sidebar-bg);
+  --color-pres-sidebar-text: var(--pres-sidebar-text);
+  --color-pres-sidebar-text-active: var(--pres-sidebar-text-active);
+  --color-pres-sidebar-text-muted: var(--pres-sidebar-text-muted);
+  --color-pres-sidebar-divider: var(--pres-sidebar-divider);
+  --color-pres-sidebar-hover: var(--pres-sidebar-hover);
+  --color-pres-sidebar-account: var(--pres-sidebar-account);
+  /* Accentos (no cambian con tema — colores de marca/documento) */
+  --color-pres-accent-yellow: #FFD600;
+  --color-pres-accent-orange: #FF6B35;
+  --color-pres-accent-green: #4ADE80;
+  --color-pres-accent-purple: #A78BFA;
+  --color-pres-accent-blue: #38BDF8;
+  --color-pres-accent-red: #EF4444;
+
+  /* ── Reportes presupuestales: tabla de movimientos mensuales ── */
+  /* Info bar */
+  --color-pres-rpt-info-bg: var(--pres-rpt-info-bg);
+  --color-pres-rpt-info-border: var(--pres-rpt-info-border);
+  --color-pres-rpt-info-text: var(--pres-rpt-info-text);
+  --color-pres-rpt-info-accent: var(--pres-rpt-info-accent);
+  /* Encabezados de tabla */
+  --color-pres-rpt-thead-bg: var(--pres-rpt-thead-bg);
+  --color-pres-rpt-thead-text: var(--pres-rpt-thead-text);
+  --color-pres-rpt-thead-border: var(--pres-rpt-thead-border);
+  --color-pres-rpt-thead-hover: var(--pres-rpt-thead-hover);
+  --color-pres-rpt-thead-month-bg: var(--pres-rpt-thead-month-bg);
+  /* Sub-encabezados de columnas */
+  --color-pres-rpt-sub-mov-bg: var(--pres-rpt-sub-mov-bg);
+  --color-pres-rpt-sub-mov-text: var(--pres-rpt-sub-mov-text);
+  --color-pres-rpt-sub-mov-hover: var(--pres-rpt-sub-mov-hover);
+  --color-pres-rpt-sub-saldo-bg: var(--pres-rpt-sub-saldo-bg);
+  --color-pres-rpt-sub-saldo-text: var(--pres-rpt-sub-saldo-text);
+  --color-pres-rpt-sub-saldo-hover: var(--pres-rpt-sub-saldo-hover);
+  --color-pres-rpt-sub-final-bg: var(--pres-rpt-sub-final-bg);
+  /* Fondos de celdas de datos */
+  --color-pres-rpt-cell-mov-bg: var(--pres-rpt-cell-mov-bg);
+  --color-pres-rpt-cell-saldo-bg: var(--pres-rpt-cell-saldo-bg);
+  --color-pres-rpt-cell-final-bg: var(--pres-rpt-cell-final-bg);
+  /* Fondos de fila de totales */
+  --color-pres-rpt-total-mov-bg: var(--pres-rpt-total-mov-bg);
+  --color-pres-rpt-total-saldo-bg: var(--pres-rpt-total-saldo-bg);
+  --color-pres-rpt-total-final-bg: var(--pres-rpt-total-final-bg);
+  /* Texto semántico de valores */
+  --color-pres-rpt-val-blue: var(--pres-rpt-val-blue);
+  --color-pres-rpt-val-blue-strong: var(--pres-rpt-val-blue-strong);
+  --color-pres-rpt-val-green: var(--pres-rpt-val-green);
+  --color-pres-rpt-val-green-strong: var(--pres-rpt-val-green-strong);
+  --color-pres-rpt-val-indigo: var(--pres-rpt-val-indigo);
+  --color-pres-rpt-val-indigo-strong: var(--pres-rpt-val-indigo-strong);
+  --color-pres-rpt-val-red: var(--pres-rpt-val-red);
+  --color-pres-rpt-val-red-strong: var(--pres-rpt-val-red-strong);
+  /* Saldo Final columna destacada */
+  --color-pres-rpt-final-header-bg: var(--pres-rpt-final-header-bg);
+  --color-pres-rpt-final-header-hover: var(--pres-rpt-final-header-hover);
+
+  /* Colores del sistema GESPRECON */
+  --gesprecon-primary-50: #eff6ff;
+  --gesprecon-primary-100: #dbeafe;
+  --gesprecon-primary-200: #bfdbfe;
+  --gesprecon-primary-300: #93c5fd;
+  --gesprecon-primary-400: #60a5fa;
+  --gesprecon-primary-500: #3b82f6;
+  --gesprecon-primary-600: #2563eb;
+  --gesprecon-primary-700: #1d4ed8;
+  --gesprecon-primary-800: #1e40af;
+  --gesprecon-primary-900: #1e3a8a;
+
+  --gesprecon-neutral-50: #f8fafc;
+  --gesprecon-neutral-100: #f1f5f9;
+  --gesprecon-neutral-200: #e2e8f0;
+  --gesprecon-neutral-300: #cbd5e1;
+  --gesprecon-neutral-400: #94a3b8;
+  --gesprecon-neutral-500: #64748b;
+  --gesprecon-neutral-600: #475569;
+  --gesprecon-neutral-700: #334155;
+  --gesprecon-neutral-800: #1e293b;
+  --gesprecon-neutral-900: #0f172a;
+
+  /* Variables compatibles con shadcn/ui */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.625rem;
+
+  /* Variables de tipografía — Tamaños ajustables para TODOS los dashboards */
+  --font-size-code: 11px;
+  --font-size-title: 14px;
+  --font-size-subtitle: 13px;
+  --font-size-description: 16px;
+  --font-size-value-sm: 28px;
+  --font-size-value-md: 36px;
+  --font-size-value-lg: 48px;
+
+  /* Variables del módulo presupuestal — modo claro */
+  --pres-bg: #F5F5F0;
+  --pres-bg-card: #FFFFFF;
+  --pres-bg-deep: #EBEBEB;
+  --pres-bg-inset: #F0F0EB;
+  --pres-border: #D4D4CC;
+  --pres-border-subtle: #BFBFB8;
+  --pres-text: #1A1A1A;
+  --pres-text-secondary: #6B6B6B;
+  --pres-text-muted: #94948C;
+  /* Sidebar — light */
+  --pres-sidebar-bg: #FAFAF8;
+  --pres-sidebar-text: #6B6B6B;
+  --pres-sidebar-text-active: #1A1A1A;
+  --pres-sidebar-text-muted: #94948C;
+  --pres-sidebar-divider: #E5E5E0;
+  --pres-sidebar-hover: #F0F0EB;
+  --pres-sidebar-account: #F0F0EB;
+
+  /* ── Reportes presupuestales: tabla movimientos mensuales — modo claro ── */
+  --pres-rpt-info-bg: #EFF6FF;
+  --pres-rpt-info-border: #DBEAFE;
+  --pres-rpt-info-text: #1E40AF;
+  --pres-rpt-info-accent: #2563EB;
+  /* Encabezados */
+  --pres-rpt-thead-bg: #1E293B;
+  --pres-rpt-thead-text: #F8FAFC;
+  --pres-rpt-thead-border: #334155;
+  --pres-rpt-thead-hover: #334155;
+  --pres-rpt-thead-month-bg: #334155;
+  /* Sub-encabezados */
+  --pres-rpt-sub-mov-bg: #EFF6FF;
+  --pres-rpt-sub-mov-text: #1D4ED8;
+  --pres-rpt-sub-mov-hover: #DBEAFE;
+  --pres-rpt-sub-saldo-bg: #F0FDF4;
+  --pres-rpt-sub-saldo-text: #15803D;
+  --pres-rpt-sub-saldo-hover: #DCFCE7;
+  --pres-rpt-sub-final-bg: #EEF2FF;
+  /* Celdas de datos */
+  --pres-rpt-cell-mov-bg: rgba(239, 246, 255, 0.3);
+  --pres-rpt-cell-saldo-bg: rgba(240, 253, 244, 0.3);
+  --pres-rpt-cell-final-bg: #EEF2FF;
+  /* Totales */
+  --pres-rpt-total-mov-bg: #DBEAFE;
+  --pres-rpt-total-saldo-bg: #DCFCE7;
+  --pres-rpt-total-final-bg: #E0E7FF;
+  /* Texto de valores */
+  --pres-rpt-val-blue: #1D4ED8;
+  --pres-rpt-val-blue-strong: #1E3A8A;
+  --pres-rpt-val-green: #15803D;
+  --pres-rpt-val-green-strong: #14532D;
+  --pres-rpt-val-indigo: #4338CA;
+  --pres-rpt-val-indigo-strong: #312E81;
+  --pres-rpt-val-red: #DC2626;
+  --pres-rpt-val-red-strong: #991B1B;
+  /* Saldo Final columna destacada */
+  --pres-rpt-final-header-bg: #3730A3;
+  --pres-rpt-final-header-hover: #4338CA;
+
+  /* Variables del módulo comercial — modo claro */
+  --comercial-bg: #E6F7F8;
+  --comercial-bg-card: #FFFFFF;
+  --comercial-bg-deep: #D4F0F2;
+  --comercial-bg-inset: #F0FAFA;
+  --comercial-border: #A5DADA;
+  --comercial-border-subtle: #C2E7E7;
+  --comercial-text: #0E4749;
+  --comercial-text-secondary: #2C6B6D;
+  --comercial-text-muted: #5A8F90;
+  /* Sidebar — light */
+  --comercial-sidebar-bg: #FFFFFF;
+  --comercial-sidebar-text: #2C6B6D;
+  --comercial-sidebar-text-active: #0E4749;
+  --comercial-sidebar-text-muted: #5A8F90;
+  --comercial-sidebar-divider: #E0F2F2;
+  --comercial-sidebar-hover: #E6F7F8;
+  --comercial-sidebar-account: #F0FAFA;
+
+  /* Variables del módulo autenticación — modo claro */
+  --auth-bg: #EEF2F7;
+  --auth-bg-card: #FFFFFF;
+  --auth-bg-deep: #DFE5ED;
+  --auth-bg-inset: #F5F7FA;
+  --auth-border: #C8D0DC;
+  --auth-border-subtle: #E0E5ED;
+  --auth-text: #0F1729;
+  --auth-text-secondary: #4A5568;
+  --auth-text-muted: #8896AB;
+  --auth-accent: #4F46E5;
+  --auth-accent-hover: #4338CA;
+  --auth-accent-soft: #EEF2FF;
+  /* Branding panel */
+  --auth-brand-bg: #1A1F35;
+  --auth-brand-text: #F0F2F5;
+  --auth-brand-muted: #8896AB;
+  /* Welcome page */
+  --auth-welcome-bg: #F5F7FA;
+  --auth-welcome-text: #0F1729;
+  --auth-welcome-muted: #64748B;
+  --auth-welcome-card: #FFFFFF;
+  --auth-welcome-card-border: #D1D9E6;
+  --auth-welcome-section-border: #E2E8F0;
+
+  /* Variables del módulo vigencias — modo claro */
+  --vig-bg: #F3F6EF;
+  --vig-bg-card: #FFFFFF;
+  --vig-bg-deep: #E4EADC;
+  --vig-bg-inset: #F0F3EB;
+  --vig-border: #C7D1B8;
+  --vig-border-subtle: #DCE3D0;
+  --vig-text: #1B2C1B;
+  --vig-text-secondary: #4A5E4A;
+  --vig-text-muted: #7F937F;
+
+  /* Variables del módulo nómina — modo claro */
+  /* Paleta única: Copper/Bronze + Teal - Diferencia de otros módulos */
+  --nomin-bg: #FAF5F2;               /* Fondo cálido suave (beige-copper) */
+  --nomin-bg-card: #FFFFFF;           /* Cards blancas */
+  --nomin-bg-deep: #F5EDE7;          /* Fondo profundo */
+  --nomin-bg-inset: #FDF8F5;         /* Fondo inset */
+  --nomin-border: #D4C4B8;            /* Border cálido */
+  --nomin-border-subtle: #E5DCD4;     /* Border sutil */
+  --nomin-text: #3D2B22;              /* Texto principal (cobre oscuro) */
+  --nomin-text-secondary: #6B5C54;     /* Texto secundario */
+  --nomin-text-muted: #9A8F87;        /* Texto tenue */
+  /* Sidebar — light */
+  --nomin-sidebar-bg: #FFFFFF;
+  --nomin-sidebar-text: #6B5C54;
+  --nomin-sidebar-text-active: #B87333; /* Copper activo */
+  --nomin-sidebar-text-muted: #9A8F87;
+  --nomin-sidebar-divider: #E5DCD4;
+  --nomin-sidebar-hover: #FDF8F5;
+  --nomin-sidebar-account: #F5EDE7;
+  /* Accentos (no cambian con tema — colores de marca/tipo) */
+  --nomin-accent-copper: #B87333;
+  --nomin-accent-bronze: #D97706;
+  --nomin-accent-teal: #0D9488;
+  --nomin-accent-green: #10B981;
+  --nomin-accent-teal: #0D9488;
+  --nomin-accent-rose: #F43F5E;
+  --nomin-accent-amber: #F59E0B;
+  /* Variables semánticas de estado nómina — modo claro */
+  --nomin-error-row: rgba(220, 38, 38, 0.06);
+  --nomin-error-text: #DC2626;
+  --nomin-success-bg: rgba(16, 185, 129, 0.07);
+  --nomin-success-border: rgba(16, 185, 129, 0.30);
+  --nomin-success-text: #059669;
+  --nomin-confirm-btn: #0D9488;
+  --nomin-icon-pay: #0D9488;
+  /* NE DIAN — modo claro */
+  --nomin-ne-inset: #F9FAFB;
+  --nomin-ne-accent: #2563EB;
+  --nomin-ne-stat-gray-bg: #F3F4F6;
+  --nomin-ne-stat-gray-text: #374151;
+  --nomin-ne-stat-blue-bg: #EFF6FF;
+  --nomin-ne-stat-blue-text: #1D4ED8;
+  --nomin-ne-stat-yellow-bg: #FFFBEB;
+  --nomin-ne-stat-yellow-text: #A16207;
+  --nomin-ne-stat-green-bg: #F0FDF4;
+  --nomin-ne-stat-green-text: #15803D;
+  --nomin-ne-stat-red-bg: #FEF2F2;
+  --nomin-ne-stat-red-text: #B91C1C;
+  --nomin-ne-stat-purple-bg: #FAF5FF;
+  --nomin-ne-stat-purple-text: #7E22CE;
+  --nomin-ne-val-positive: #16A34A;
+  --nomin-ne-val-negative: #DC2626;
+  --nomin-ne-val-total: #2563EB;
+  --nomin-ne-ref-bg: #FFFBEB;
+  --nomin-ne-ref-border: #FDE68A;
+  --nomin-ne-ref-text: #92400E;
+
+  /* Variables del módulo contabilidad — modo claro (fallbacks estáticos) */
+  --cont-background: #F8FAFC;
+  --cont-surface: #FFFFFF;
+  --cont-card: #FFFFFF;
+  --cont-border: #E2E8F0;
+  --cont-borderLight: #F1F5F9;
+  --cont-text: #1F2937;
+  --cont-textMuted: #64748B;
+  --cont-textActive: #1A1F2E;
+  --cont-primary: #2563EB;
+  --cont-secondary: #64748B;
+  --cont-success: #10B981;
+  --cont-danger: #EF4444;
+  --cont-warning: #F59E0B;
+  --cont-positivo: #10B981;
+  --cont-negativo: #EF4444;
+  --cont-neutro: #64748B;
+
+  /* Variables del módulo beneficiarios — modo claro */
+  --benef-bg: #FFF8F3;
+  --benef-bg-card: #FFFFFF;
+  --benef-bg-deep: #FFE8D6;
+  --benef-bg-inset: #FFF0E6;
+  --benef-border: #FED7AA;
+  --benef-border-subtle: #FED7AA80;
+  --benef-text: #1A1A1A;
+  --benef-text-secondary: #6B6B6B;
+  --benef-text-muted: #94948C;
+  /* Sidebar — light */
+  --benef-sidebar-bg: #FFFFFF;
+  --benef-sidebar-text: #4B5563;
+  --benef-sidebar-text-active: #EA580C;
+  --benef-sidebar-text-muted: #6B7280;
+  --benef-sidebar-divider: #E5E7EB;
+  --benef-sidebar-hover: #FFF7ED;
+  --benef-sidebar-account: #F5F9FF;
+
+  /* Variables del módulo viáticos — modo claro */
+  /* Paleta: Emerald/Teal + Sky — Evoca viajes, naturaleza, desplazamiento */
+  --viat-bg: #F0FAF4;                    /* Verde suave como fondo */
+  --viat-bg-card: #FFFFFF;               /* Cards blancas */
+  --viat-bg-deep: #DCFCE7;              /* Fondo profundo */
+  --viat-bg-inset: #F0FDF4;             /* Fondo inset */
+  --viat-border: #8CC5A0;               /* Border verde visible */
+  --viat-border-subtle: #B0D9C0;        /* Border sutil pero visible */
+  --viat-text: #14532D;                  /* Texto principal (verde oscuro) */
+  --viat-text-secondary: #3D6B52;        /* Texto secundario (más oscuro) */
+  --viat-text-muted: #5D8A6D;            /* Texto tenue — WCAG AA ~4.7:1 */
+  /* Sidebar — light */
+  --viat-sidebar-bg: #FFFFFF;
+  --viat-sidebar-text: #3D6B52;
+  --viat-sidebar-text-active: #047857;   /* Emerald-700 activo */
+  --viat-sidebar-text-muted: #5D8A6D;
+  --viat-sidebar-divider: #A8D5B8;
+  --viat-sidebar-hover: #E6F7EC;
+
+  /* Variables de shadcn/ui configuradas con colores GESPRECON */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.208 0.042 265.755);
+  /* gesprecon-neutral-800 */
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.208 0.042 265.755);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.208 0.042 265.755);
+  --primary: oklch(0.420 0.159 254.010);
+  /* gesprecon-primary-600 */
+  --primary-foreground: oklch(0.984 0.003 247.858);
+  --secondary: oklch(0.968 0.007 247.896);
+  /* gesprecon-neutral-50 */
+  --secondary-foreground: oklch(0.208 0.042 265.755);
+  --muted: oklch(0.968 0.007 247.896);
+  /* gesprecon-neutral-100 */
+  --muted-foreground: oklch(0.554 0.046 257.417);
+  /* gesprecon-neutral-500 */
+  --accent: oklch(0.968 0.007 247.896);
+  --accent-foreground: oklch(0.208 0.042 265.755);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.887 0.020 252.634);
+  /* gesprecon-neutral-200 */
+  --input: oklch(0.887 0.020 252.634);
+  --ring: oklch(0.420 0.159 254.010);
+  /* gesprecon-primary-600 */
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.984 0.003 247.858);
+  --sidebar-foreground: oklch(0.208 0.042 265.755);
+  --sidebar-primary: oklch(0.420 0.159 254.010);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.968 0.007 247.896);
+  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
+  --sidebar-border: oklch(0.887 0.020 252.634);
+  --sidebar-ring: oklch(0.420 0.159 254.010);
+}
+
+.dark {
+  /* Variables del módulo presupuestal — modo oscuro */
+  --pres-bg: #1A1A1A;
+  --pres-bg-card: #0F0F0F;
+  --pres-bg-deep: #0A0A0A;
+  --pres-bg-inset: #222222;
+  --pres-border: #2A2A2A;
+  --pres-border-subtle: #3D3D3D;
+  --pres-text: #F5F5F0;
+  --pres-text-secondary: #6B6B6B;
+  --pres-text-muted: #4D4D4D;
+  /* Sidebar — dark */
+  --pres-sidebar-bg: #0F0F0F;
+  --pres-sidebar-text: #6B6B6B;
+  --pres-sidebar-text-active: #F5F5F0;
+  --pres-sidebar-text-muted: #4D4D4D;
+  --pres-sidebar-divider: #2A2A2A;
+  --pres-sidebar-hover: #1A1A1A;
+  --pres-sidebar-account: #0A0A0A;
+
+  /* ── Reportes presupuestales: tabla movimientos mensuales — modo oscuro ── */
+  --pres-rpt-info-bg: rgba(30, 58, 138, 0.18);
+  --pres-rpt-info-border: rgba(59, 130, 246, 0.25);
+  --pres-rpt-info-text: #93C5FD;
+  --pres-rpt-info-accent: #60A5FA;
+  /* Encabezados */
+  --pres-rpt-thead-bg: #0F172A;
+  --pres-rpt-thead-text: #E2E8F0;
+  --pres-rpt-thead-border: #1E293B;
+  --pres-rpt-thead-hover: #1E293B;
+  --pres-rpt-thead-month-bg: #1E293B;
+  /* Sub-encabezados */
+  --pres-rpt-sub-mov-bg: rgba(30, 58, 138, 0.22);
+  --pres-rpt-sub-mov-text: #93C5FD;
+  --pres-rpt-sub-mov-hover: rgba(30, 58, 138, 0.35);
+  --pres-rpt-sub-saldo-bg: rgba(20, 83, 45, 0.22);
+  --pres-rpt-sub-saldo-text: #86EFAC;
+  --pres-rpt-sub-saldo-hover: rgba(20, 83, 45, 0.35);
+  --pres-rpt-sub-final-bg: rgba(49, 46, 129, 0.22);
+  /* Celdas de datos */
+  --pres-rpt-cell-mov-bg: rgba(30, 58, 138, 0.10);
+  --pres-rpt-cell-saldo-bg: rgba(20, 83, 45, 0.10);
+  --pres-rpt-cell-final-bg: rgba(49, 46, 129, 0.15);
+  /* Totales */
+  --pres-rpt-total-mov-bg: rgba(30, 58, 138, 0.30);
+  --pres-rpt-total-saldo-bg: rgba(20, 83, 45, 0.30);
+  --pres-rpt-total-final-bg: rgba(49, 46, 129, 0.30);
+  /* Texto de valores */
+  --pres-rpt-val-blue: #93C5FD;
+  --pres-rpt-val-blue-strong: #BFDBFE;
+  --pres-rpt-val-green: #86EFAC;
+  --pres-rpt-val-green-strong: #BBF7D0;
+  --pres-rpt-val-indigo: #A5B4FC;
+  --pres-rpt-val-indigo-strong: #C7D2FE;
+  --pres-rpt-val-red: #FCA5A5;
+  --pres-rpt-val-red-strong: #FECACA;
+  /* Saldo Final columna destacada */
+  --pres-rpt-final-header-bg: rgba(67, 56, 202, 0.50);
+  --pres-rpt-final-header-hover: rgba(67, 56, 202, 0.65);
+
+  /* Variables del módulo comercial — modo oscuro */
+  --comercial-bg: #05191A;
+  --comercial-bg-card: #0A2224;
+  --comercial-bg-deep: #031011;
+  --comercial-bg-inset: #0F2D2F;
+  --comercial-border: #1B4547;
+  --comercial-border-subtle: #25595C;
+  --comercial-text: #E0F2F2;
+  --comercial-text-secondary: #A5DADA;
+  --comercial-text-muted: #6EA8AA;
+  /* Sidebar — dark */
+  --comercial-sidebar-bg: #0A2224;
+  --comercial-sidebar-text: #A5DADA;
+  --comercial-sidebar-text-active: #E0F2F2;
+  --comercial-sidebar-text-muted: #6EA8AA;
+  --comercial-sidebar-divider: #1B4547;
+  --comercial-sidebar-hover: #0F2D2F;
+  --comercial-sidebar-account: #031011;
+
+  /* Variables del módulo autenticación — modo oscuro */
+  --auth-bg: #0C111D;
+  --auth-bg-card: #161D2F;
+  --auth-bg-deep: #060A14;
+  --auth-bg-inset: #1A2238;
+  --auth-border: #2A3350;
+  --auth-border-subtle: #1E2740;
+  --auth-text: #EDF0F5;
+  --auth-text-secondary: #A0ABBE;
+  --auth-text-muted: #5C6B82;
+  --auth-accent: #818CF8;
+  --auth-accent-hover: #A5B4FC;
+  --auth-accent-soft: #1E1B4B;
+  /* Branding panel */
+  --auth-brand-bg: #060A14;
+  --auth-brand-text: #D4DAE5;
+  --auth-brand-muted: #5C6B82;
+  /* Welcome page */
+  --auth-welcome-bg: #060A14;
+  --auth-welcome-text: #EDF0F5;
+  --auth-welcome-muted: #5C6B82;
+  --auth-welcome-card: rgba(22, 29, 47, 0.7);
+  --auth-welcome-card-border: rgba(255, 255, 255, 0.08);
+  --auth-welcome-section-border: rgba(255, 255, 255, 0.06);
+
+  /* Variables del módulo vigencias — modo oscuro */
+  --vig-bg: #0D150D;
+  --vig-bg-card: #142014;
+  --vig-bg-deep: #080E08;
+  --vig-bg-inset: #1A2B1A;
+  --vig-border: #243824;
+  --vig-border-subtle: #1C2E1C;
+  --vig-text: #E2EDE2;
+  --vig-text-secondary: #8AAB8A;
+  --vig-text-muted: #5A7B5A;
+
+  /* Variables del módulo nómina — modo oscuro */
+  /* Paleta única: Copper/Bronze + Teal - Alto contraste */
+  --nomin-bg: #1A1512;               /* Fondo cálido oscuro */
+  --nomin-bg-card: #26201C;           /* Cards cálido */
+  --nomin-bg-deep: #120F0E;          /* Fondo profundo */
+  --nomin-bg-inset: #2D2520;         /* Fondo inset */
+  --nomin-border: #4A3A32;            /* Border visible */
+  --nomin-border-subtle: #3D3029;     /* Border sutil */
+  --nomin-text: #F5EDE7;              /* Texto principal (alto contraste) */
+  --nomin-text-secondary: #C8B8AC;     /* Texto secundario */
+  --nomin-text-muted: #8B7A6E;        /* Texto tenue */
+  /* Sidebar — dark */
+  --nomin-sidebar-bg: #26201C;
+  --nomin-sidebar-text: #C8B8AC;
+  --nomin-sidebar-text-active: #E8C89E; /* Copper claro activo */
+  --nomin-sidebar-text-muted: #8B7A6E;
+  --nomin-sidebar-divider: #3D3029;
+  --nomin-sidebar-hover: #2D2520;
+  --nomin-sidebar-account: #1A1512;
+  /* Accentos (no cambian con tema — colores de marca/tipo) */
+  --nomin-accent-copper: #E8C89E; /* Copper claro para dark */
+  --nomin-accent-bronze: #F59E0B;
+  --nomin-accent-teal: #14B8A6;
+  --nomin-accent-green: #34D399;
+  --nomin-accent-sky: #38BDF8;
+  --nomin-accent-rose: #FB7185;
+  --nomin-accent-amber: #FBBF24;
+  /* Variables semánticas de estado nómina — modo oscuro */
+  --nomin-error-row: rgba(251, 113, 133, 0.12);
+  --nomin-error-text: #FCA5A5;
+  --nomin-success-bg: rgba(52, 211, 153, 0.10);
+  --nomin-success-border: rgba(52, 211, 153, 0.25);
+  --nomin-success-text: #34D399;
+  --nomin-confirm-btn: #14B8A6;
+  --nomin-icon-pay: #14B8A6;
+  /* NE DIAN — modo oscuro */
+  --nomin-ne-inset: rgba(255, 255, 255, 0.06);
+  --nomin-ne-accent: #60A5FA;
+  --nomin-ne-stat-gray-bg: rgba(156, 163, 175, 0.12);
+  --nomin-ne-stat-gray-text: #D1D5DB;
+  --nomin-ne-stat-blue-bg: rgba(59, 130, 246, 0.15);
+  --nomin-ne-stat-blue-text: #93C5FD;
+  --nomin-ne-stat-yellow-bg: rgba(234, 179, 8, 0.15);
+  --nomin-ne-stat-yellow-text: #FDE68A;
+  --nomin-ne-stat-green-bg: rgba(34, 197, 94, 0.15);
+  --nomin-ne-stat-green-text: #86EFAC;
+  --nomin-ne-stat-red-bg: rgba(239, 68, 68, 0.15);
+  --nomin-ne-stat-red-text: #FCA5A5;
+  --nomin-ne-stat-purple-bg: rgba(168, 85, 247, 0.15);
+  --nomin-ne-stat-purple-text: #D8B4FE;
+  --nomin-ne-val-positive: #4ADE80;
+  --nomin-ne-val-negative: #F87171;
+  --nomin-ne-val-total: #60A5FA;
+  --nomin-ne-ref-bg: rgba(245, 158, 11, 0.12);
+  --nomin-ne-ref-border: rgba(245, 158, 11, 0.30);
+  --nomin-ne-ref-text: #FDE68A;
+
+  /* Variables del módulo contabilidad — modo oscuro (fallbacks estáticos) */
+  --cont-background: #0F172A;
+  --cont-surface: #1E293B;
+  --cont-card: #1E293B;
+  --cont-border: #374151;
+  --cont-borderLight: #2A2A3A;
+  --cont-text: #F1F5F9;
+  --cont-textMuted: #9CA3AF;
+  --cont-textActive: #F8FAFC;
+  --cont-primary: #3B82F6;
+  --cont-secondary: #6366F1;
+  --cont-success: #059669;
+  --cont-danger: #DC2626;
+  --cont-warning: #F59E0B;
+  --cont-positivo: #10B981;
+  --cont-negativo: #EF4444;
+  --cont-neutro: #64748B;
+
+  /* Variables del módulo beneficiarios — modo oscuro */
+  --benef-bg: #0F1729;
+  --benef-bg-card: #1E293B;
+  --benef-bg-deep: #1A1F35;
+  --benef-bg-inset: #1F2945;
+  --benef-border: #3A4A66;
+  --benef-border-subtle: #3A4A6660;
+  --benef-text: #F1F5F9;
+  --benef-text-secondary: #94A3B8;
+  --benef-text-muted: #64748B;
+  /* Sidebar — dark */
+  --benef-sidebar-bg: #0F1729;
+  --benef-sidebar-text: #E2E8F0;
+  --benef-sidebar-text-active: #FB923C;
+  --benef-sidebar-text-muted: #64748B;
+  --benef-sidebar-divider: #334155;
+  --benef-sidebar-hover: #1F2945;
+  --benef-sidebar-account: #1A1F35;
+
+  /* Variables del módulo viáticos — modo oscuro */
+  --viat-bg: #0A1F15;                    /* Verde oscuro profundo */
+  --viat-bg-card: #132A1E;               /* Cards oscuras */
+  --viat-bg-deep: #071510;              /* Fondo profundo */
+  --viat-bg-inset: #1A3829;             /* Fondo inset */
+  --viat-border: #2E5A42;               /* Border visible */
+  --viat-border-subtle: #234532;        /* Border sutil */
+  --viat-text: #D1FAE5;                  /* Texto principal (alto contraste) */
+  --viat-text-secondary: #A7D8B8;        /* Texto secundario */
+  --viat-text-muted: #6B9E7E;            /* Texto tenue */
+  /* Sidebar — dark */
+  --viat-sidebar-bg: #132A1E;
+  --viat-sidebar-text: #A7D8B8;
+  --viat-sidebar-text-active: #34D399;   /* Emerald claro activo */
+  --viat-sidebar-text-muted: #6B9E7E;
+  --viat-sidebar-divider: #234532;
+  --viat-sidebar-hover: #1A3829;
+
+  --background: oklch(0.145 0.025 265.755);
+  /* Más oscuro para mejor contraste */
+  --foreground: oklch(0.95 0.005 247.858);
+  /* Texto más brillante */
+  --card: oklch(0.185 0.035 265.755);
+  /* Tarjetas ligeramente más claras que el fondo */
+  --card-foreground: oklch(0.95 0.005 247.858);
+  --popover: oklch(0.185 0.035 265.755);
+  --popover-foreground: oklch(0.95 0.005 247.858);
+  --primary: oklch(0.72 0.165 250.757);
+  /* Azul más vibrante */
+  --primary-foreground: oklch(0.145 0.025 265.755);
+  --secondary: oklch(0.25 0.035 260.031);
+  --secondary-foreground: oklch(0.95 0.005 247.858);
+  --muted: oklch(0.25 0.035 260.031);
+  --muted-foreground: oklch(0.72 0.045 256.788);
+  /* Texto muted más visible */
+  --accent: oklch(0.28 0.04 260.031);
+  --accent-foreground: oklch(0.95 0.005 247.858);
+  --destructive: oklch(0.65 0.22 22.216);
+  --border: oklch(0.35 0.03 260.031);
+  /* Bordes más visibles */
+  --input: oklch(0.22 0.03 260.031);
+  --ring: oklch(0.72 0.165 250.757);
+  --chart-1: oklch(0.55 0.25 264.376);
+  --chart-2: oklch(0.72 0.18 162.48);
+  --chart-3: oklch(0.78 0.19 70.08);
+  --chart-4: oklch(0.65 0.27 303.9);
+  --chart-5: oklch(0.68 0.25 16.439);
+  --sidebar: oklch(0.145 0.025 265.755);
+  --sidebar-foreground: oklch(0.95 0.005 247.858);
+  --sidebar-primary: oklch(0.72 0.165 250.757);
+  --sidebar-primary-foreground: oklch(0.145 0.025 265.755);
+  --sidebar-accent: oklch(0.28 0.04 260.031);
+  --sidebar-accent-foreground: oklch(0.95 0.005 247.858);
+  --sidebar-border: oklch(0.35 0.03 260.031);
+  --sidebar-ring: oklch(0.72 0.165 250.757);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans transition-colors duration-200;
+  }
+
+  /* Estilos adicionales para GESPRECON */
+  .gesprecon-gradient-bg {
+    @apply bg-gradient-to-br from-blue-50 to-indigo-100 transition-all duration-300;
+  }
+
+  /* Modo oscuro para el gradiente de fondo */
+  .dark .gesprecon-gradient-bg {
+    @apply bg-gradient-to-br from-slate-800 to-slate-900;
+  }
+
+  .gesprecon-brand-panel {
+    @apply bg-slate-800 text-white relative overflow-hidden;
+  }
+
+  .gesprecon-card-elevated {
+    @apply bg-white shadow-xl border border-slate-100 transition-all duration-300 ease-out;
+  }
+
+  .gesprecon-card-elevated:hover {
+    @apply shadow-2xl border-slate-200 -translate-y-0.5;
+  }
+
+  .dark .gesprecon-card-elevated {
+    @apply bg-slate-800/95 shadow-xl border-slate-700/80;
+  }
+
+  .dark .gesprecon-card-elevated:hover {
+    @apply shadow-2xl border-slate-600 bg-slate-800 -translate-y-0.5;
+  }
+
+  /* ============================================================================
+   TARJETAS TRANSPARENTES - Estilos unificados modo claro/oscuro
+   ============================================================================ */
+  /* ============================================================================
+   WELCOME PAGE — Tarjetas de módulos con color dinámico via CSS custom property
+   ============================================================================ */
+  .welcome-module-card {
+    --mod-color: #3b82f6;
+  }
+
+  .welcome-module-bar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    border-radius: 1rem 1rem 0 0;
+    background: var(--mod-color);
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+
+  .welcome-module-card:hover .welcome-module-bar {
+    opacity: 1;
+  }
+
+  .welcome-module-icon {
+    background: color-mix(in srgb, var(--mod-color) 13%, transparent);
+  }
+
+  .welcome-module-icon-svg {
+    color: var(--mod-color);
+  }
+
+  /* Colores fijos por módulo (sin inline styles) */
+  .wmc-presupuesto   { --mod-color: #FFD600; }
+  .wmc-nomina        { --mod-color: #38BDF8; }
+  .wmc-contabilidad  { --mod-color: #A78BFA; }
+  .wmc-contratacion  { --mod-color: #4ADE80; }
+  .wmc-comercial     { --mod-color: #FF6B35; }
+  .wmc-beneficiarios { --mod-color: #F97316; }
+  .wmc-centros-costos{ --mod-color: #10B981; }
+  .wmc-reportes      { --mod-color: #60A5FA; }
+  .wmc-usuarios      { --mod-color: #38BDF8; }
+  .wmc-configuracion { --mod-color: #94A3B8; }
+
+  .gesprecon-card-transparent {
+    @apply rounded-xl shadow-lg border-0 transition-all duration-300 ease-out;
+    background-color: rgba(255, 255, 255, 0.85);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+
+  .gesprecon-card-transparent:hover {
+    @apply shadow-xl -translate-y-0.5;
+    background-color: rgba(255, 255, 255, 0.95);
+  }
+
+  /* Modo oscuro para tarjetas transparentes */
+  .dark .gesprecon-card-transparent {
+    @apply border border-slate-700/50;
+    background-color: rgba(30, 41, 59, 0.85);
+    box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.4),
+      0 4px 20px -5px rgba(0, 0, 0, 0.3),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .dark .gesprecon-card-transparent:hover {
+    @apply border-slate-600/70 -translate-y-0.5;
+    background-color: rgba(30, 41, 59, 0.95);
+    box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.5),
+      0 8px 25px -5px rgba(0, 0, 0, 0.3),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  }
+
+  /* ============================================================================
+   TARJETAS HERO - Para secciones destacadas
+   ============================================================================ */
+  .gesprecon-card-hero {
+    @apply rounded-xl shadow-xl border-0 transition-all duration-300 ease-out;
+    background-color: rgba(255, 255, 255, 0.9);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+
+  .gesprecon-card-hero:hover {
+    @apply shadow-2xl -translate-y-1;
+    background-color: rgba(255, 255, 255, 0.98);
+  }
+
+  .dark .gesprecon-card-hero {
+    @apply border border-slate-700/60;
+    background-color: rgba(30, 41, 59, 0.9);
+    box-shadow: 0 15px 50px -12px rgba(0, 0, 0, 0.5),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .dark .gesprecon-card-hero:hover {
+    @apply border-slate-600/80 -translate-y-1;
+    background-color: rgba(30, 41, 59, 0.98);
+    box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.6),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+  }
+
+  /* ============================================================================
+   TARJETAS ESTADÍSTICAS - Para métricas y KPIs
+   ============================================================================ */
+  .gesprecon-stats-card {
+    @apply rounded-xl border-0 transition-all duration-300 ease-out cursor-default;
+    background-color: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.08);
+  }
+
+  .gesprecon-stats-card:hover {
+    @apply -translate-y-1;
+    box-shadow: 0 12px 35px -10px rgba(0, 0, 0, 0.15);
+  }
+
+  .dark .gesprecon-stats-card {
+    @apply border border-slate-700/60;
+    background-color: rgba(30, 41, 59, 0.9);
+    box-shadow: 0 4px 25px -8px rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .dark .gesprecon-stats-card:hover {
+    @apply border-slate-600/80 -translate-y-1;
+    background-color: rgba(30, 41, 59, 0.95);
+    box-shadow: 0 15px 45px -12px rgba(0, 0, 0, 0.5),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  }
+
+  /* ============================================================================
+   INPUTS - Modo claro y oscuro
+   ============================================================================ */
+  .gesprecon-input {
+    @apply border-slate-200 focus:border-blue-500 focus:ring-blue-500 rounded-lg transition-all duration-200;
+  }
+
+  .form-input {
+    @apply w-full px-3 py-2 text-sm border border-gray-200 rounded-lg bg-white text-gray-900 placeholder:text-gray-400 dark:bg-slate-800/50 dark:border-slate-600 dark:text-slate-100 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-150;
+  }
+
+  .dark .gesprecon-input {
+    @apply border-slate-600 bg-slate-800/50 text-slate-100 focus:border-blue-400 focus:ring-blue-400 placeholder:text-slate-500;
+  }
+
+  .gesprecon-input-error {
+    @apply border-red-300 focus:border-red-500 focus:ring-red-500;
+  }
+
+  .dark .gesprecon-input-error {
+    @apply border-red-500/70 focus:border-red-400 focus:ring-red-400;
+  }
+
+  /* ============================================================================
+   BOTONES - Estilos mejorados con transiciones
+   ============================================================================ */
+  .gesprecon-btn-primary {
+    @apply bg-blue-600 hover:bg-blue-700 text-white font-semibold transition-all duration-200 ease-out shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 active:shadow-md;
+    border: 1px solid #1d4ed8;
+  }
+
+  .dark .gesprecon-btn-primary {
+    @apply bg-blue-500 hover:bg-blue-400 shadow-lg shadow-blue-500/20 hover:shadow-blue-400/30;
+    border-color: #3b82f6;
+  }
+
+  .gesprecon-btn-primary:disabled {
+    @apply opacity-60 cursor-not-allowed bg-gray-400 transform-none shadow-none;
+    border-color: #9ca3af;
+  }
+
+  .gesprecon-btn-secondary {
+    @apply bg-slate-100 hover:bg-slate-200 text-slate-800 font-medium transition-all duration-200 ease-out border border-slate-300 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:shadow-none;
+  }
+
+  .dark .gesprecon-btn-secondary {
+    @apply bg-slate-700 hover:bg-slate-600 text-slate-100 border-slate-600 hover:border-slate-500;
+  }
+
+  .gesprecon-btn-ghost {
+    @apply bg-transparent hover:bg-slate-100 text-slate-600 hover:text-slate-800 font-medium transition-all duration-200;
+  }
+
+  .dark .gesprecon-btn-ghost {
+    @apply hover:bg-slate-700/60 text-slate-400 hover:text-slate-200;
+  }
+
+  /* ============================================================================
+   TEXTOS - Modo claro y oscuro
+   ============================================================================ */
+  .gesprecon-text-primary {
+    @apply text-slate-800 dark:text-slate-100;
+  }
+
+  .gesprecon-text-secondary {
+    @apply text-slate-600 dark:text-slate-300;
+  }
+
+  .gesprecon-text-muted {
+    @apply text-slate-500 dark:text-slate-400;
+  }
+
+  .gesprecon-text-brand {
+    @apply text-blue-600 dark:text-blue-400;
+  }
+
+  .gesprecon-link {
+    @apply text-blue-600 hover:text-blue-700 transition-all duration-200 hover:underline underline-offset-2;
+  }
+
+  .dark .gesprecon-link {
+    @apply text-blue-400 hover:text-blue-300;
+  }
+
+  /* ============================================================================
+   ALERTAS - Modo claro y oscuro
+   ============================================================================ */
+  .gesprecon-alert-success {
+    @apply bg-green-50 border-green-200 text-green-700;
+  }
+
+  .dark .gesprecon-alert-success {
+    @apply bg-green-900/30 border-green-700/50 text-green-300;
+  }
+
+  .gesprecon-alert-error {
+    @apply bg-red-50 border-red-200 text-red-700;
+  }
+
+  .dark .gesprecon-alert-error {
+    @apply bg-red-900/30 border-red-700/50 text-red-300;
+  }
+
+  .gesprecon-alert-info {
+    @apply bg-blue-50 border-blue-200 text-blue-700;
+  }
+
+  .dark .gesprecon-alert-info {
+    @apply bg-blue-900/30 border-blue-700/50 text-blue-300;
+  }
+
+  .gesprecon-alert-warning {
+    @apply bg-amber-50 border-amber-200 text-amber-700;
+  }
+
+  .dark .gesprecon-alert-warning {
+    @apply bg-amber-900/30 border-amber-700/50 text-amber-300;
+  }
+
+  /* Animaciones personalizadas */
+  .gesprecon-fade-in {
+    animation: fadeIn 0.2s ease-in-out;
+  }
+
+  .gesprecon-slide-in {
+    animation: slideIn 0.3s ease-out;
+  }
+
+  /* ============================================================================
+     WELCOME PAGE & AUTH — Clases temáticas
+     ============================================================================ */
+
+  /* Fondo principal de la Welcome Page */
+  .welcome-page-bg {
+    background: linear-gradient(135deg, var(--auth-welcome-bg) 0%, var(--auth-bg) 50%, var(--auth-bg-inset) 100%);
+    color: var(--auth-welcome-text);
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  /* Header de la Welcome Page */
+  .welcome-header {
+    background-color: var(--auth-brand-bg);
+    color: var(--auth-brand-text);
+    border-bottom: 1px solid var(--auth-welcome-section-border);
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  /* Tarjetas de módulos en la Welcome Page */
+  .welcome-card {
+    background-color: var(--auth-welcome-card);
+    border: 1px solid var(--auth-welcome-card-border);
+    border-radius: var(--radius-xl);
+    transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .welcome-card:hover {
+    border-color: var(--auth-accent);
+    box-shadow: 0 4px 20px -4px rgba(79, 70, 229, 0.15);
+  }
+
+  .dark .welcome-card:hover {
+    box-shadow: 0 4px 20px -4px rgba(129, 140, 248, 0.15);
+  }
+
+  /* Tarjetas de pilares */
+  .welcome-pillar-card {
+    background-color: var(--auth-welcome-card);
+    border: 1px solid var(--auth-welcome-card-border);
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+
+  .welcome-pillar-card:hover {
+    border-color: var(--auth-border);
+  }
+
+  /* Footer de la Welcome Page */
+  .welcome-footer {
+    background-color: var(--auth-brand-bg);
+    color: var(--auth-brand-text);
+    border-top: 1px solid var(--auth-welcome-section-border);
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  /* Sección de la Welcome Page */
+  .welcome-section-divider {
+    border-top: 1px solid var(--auth-welcome-section-border);
+  }
+
+  /* ── Clases de autenticación ──────────────────────────── */
+  .auth-layout-bg {
+    background-color: var(--auth-bg);
+    color: var(--auth-text);
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  .auth-card {
+    background-color: var(--auth-bg-card);
+    border: 1px solid var(--auth-border);
+    box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.08);
+    transition: background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
+  }
+
+  .dark .auth-card {
+    box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.4);
+  }
+
+  .auth-brand-panel {
+    background-color: var(--auth-brand-bg);
+    color: var(--auth-brand-text);
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  .auth-input {
+    background-color: var(--auth-bg-card);
+    border: 1px solid var(--auth-border);
+    color: var(--auth-text);
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+  }
+
+  .auth-input:focus {
+    border-color: var(--auth-accent);
+    box-shadow: 0 0 0 3px var(--auth-accent-soft);
+  }
+
+  /* ── Clases del módulo vigencias ──────────────────────── */
+  .vig-page-bg {
+    background-color: var(--vig-bg);
+    color: var(--vig-text);
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  .vig-card {
+    background-color: var(--vig-bg-card);
+    border: 1px solid var(--vig-border);
+    border-radius: var(--radius-lg);
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+
+  .vig-card:hover {
+    border-color: var(--vig-border-subtle);
+    box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.08);
+  }
+
+  .dark .vig-card:hover {
+    box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.3);
+  }
+
+  .vig-inset {
+    background-color: var(--vig-bg-inset);
+    transition: background-color 0.2s;
+  }
+
+  .vig-deep {
+    background-color: var(--vig-bg-deep);
+    border: 1px solid var(--vig-border);
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+}
+
+/* ============================================================================
+   MÓDULO COMERCIAL — Clases utilitarias reutilizables
+   ============================================================================ */
+
+/* Tarjeta base: fondo card + borde */
+.comercial-card {
+  background-color: var(--comercial-bg-card);
+  border: 1px solid var(--comercial-border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+
+.comercial-card:hover {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+  border-color: var(--comercial-border);
+}
+
+/* Panel completo con header + body */
+.comercial-panel {
+  background-color: var(--comercial-bg-card);
+  border: 1px solid var(--comercial-border-subtle);
+  border-radius: var(--radius-xl);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+  transition: border-color 0.2s, background-color 0.2s;
+  overflow: hidden;
+}
+
+/* Cabecera dentro de un panel */
+.comercial-panel-header {
+  display: flex;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--comercial-border-subtle);
+  background-color: var(--comercial-bg-inset);
+}
+
+/* ── Tipografía comercial ───────────────────────────────── */
+.comercial-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--comercial-text);
+  letter-spacing: -0.025em;
+}
+
+.comercial-subtitle {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--comercial-text-secondary);
+}
+
+.comercial-value {
+  font-weight: 700;
+  color: var(--comercial-text);
+}
+
+/* ============================================================================
+   MÓDULO PRESUPUESTAL — Clases utilitarias reutilizables
+   Uso: class="pres-card", class="pres-panel", etc.
+   ============================================================================ */
+
+/* Tarjeta base: fondo card + borde 3px */
+.pres-card {
+  background-color: var(--pres-bg-card);
+  border: 3px solid var(--pres-border);
+  border-radius: 4px;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+/* Panel completo con header + body (chart, alerts, pipeline) */
+.pres-panel {
+  background-color: var(--pres-bg-card);
+  border: 3px solid var(--pres-border);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+/* Cabecera dentro de un panel */
+.pres-panel-header {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1.5rem;
+  border-bottom: 2px solid var(--pres-border);
+}
+
+/* Fondo "inset" para elementos anidados (items de alertas, steps de pipeline) */
+.pres-inset {
+  background-color: var(--pres-bg);
+  transition: background-color 0.2s;
+}
+
+/* Fondo profundo para cajas más hundidas (saldos) */
+.pres-deep {
+  background-color: var(--pres-bg-deep);
+  border: 2px solid var(--pres-border);
+  border-radius: 4px;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+/* Divisor horizontal */
+.pres-divider {
+  height: 1px;
+  background-color: var(--pres-border);
+  transition: background-color 0.2s;
+}
+
+/* Barra de progreso track */
+.pres-progress-track {
+  height: 6px;
+  width: 100%;
+  border-radius: 2px;
+  background-color: var(--pres-border);
+}
+
+/* ── Tipografía presupuestal ───────────────────────────────── */
+
+/* Código monoespaciado: [STAT:001], [FLOW:001], etc. */
+.pres-code {
+  font-family: ui-monospace, monospace;
+  font-size: var(--font-size-code);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--pres-text-secondary);
+}
+
+/* Título de sección dentro de tarjetas */
+.pres-title {
+  font-size: var(--font-size-title);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--pres-text);
+}
+
+/* Subtítulo / label secundario */
+.pres-subtitle {
+  font-size: var(--font-size-subtitle);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--pres-text-secondary);
+}
+
+/* Texto descriptivo */
+.pres-description {
+  font-family: ui-monospace, monospace;
+  font-size: var(--font-size-description);
+  letter-spacing: 0.05em;
+  color: var(--pres-text-secondary);
+}
+
+/* Texto principal grande (valores, KPIs) */
+.pres-value {
+  font-weight: 700;
+  color: var(--pres-text);
+}
+
+/* Valores con tamaños específicos */
+.pres-value-sm {
+  font-weight: 700;
+  font-size: var(--font-size-value-sm);
+  color: var(--pres-text);
+}
+
+.pres-value-md {
+  font-weight: 700;
+  font-size: var(--font-size-value-md);
+  color: var(--pres-text);
+}
+
+.pres-value-lg {
+  font-weight: 700;
+  font-size: var(--font-size-value-lg);
+  color: var(--pres-text);
+}
+
+/* ── Sidebar presupuestal ──────────────────────────────────── */
+
+.pres-sidebar {
+  background-color: var(--pres-sidebar-bg);
+  transition: background-color 0.2s;
+}
+
+.pres-sidebar-nav-item {
+  color: var(--pres-sidebar-text);
+  transition: color 0.15s, background-color 0.15s;
+}
+
+.pres-sidebar-nav-item:hover {
+  background-color: var(--pres-sidebar-hover);
+}
+
+.pres-sidebar-nav-item.active {
+  color: var(--pres-sidebar-text-active);
+  font-weight: 700;
+}
+
+/* ── Botón outline presupuestal ────────────────────────────── */
+
+.pres-btn-outline {
+  border: 3px solid var(--pres-border-subtle);
+  color: var(--pres-text);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.pres-btn-outline:hover {
+  border-color: var(--pres-text-secondary);
+}
+
+/* ============================================================================
+   ANIMACIONES Y KEYFRAMES
+   ============================================================================ */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes cardHover {
+  0% {
+    transform: translateY(0);
+  }
+
+  100% {
+    transform: translateY(-4px);
+  }
+}
+
+/* ============================================================================
+   UTILIDADES ADICIONALES PARA MODO OSCURO
+   ============================================================================ */
+/* Sombras mejoradas para modo oscuro */
+.dark .shadow-gesprecon-md {
+  box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+}
+
+.dark .shadow-gesprecon-lg {
+  box-shadow: 0 10px 35px -10px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+}
+
+.dark .shadow-gesprecon-xl {
+  box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Hover states para elementos interactivos en modo oscuro */
+.dark .hover-highlight:hover {
+  @apply bg-slate-700/50;
+}
+
+.dark .hover-glow:hover {
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+}
+
+/* Bordes sutiles para separación en modo oscuro */
+.dark .border-subtle {
+  @apply border-slate-700/60;
+}
+
+/* Fondos con gradiente para modo oscuro */
+.dark .bg-gradient-dark {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.95) 0%, rgba(15, 23, 42, 0.95) 100%);
+}
+
+/* ============================================================================
+   PREFERENCIAS DE USUARIO - Densidad de contenido
+   ============================================================================ */
+
+/* Variables de densidad (definidas dinámicamente por UserPreferencesContext) */
+:root {
+  --content-padding: 1rem;
+  --content-gap: 1rem;
+}
+
+/* Densidad Compacta */
+.density-compact {
+  --content-padding: 0.5rem;
+  --content-gap: 0.5rem;
+}
+
+.density-compact .density-aware-padding {
+  padding: var(--content-padding);
+}
+
+.density-compact .density-aware-gap {
+  gap: var(--content-gap);
+}
+
+/* Reducir padding en cards - !important para sobrescribir Tailwind */
+.density-compact [data-slot="card-content"] {
+  padding-left: 0.75rem !important;
+  padding-right: 0.75rem !important;
+  padding-top: 0.75rem !important;
+  padding-bottom: 0.75rem !important;
+}
+
+.density-compact [data-slot="card-header"] {
+  padding-left: 0.75rem !important;
+  padding-right: 0.75rem !important;
+  padding-top: 0.75rem !important;
+  padding-bottom: 0.5rem !important;
+  gap: 0.25rem !important;
+}
+
+.density-compact [data-slot="card-footer"] {
+  padding-left: 0.75rem !important;
+  padding-right: 0.75rem !important;
+  padding-top: 0.75rem !important;
+  padding-bottom: 0.75rem !important;
+}
+
+.density-compact [data-slot="card"] {
+  gap: 0.375rem !important;
+  padding-top: 0.75rem !important;
+  padding-bottom: 0.75rem !important;
+}
+
+/* Reducir espaciado en tablas */
+.density-compact table td,
+.density-compact table th {
+  padding: 0.375rem 0.5rem !important;
+}
+
+/* Reducir tamaño de inputs y botones */
+.density-compact input,
+.density-compact select,
+.density-compact textarea {
+  padding-top: 0.375rem !important;
+  padding-bottom: 0.375rem !important;
+}
+
+.density-compact .space-y-6 {
+  --tw-space-y-reverse: 0 !important;
+  margin-top: calc(0.75rem * calc(1 - var(--tw-space-y-reverse))) !important;
+  margin-bottom: calc(0.75rem * var(--tw-space-y-reverse)) !important;
+}
+
+.density-compact .space-y-4 {
+  --tw-space-y-reverse: 0 !important;
+  margin-top: calc(0.5rem * calc(1 - var(--tw-space-y-reverse))) !important;
+  margin-bottom: calc(0.5rem * var(--tw-space-y-reverse)) !important;
+}
+
+.density-compact .gap-4 {
+  gap: 0.5rem !important;
+}
+
+.density-compact .gap-6 {
+  gap: 0.75rem !important;
+}
+
+/* Densidad Normal */
+.density-normal {
+  --content-padding: 1rem;
+  --content-gap: 1rem;
+}
+
+/* Densidad Espaciosa */
+.density-spacious {
+  --content-padding: 1.5rem;
+  --content-gap: 1.5rem;
+}
+
+.density-spacious [data-slot="card-content"] {
+  padding-left: 2rem !important;
+  padding-right: 2rem !important;
+  padding-top: 1.5rem !important;
+  padding-bottom: 1.5rem !important;
+}
+
+.density-spacious [data-slot="card-header"] {
+  padding-left: 2rem !important;
+  padding-right: 2rem !important;
+  padding-top: 2rem !important;
+  padding-bottom: 1rem !important;
+  gap: 0.75rem !important;
+}
+
+.density-spacious [data-slot="card-footer"] {
+  padding-left: 2rem !important;
+  padding-right: 2rem !important;
+  padding-top: 1.5rem !important;
+  padding-bottom: 1.5rem !important;
+}
+
+.density-spacious [data-slot="card"] {
+  gap: 1.5rem !important;
+  padding-top: 1.5rem !important;
+  padding-bottom: 1.5rem !important;
+}
+
+.density-spacious table td,
+.density-spacious table th {
+  padding: 1rem 1.25rem !important;
+}
+
+.density-spacious input,
+.density-spacious select,
+.density-spacious textarea {
+  padding-top: 0.75rem !important;
+  padding-bottom: 0.75rem !important;
+}
+
+.density-spacious .space-y-6 {
+  --tw-space-y-reverse: 0 !important;
+  margin-top: calc(2rem * calc(1 - var(--tw-space-y-reverse))) !important;
+  margin-bottom: calc(2rem * var(--tw-space-y-reverse)) !important;
+}
+
+.density-spacious .space-y-4 {
+  --tw-space-y-reverse: 0 !important;
+  margin-top: calc(1.5rem * calc(1 - var(--tw-space-y-reverse))) !important;
+  margin-bottom: calc(1.5rem * var(--tw-space-y-reverse)) !important;
+}
+
+.density-spacious .gap-4 {
+  gap: 1.5rem !important;
+}
+
+.density-spacious .gap-6 {
+  gap: 2rem !important;
+}
+
+/* ============================================================================
+   PREFERENCIAS DE USUARIO - Reducir movimiento
+   ============================================================================ */
+
+/* Cuando el usuario prefiere reducir animaciones */
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Mantener transiciones mínimas para feedback visual */
+.reduce-motion button,
+.reduce-motion a,
+.reduce-motion [role="button"] {
+  transition: background-color 0.1s, border-color 0.1s !important;
+}
+
+/* ============================================================================
+   PREFERENCIAS DE USUARIO - Alto contraste
+   ============================================================================ */
+
+/* Modo alto contraste - Claro */
+.high-contrast {
+  --gesprecon-primary-600: #0d4ed8;
+  --border: oklch(0.4 0.02 260);
+}
+
+.high-contrast .text-slate-500,
+.high-contrast .text-slate-400 {
+  color: oklch(0.35 0.03 260) !important;
+}
+
+.high-contrast .dark .text-slate-500,
+.high-contrast .dark .text-slate-400 {
+  color: oklch(0.8 0.02 260) !important;
+}
+
+.high-contrast .border-slate-200 {
+  border-color: oklch(0.6 0.02 260) !important;
+}
+
+.high-contrast .dark .border-slate-700 {
+  border-color: oklch(0.5 0.02 260) !important;
+}
+
+/* Aumentar peso de fuente para textos secundarios */
+.high-contrast .text-sm {
+  font-weight: 500;
+}
+
+/* Sombras más pronunciadas */
+.high-contrast [class*="shadow-"] {
+  --tw-shadow-color: rgba(0, 0, 0, 0.2);
+}
+
+.high-contrast.dark [class*="shadow-"] {
+  --tw-shadow-color: rgba(0, 0, 0, 0.5);
+}
+
+/* Bordes más visibles en inputs */
+.high-contrast input,
+.high-contrast select,
+.high-contrast textarea {
+  border-width: 2px;
+}
+
+/* Focus rings más visibles */
+.high-contrast *:focus-visible {
+  outline-width: 3px;
+  outline-offset: 2px;
+}
+
+/* ============================================================================
+   UTILIDADES DE DENSIDAD - Clases para usar en componentes
+   ============================================================================ */
+
+.use-density-padding {
+  padding: var(--content-padding);
+}
+
+.use-density-gap {
+  gap: var(--content-gap);
+}
+
+.use-density-margin {
+  margin: var(--content-padding);
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gesprecon.example/events/core/festivo_deleted.v1.schema.json",
+  "title": "core.festivo.deleted.v1",
+  "description": "Emitido cuando se elimina un festivo personalizado de empresa. Producer: core-platform.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["festivo_id", "empresa_id", "tenant_id"],
+  "properties": {
+    "festivo_id": { "type": "string", "format": "uuid" },
+    "empresa_id": { "type": "string", "format": "uuid" },
+    "tenant_id":  { "type": "string", "format": "uuid" }
+  }
+}

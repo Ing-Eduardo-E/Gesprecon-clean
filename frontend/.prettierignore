@@ -1,0 +1,20 @@
+# Ignorar archivos generados y dependencias
+node_modules
+dist
+build
+coverage
+.vite
+.cache
+
+# Archivos de configuración
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+
+# Build outputs
+*.min.js
+*.min.css
+
+# Editor
+.vscode
+.idea

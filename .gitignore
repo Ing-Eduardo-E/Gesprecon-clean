@@ -1,0 +1,154 @@
+# ============================================
+# GESPRECON - .gitignore Principal
+# ============================================
+
+# Carpetas del proyecto antiguo - NO INCLUIR
+docs_test/
+Proyecto inicial/
+Plan_Recreacion/
+GespreconNuevo/
+temp_nomina_repo/
+tmpclaude-*/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+# Ignorar lib de Python pero NO lib de frontend
+backend/lib/
+backend/lib64/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Django
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+media/uploads/
+staticfiles/
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Claude Code (local settings)
+.claude/settings.local.json
+.claude/worktrees/
+.claude/skills/
+skills-lock.json
+
+# Herramientas y skills de agentes IA (locales, no para el repo)
+.agents/
+.agent/
+
+# Prompts de trabajo interno (instrucciones para el agente, no documentación del proyecto)
+PROMPT_*.md
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Frontend build
+frontend/dist/
+frontend/build/
+frontend/.vite/
+frontend/coverage/
+
+# Logs
+logs/
+*.log
+
+# Backups
+*.backup
+*.bak
+*.sql
+!docker/postgres/*.sql
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Archivos problemáticos
+nul
+backend/test_import_rps_completo.xlsx
+~$*.xlsx
+.vercel
+.env*.local
+
+# Archivos de diseño
+diseños/*.pen
+*.pen
+
+Presupuesto_Gastos.xlsx
+analisis_eice.py
+
+# Documentos de planificación
+plans/
+
+# Playwright MCP (logs y screenshots de testing)
+.playwright-mcp/
+
+# Scripts temporales de debug
+tmp_*.py
+backend/tmp_*.py
+
+# Claude Code hooks (archivos locales)
+.claude/agent_reads.log
+.claude/agent_writes.log
+.claude/sessions.log
+.playwright-mcp/
+
+# Extensión VS Code Java (no aplica a este proyecto)
+.github/java-upgrade/
+
+# graphify (análisis de código, generado localmente)
+graphify-out/
+backend/graphify-out/
+.graphify_noncode.txt
+.graphify_python
+
+# Coverage (pytest)
+.coverage
+.coverage.*
+coverage.xml
+coverage-*.xml
+htmlcov/
+
+# uv (monorepo de servicios)
+# uv.lock SE TRACKEA (equivalente a package-lock.json)
+.venv/

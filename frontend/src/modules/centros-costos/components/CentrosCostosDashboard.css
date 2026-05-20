@@ -1,0 +1,4 @@
+/* CentrosCostosDashboard — Bar starts at 0 on mount; width set programmatically via ref */
+.cc-dist-bar {
+    width: 0%;
+}

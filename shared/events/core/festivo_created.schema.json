@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gesprecon.example/events/core/festivo_created.v1.schema.json",
+  "title": "core.festivo.created.v1",
+  "description": "Emitido cuando una empresa registra un festivo personalizado. Producer: core-platform.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["festivo_id", "empresa_id", "fecha", "recurrente", "tenant_id"],
+  "properties": {
+    "festivo_id": { "type": "string", "format": "uuid" },
+    "empresa_id": { "type": "string", "format": "uuid" },
+    "tenant_id":  { "type": "string", "format": "uuid" },
+    "fecha":      { "type": "string", "format": "date" },
+    "nombre":     { "type": "string", "maxLength": 100 },
+    "recurrente": { "type": "boolean" }
+  }
+}

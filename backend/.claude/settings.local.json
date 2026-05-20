@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir /s \"F:\\\\Proyectos2025\\\\Gesprecon\\\\temp_nomina_repo\")",
+      "Bash(tree -L 3 -d:*)",
+      "Bash(tree:*)",
+      "Bash(find:*)",
+      "Bash(sort:*)",
+      "Bash(python manage.py:*)",
+      "Bash(python:*)",
+      "Bash(set:*)",
+      "Bash(git add:*)",
+      "Bash(git commit -m \"$\\(cat <<''EOF''\nFix módulo nómina: corregir imports rotos, modelos faltantes y migraciones\n\n- Corregir serializers para usar campos reales de los modelos \\(configuracion,\n  novedad, prestacion, retroactivo, empleado, nomina\\)\n- Agregar modelos faltantes: TablaRetencion, RangoRetencion, ConfiguracionContable,\n  AuditoriaCalculo, TipoNovedad, DeduccionFija, Embargo, Prestamo,\n  DetalleRetroactivo, SolicitudVacaciones, ControlVacaciones, LiquidacionPrestaciones\n- Corregir imports en use_cases: DocumentoEmpleado, HistorialFondoCesantias,\n  PARAMETROS_2025, y alinear __init__.py con exports reales\n- Corregir nomina_service.py: imports absolutos y métodos no implementados\n- Corregir views: filtros activa/activo → is_active en catálogos\n- Lazy imports en application/__init__.py para evitar fallos en cascada\n- Generar y aplicar migración 0002 con todos los modelos nuevos\n- Django manage.py check pasa sin errores\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>\nEOF\n\\)\")",
+      "Bash(git push:*)"
+    ]
+  }
+}

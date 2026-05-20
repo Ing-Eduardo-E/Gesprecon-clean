@@ -1,0 +1,234 @@
+REPORTE DE CORRECCIÓN DE SALDOS PRESUPUESTALES
+================================================================================
+
+Fecha: 2026-01-12 09:14:59
+Rubros corregidos: 25
+Total liberado: $994,168,542.94
+
+--------------------------------------------------------------------------------
+
+Rubro: 2.1.1.01.01.001.01 - Sueldo basico
+Vigencia: 2025
+RPs Expedidos: 26
+Ejecutado Anterior: $604,271,592.00
+Ejecutado Correcto: $100,711,932.00
+Diferencia Liberada: $503,559,660.00
+Disponible Anterior: $-503,559,660.00
+Disponible Nuevo: $0.00
+--------------------------------------------------------------------------------
+Rubro: 2.1.1.01.01.001.04 - subsidio de alimentacion
+Vigencia: 2025
+RPs Expedidos: 19
+Ejecutado Anterior: $10,482,984.00
+Ejecutado Correcto: $1,747,164.00
+Diferencia Liberada: $8,735,820.00
+Disponible Anterior: $-8,735,820.00
+Disponible Nuevo: $0.00
+--------------------------------------------------------------------------------
+Rubro: 2.1.1.01.01.001.06 - prima de servicios
+Vigencia: 2025
+RPs Expedidos: 4
+Ejecutado Anterior: $26,292,600.00
+Ejecutado Correcto: $4,382,100.00
+Diferencia Liberada: $21,910,500.00
+Disponible Anterior: $-21,910,500.00
+Disponible Nuevo: $0.00
+--------------------------------------------------------------------------------
+Rubro: 2.1.1.01.01.001.07 - Bonificacion por servicios prestados
+Vigencia: 2025
+RPs Expedidos: 2
+Ejecutado Anterior: $7,278,372.00
+Ejecutado Correcto: $1,213,062.00
+Diferencia Liberada: $6,065,310.00
+Disponible Anterior: $-4,009,072.00
+Disponible Nuevo: $2,056,238.00
+--------------------------------------------------------------------------------
+Rubro: 2.1.1.01.01.001.08.01 - Prima de Navidad
+Vigencia: 2025
+RPs Expedidos: 2
+Ejecutado Anterior: $57,561,000.00
+Ejecutado Correcto: $9,593,500.00
+Diferencia Liberada: $47,967,500.00
+Disponible Anterior: $-47,967,500.00
+Disponible Nuevo: $0.00
+--------------------------------------------------------------------------------
+Rubro: 2.1.1.01.01.001.08.02 - Prima de vacaciones
+Vigencia: 2025
+RPs Expedidos: 2
+Ejecutado Anterior: $8,492,838.00
+Ejecutado Correcto: $1,415,473.00
+Diferencia Liberada: $7,077,365.00
+Disponible Anterior: $-3,928,238.00
+Disponible Nuevo: $3,149,127.00
+--------------------------------------------------------------------------------
+Rubro: 2.1.1.01.01.001.10 - VIATICOS DE LOS FUNCIONARIOS EN COMISION
+Vigencia: 2025
+RPs Expedidos: 3
+Ejecutado Anterior: $6,750,000.00
+Ejecutado Correcto: $1,125,000.00
+Diferencia Liberada: $5,625,000.00
+Disponible Anterior: $-5,625,000.00
+Disponible Nuevo: $0.00
+--------------------------------------------------------------------------------
+Rubro: 2.1.1.01.02.001 - Aportes a seguridad social en pensiones
+Vigencia: 2025
+RPs Expedidos: 30
+Ejecutado Anterior: $73,203,798.00
+Ejecutado Correcto: $12,200,633.00
+Diferencia Liberada: $61,003,165.00
+Disponible Anterior: $-61,003,165.00
+Disponible Nuevo: $0.00
+--------------------------------------------------------------------------------
+Rubro: 2.1.1.01.02.002 - Aportes a seguridad social en salud
+Vigencia: 2025
+RPs Expedidos: 30
+Ejecutado Anterior: $51,829,398.00
+Ejecutado Correcto: $8,638,233.00
+Diferencia Liberada: $43,191,165.00
+Disponible Anterior: $-43,191,165.00
+Disponible Nuevo: $0.00
+--------------------------------------------------------------------------------
+Rubro: 2.1.1.01.02.003 - Aportes de Cesantías
+Vigencia: 2025
+RPs Expedidos: 2
+Ejecutado Anterior: $62,357,400.00
+Ejecutado Correcto: $10,392,900.00
+Diferencia Liberada: $51,964,500.00
+Disponible Anterior: $-51,964,500.00
+Disponible Nuevo: $0.00
+--------------------------------------------------------------------------------
+Rubro: 2.1.1.01.02.004 - Aportes a cajas de compensación familiar
+Vigencia: 2025
+RPs Expedidos: 30
+Ejecutado Anterior: $24,371,400.00
+Ejecutado Correcto: $4,061,900.00
+Diferencia Liberada: $20,309,500.00
+Disponible Anterior: $-20,309,500.00
+Disponible Nuevo: $0.00
+--------------------------------------------------------------------------------
+Rubro: 2.1.1.01.02.005 - Aportes generales al sistema de riesgos
+Vigencia: 2025
+RPs Expedidos: 36
+Ejecutado Anterior: $3,506,400.00
+Ejecutado Correcto: $584,400.00
+Diferencia Liberada: $2,922,000.00
+Disponible Anterior: $-2,914,500.00
+Disponible Nuevo: $7,500.00
+--------------------------------------------------------------------------------
+Rubro: 2.1.1.01.02.006 - Aportes al ICBF
+Vigencia: 2025
+RPs Expedidos: 30
+Ejecutado Anterior: $18,282,000.00
+Ejecutado Correcto: $3,047,000.00
+Diferencia Liberada: $15,235,000.00
+Disponible Anterior: $-15,235,000.00
+Disponible Nuevo: $0.00
+--------------------------------------------------------------------------------
+Rubro: 2.1.1.01.02.007 - Aportes al SENA
+Vigencia: 2025
+RPs Expedidos: 30
+Ejecutado Anterior: $3,055,800.00
+Ejecutado Correcto: $509,300.00
+Diferencia Liberada: $2,546,500.00
+Disponible Anterior: $-2,546,500.00
+Disponible Nuevo: $0.00
+--------------------------------------------------------------------------------
+Rubro: 2.1.1.01.02.008 - Aportes a la ESAP
+Vigencia: 2025
+RPs Expedidos: 30
+Ejecutado Anterior: $3,055,800.00
+Ejecutado Correcto: $509,300.00
+Diferencia Liberada: $2,546,500.00
+Disponible Anterior: $-2,546,500.00
+Disponible Nuevo: $0.00
+--------------------------------------------------------------------------------
+Rubro: 2.1.1.01.02.009 - Aportes a escuelas industriales e institutos tecnicos
+Vigencia: 2025
+RPs Expedidos: 30
+Ejecutado Anterior: $6,103,800.00
+Ejecutado Correcto: $1,017,300.00
+Diferencia Liberada: $5,086,500.00
+Disponible Anterior: $-5,076,100.00
+Disponible Nuevo: $10,400.00
+--------------------------------------------------------------------------------
+Rubro: 2.1.1.01.02.010 - Interes Cesantías
+Vigencia: 2025
+RPs Expedidos: 2
+Ejecutado Anterior: $7,482,600.00
+Ejecutado Correcto: $1,247,100.00
+Diferencia Liberada: $6,235,500.00
+Disponible Anterior: $-6,235,500.00
+Disponible Nuevo: $0.00
+--------------------------------------------------------------------------------
+Rubro: 2.1.1.01.03.001.01 - Indemnizacion por vacaciones
+Vigencia: 2025
+RPs Expedidos: 2
+Ejecutado Anterior: $11,889,738.00
+Ejecutado Correcto: $1,981,623.00
+Diferencia Liberada: $9,908,115.00
+Disponible Anterior: $-5,499,338.00
+Disponible Nuevo: $4,408,777.00
+--------------------------------------------------------------------------------
+Rubro: 2.1.1.01.03.001.02 - Bonificacion especial por recreacion
+Vigencia: 2025
+RPs Expedidos: 2
+Ejecutado Anterior: $1,132,296.00
+Ejecutado Correcto: $188,716.00
+Diferencia Liberada: $943,580.00
+Disponible Anterior: $-523,696.00
+Disponible Nuevo: $419,884.00
+--------------------------------------------------------------------------------
+Rubro: 2.1.1.01.03.001.03 - Dotacion de Personal Vestido y Calzado
+Vigencia: 2025
+RPs Expedidos: 1
+Ejecutado Anterior: $10,749,250.00
+Ejecutado Correcto: $1,767,000.00
+Diferencia Liberada: $8,982,250.00
+Disponible Anterior: $-8,393,250.00
+Disponible Nuevo: $589,000.00
+--------------------------------------------------------------------------------
+Rubro: 2.1.2.01.01.003.03.01 - Maquinas para oficina y contabilidad y sus partes y accsesorios
+Vigencia: 2025
+RPs Expedidos: 1
+Ejecutado Anterior: $9,845,605.94
+Ejecutado Correcto: $1,420,860.00
+Diferencia Liberada: $8,424,745.94
+Disponible Anterior: $-8,306,020.94
+Disponible Nuevo: $118,725.00
+--------------------------------------------------------------------------------
+Rubro: 2.1.2.02.01.005 - Materiales y Suministros
+Vigencia: 2025
+RPs Expedidos: 1
+Ejecutado Anterior: $28,447,839.00
+Ejecutado Correcto: $4,063,977.00
+Diferencia Liberada: $24,383,862.00
+Disponible Anterior: $-24,383,862.00
+Disponible Nuevo: $0.00
+--------------------------------------------------------------------------------
+Rubro: 2.1.2.02.02.007.01 - Servicios profesionales financieros y contables
+Vigencia: 2025
+RPs Expedidos: 4
+Ejecutado Anterior: $165,091,500.00
+Ejecutado Correcto: $43,399,500.00
+Diferencia Liberada: $121,692,000.00
+Disponible Anterior: $-121,692,000.00
+Disponible Nuevo: $0.00
+--------------------------------------------------------------------------------
+Rubro: 2.1.2.02.02.007.03 - Polizas y seguros
+Vigencia: 2025
+RPs Expedidos: 1
+Ejecutado Anterior: $4,908,050.00
+Ejecutado Correcto: $701,150.00
+Diferencia Liberada: $4,206,900.00
+Disponible Anterior: $-4,206,900.00
+Disponible Nuevo: $0.00
+--------------------------------------------------------------------------------
+Rubro: 2.1.2.02.02.007.04 - Gastos bancarios
+Vigencia: 2025
+RPs Expedidos: 11
+Ejecutado Anterior: $4,526,831.00
+Ejecutado Correcto: $881,226.00
+Diferencia Liberada: $3,645,605.00
+Disponible Anterior: $-3,445,605.00
+Disponible Nuevo: $200,000.00
+--------------------------------------------------------------------------------

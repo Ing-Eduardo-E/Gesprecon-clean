@@ -1,0 +1,92 @@
+[
+  {
+    "fecha": "2026-01-01",
+    "anio": 2026,
+    "descripcion": "Año Nuevo"
+  },
+  {
+    "fecha": "2026-01-12",
+    "anio": 2026,
+    "descripcion": "Reyes Magos (Epifanía del Señor)"
+  },
+  {
+    "fecha": "2026-03-23",
+    "anio": 2026,
+    "descripcion": "Día de San José"
+  },
+  {
+    "fecha": "2026-04-02",
+    "anio": 2026,
+    "descripcion": "Jueves Santo"
+  },
+  {
+    "fecha": "2026-04-03",
+    "anio": 2026,
+    "descripcion": "Viernes Santo"
+  },
+  {
+    "fecha": "2026-05-01",
+    "anio": 2026,
+    "descripcion": "Día del Trabajo (Día Internacional de los Trabajadores)"
+  },
+  {
+    "fecha": "2026-05-18",
+    "anio": 2026,
+    "descripcion": "Ascensión del Señor"
+  },
+  {
+    "fecha": "2026-06-08",
+    "anio": 2026,
+    "descripcion": "Corpus Christi"
+  },
+  {
+    "fecha": "2026-06-15",
+    "anio": 2026,
+    "descripcion": "Sagrado Corazón de Jesús"
+  },
+  {
+    "fecha": "2026-07-03",
+    "anio": 2026,
+    "descripcion": "San Pedro y San Pablo"
+  },
+  {
+    "fecha": "2026-07-20",
+    "anio": 2026,
+    "descripcion": "Día de la Independencia Nacional"
+  },
+  {
+    "fecha": "2026-08-07",
+    "anio": 2026,
+    "descripcion": "Batalla de Boyacá"
+  },
+  {
+    "fecha": "2026-08-17",
+    "anio": 2026,
+    "descripcion": "Asunción de la Virgen"
+  },
+  {
+    "fecha": "2026-10-12",
+    "anio": 2026,
+    "descripcion": "Día de la Raza (Descubrimiento de América)"
+  },
+  {
+    "fecha": "2026-11-02",
+    "anio": 2026,
+    "descripcion": "Todos los Santos"
+  },
+  {
+    "fecha": "2026-11-16",
+    "anio": 2026,
+    "descripcion": "Independencia de Cartagena"
+  },
+  {
+    "fecha": "2026-12-08",
+    "anio": 2026,
+    "descripcion": "Inmaculada Concepción"
+  },
+  {
+    "fecha": "2026-12-25",
+    "anio": 2026,
+    "descripcion": "Navidad (Natividad del Señor)"
+  }
+]

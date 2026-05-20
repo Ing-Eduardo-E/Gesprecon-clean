@@ -1,0 +1,456 @@
+{% extends "base/base_document.html" %}
+
+{% block title %}Contrato de Prestación de Servicios{% endblock %}
+
+{% block document_title %}CONTRATO DE PRESTACIÓN DE SERVICIOS<br>No. {{ contrato.numero }}{% endblock %}
+
+{% block content %}
+<!-- PARTES CONTRATANTES -->
+<div class="clausula">
+    <p class="text-justify">
+        {% if empresa.es_eice %}
+        Entre los suscritos a saber: <strong>{{ empresa.razon_social }}</strong>, Empresa Industrial y Comercial del
+        Estado — {{ empresa.tipo_entidad }}, identificada con NIT {{ empresa.nit }}, representada legalmente por
+        <strong>{{ responsables.ordenador_gasto.nombre|upper }}</strong>, en su calidad de
+        {{ responsables.ordenador_gasto.cargo }}, quien en adelante se denominará <strong>LA EMPRESA</strong>,
+        por una parte, y por la otra
+        <strong>{{ contratista.nombre_completo|upper }}</strong>, identificado(a) con {{ contratista.tipo_identificacion }}
+        No. {{ contratista.identificacion }}, quien en adelante se denominará <strong>EL CONTRATISTA</strong>,
+        hemos convenido celebrar el presente contrato de prestación de servicios, el cual se regirá por las normas
+        del derecho privado y las disposiciones contractuales aplicables a las EICE:
+        {% else %}
+        Entre los suscritos a saber: <strong>{{ empresa.razon_social }}</strong>, entidad pública del orden
+        {{ empresa.tipo_entidad }}, identificada con NIT {{ empresa.nit }}, representada legalmente por
+        <strong>{{ responsables.ordenador_gasto.nombre|upper }}</strong>, identificado(a) con cédula de ciudadanía
+        No. {{ responsables.ordenador_gasto.identificacion }}, en su calidad de {{ responsables.ordenador_gasto.cargo }},
+        quien en adelante se denominará <strong>EL CONTRATANTE</strong>, por una parte, y por la otra
+        <strong>{{ contratista.nombre_completo|upper }}</strong>, identificado(a) con {{ contratista.tipo_identificacion }}
+        No. {{ contratista.identificacion }}, quien en adelante se denominará <strong>EL CONTRATISTA</strong>,
+        hemos convenido celebrar el presente contrato de prestación de servicios, el cual se regirá por las siguientes
+        cláusulas y las disposiciones legales que le sean aplicables:
+        {% endif %}
+    </p>
+</div>
+
+<!-- CLÁUSULA PRIMERA - OBJETO -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA PRIMERA - OBJETO DEL CONTRATO</div>
+    <div class="clausula-contenido">
+        <p>{{ contrato.objeto }}</p>
+    </div>
+</div>
+
+<!-- CLÁUSULA SEGUNDA - ALCANCE -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA SEGUNDA - ALCANCE Y ACTIVIDADES</div>
+    <div class="clausula-contenido">
+        <p>Para el cumplimiento del objeto contractual, EL CONTRATISTA desarrollará las siguientes actividades:</p>
+        {{ contrato.alcance_actividades }}
+    </div>
+</div>
+
+<!-- CLÁUSULA TERCERA - VALOR -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA TERCERA - VALOR DEL CONTRATO</div>
+    <div class="clausula-contenido">
+        <p>
+            El valor del presente contrato asciende a la suma de <strong>{{ contrato.valor_total|moneda }}</strong>
+            ({{ contrato.valor_total_letras }}), incluidos todos los impuestos, tasas y contribuciones a que haya lugar.
+        </p>
+
+        {% if contrato.valor_adiciones > 0 %}
+        <p>
+            <strong>Adiciones:</strong> Se han realizado adiciones por valor de {{ contrato.valor_adiciones|moneda }},
+            para un valor final del contrato de <strong>{{ contrato.valor_final|moneda }}</strong>.
+        </p>
+        {% endif %}
+
+        <div class="info-block">
+            <strong>Disponibilidad Presupuestal:</strong><br>
+            CDP No. {{ presupuestal.numero_cdp }} | RP No. {{ presupuestal.numero_rp }}<br>
+            Rubro: {{ presupuestal.rubro }} - {{ presupuestal.descripcion_rubro }}<br>
+            Fuente: {{ presupuestal.fuente_financiacion }}
+        </div>
+    </div>
+</div>
+
+<!-- CLÁUSULA CUARTA - FORMA DE PAGO -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA CUARTA - FORMA Y PERIODICIDAD DE PAGO</div>
+    <div class="clausula-contenido">
+        <p>{{ contrato.forma_pago_descripcion }}</p>
+
+        <h3>Cronograma de Pagos</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 10%;">Cuota</th>
+                    <th style="width: 25%;">Concepto</th>
+                    <th style="width: 20%;">Valor</th>
+                    <th style="width: 15%;">%</th>
+                    <th style="width: 15%;">Fecha</th>
+                    <th style="width: 15%;">Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pago in cronograma_pagos %}
+                <tr>
+                    <td style="text-align: center;">{{ pago.numero_cuota }}</td>
+                    <td>{{ pago.concepto }}</td>
+                    <td style="text-align: right;">{{ pago.valor|moneda }}</td>
+                    <td style="text-align: right;">{{ pago.porcentaje }}%</td>
+                    <td>{{ pago.fecha_pago|fecha }}</td>
+                    <td style="text-align: center;">{{ pago.estado }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr style="font-weight: bold; background-color: #e9e9e9;">
+                    <td colspan="2">TOTAL</td>
+                    <td style="text-align: right;">{{ contrato.valor_total|moneda }}</td>
+                    <td style="text-align: right;">100%</td>
+                    <td colspan="2"></td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <p style="margin-top: 15px;">
+            <strong>Requisitos para cada pago:</strong> EL CONTRATISTA deberá presentar informe de actividades,
+            certificación de cumplimiento del supervisor, cuenta de cobro y certificado de aportes al sistema
+            de seguridad social integral vigente.
+        </p>
+
+        <p>
+            <strong>Cuenta Bancaria:</strong> Los pagos se efectuarán mediante transferencia electrónica a la
+            cuenta {{ contrato.tipo_cuenta }} No. {{ contrato.numero_cuenta }} del {{ contrato.banco }},
+            a nombre de {{ contratista.nombre_completo }}.
+        </p>
+    </div>
+</div>
+
+<!-- CLÁUSULA QUINTA - PLAZO -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA QUINTA - PLAZO DE EJECUCIÓN</div>
+    <div class="clausula-contenido">
+        <p>
+            El plazo de ejecución del presente contrato será de <strong>{{ contrato.plazo_dias }} días calendario</strong>
+            ({{ contrato.plazo_meses }} meses aproximadamente), contados a partir del cumplimiento de los requisitos
+            de perfeccionamiento, ejecución y legalización del contrato.
+        </p>
+
+        <div class="info-block">
+            <strong>Fecha de Suscripción:</strong> {{ contrato.fecha_suscripcion|fecha_larga }}<br>
+            <strong>Fecha de Inicio:</strong> {{ contrato.fecha_inicio|fecha_larga }}<br>
+            <strong>Fecha de Terminación:</strong> {{ contrato.fecha_terminacion|fecha_larga }}
+        </div>
+
+        {% if contrato.prorrogas %}
+        <p style="margin-top: 10px;"><strong>Prórrogas:</strong></p>
+        <ul>
+            {% for prorroga in contrato.prorrogas %}
+            <li>Prórroga {{ prorroga.numero }}: {{ prorroga.dias_adicionales }} días - Nueva fecha de terminación: {{ prorroga.nueva_fecha_terminacion|fecha }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </div>
+</div>
+
+<!-- CLÁUSULA SEXTA - OBLIGACIONES DEL CONTRATISTA -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA SEXTA - OBLIGACIONES DEL CONTRATISTA</div>
+    <div class="clausula-contenido">
+        <p>Además de las obligaciones derivadas del objeto del contrato, EL CONTRATISTA se obliga a:</p>
+        <ol>
+            {% for obligacion in contrato.obligaciones_contratista %}
+            <li>{{ obligacion }}</li>
+            {% endfor %}
+        </ol>
+    </div>
+</div>
+
+<!-- CLÁUSULA SÉPTIMA - OBLIGACIONES DEL CONTRATANTE -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA SÉPTIMA - OBLIGACIONES DEL CONTRATANTE</div>
+    <div class="clausula-contenido">
+        <p>EL CONTRATANTE se obliga a:</p>
+        <ol>
+            {% for obligacion in contrato.obligaciones_contratante %}
+            <li>{{ obligacion }}</li>
+            {% endfor %}
+        </ol>
+    </div>
+</div>
+
+<!-- CLÁUSULA OCTAVA - SUPERVISIÓN -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA OCTAVA - SUPERVISIÓN</div>
+    <div class="clausula-contenido">
+        {% if supervisor %}
+        <p>
+            La supervisión del presente contrato estará a cargo de
+            <strong>{{ supervisor.nombre_completo }}</strong>,
+            quien ostenta el cargo de {{ supervisor.cargo }}, o quien haga sus veces, quien ejercerá el control
+            y vigilancia de la ejecución del contrato, de conformidad con las disposiciones legales vigentes.
+        </p>
+        {% elif responsables.supervisor %}
+        <p>
+            La supervisión del presente contrato estará a cargo de
+            <strong>{{ responsables.supervisor.nombre }}</strong>,
+            quien ostenta el cargo de {{ responsables.supervisor.cargo }}, o quien haga sus veces.
+        </p>
+        {% else %}
+        <p>
+            La entidad designará el supervisor del presente contrato mediante acto administrativo,
+            de conformidad con el artículo 83 de la Ley 1474 de 2011.
+        </p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- CLÁUSULA NOVENA - GARANTÍAS -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA NOVENA - GARANTÍAS</div>
+    <div class="clausula-contenido">
+        {% if garantias %}
+        <p>
+            EL CONTRATISTA se obliga a constituir y presentar a favor de EL CONTRATANTE las siguientes garantías:
+        </p>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 35%;">Tipo de Garantía</th>
+                    <th style="width: 20%;">Porcentaje</th>
+                    <th style="width: 25%;">Vigencia</th>
+                    <th style="width: 20%;">Amparo</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for garantia in garantias %}
+                <tr>
+                    <td>{{ garantia.tipo_garantia_display }}</td>
+                    <td>{{ garantia.porcentaje_cobertura }}%</td>
+                    <td>{{ garantia.vigencia }}</td>
+                    <td>{{ garantia.valor_asegurado|moneda }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>
+            De conformidad con el artículo 7 de la Ley 1150 de 2007, para el presente contrato no se exigen garantías,
+            dado que su valor es inferior a {{ contrato.limite_sin_garantia|moneda }}.
+        </p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- CLÁUSULA DÉCIMA - INHABILIDADES E INCOMPATIBILIDADES -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA DÉCIMA - INHABILIDADES E INCOMPATIBILIDADES</div>
+    <div class="clausula-contenido">
+        <p>
+            EL CONTRATISTA declara bajo la gravedad del juramento que no se encuentra incurso en ninguna de las
+            causales de inhabilidad e incompatibilidad establecidas en la Constitución Política y en la Ley,
+            especialmente las contempladas en los artículos 8 y 9 de la Ley 80 de 1993, modificados por la
+            Ley 1474 de 2011.
+        </p>
+    </div>
+</div>
+
+<!-- CLÁUSULA DÉCIMA PRIMERA - MULTAS -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA DÉCIMA PRIMERA - MULTAS</div>
+    <div class="clausula-contenido">
+        <p>
+            En caso de mora o incumplimiento parcial de las obligaciones contractuales por parte de EL CONTRATISTA,
+            EL CONTRATANTE podrá imponer multas hasta por un valor diario del {{ contrato.multa_diaria_porcentaje }}%
+            del valor total del contrato, sin que el total de las multas supere el {{ contrato.multa_maxima_porcentaje }}%
+            del valor del contrato.
+        </p>
+    </div>
+</div>
+
+<!-- CLÁUSULA DÉCIMA SEGUNDA - CLÁUSULA PENAL -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA DÉCIMA SEGUNDA - CLÁUSULA PENAL PECUNIARIA</div>
+    <div class="clausula-contenido">
+        <p>
+            En caso de declaratoria de incumplimiento total del contrato, EL CONTRATISTA deberá pagar a EL CONTRATANTE
+            a título de cláusula penal pecuniaria, una suma equivalente al {{ contrato.clausula_penal_porcentaje }}%
+            del valor total del contrato, esto es <strong>{{ contrato.valor_clausula_penal|moneda }}</strong>.
+        </p>
+    </div>
+</div>
+
+<!-- CLÁUSULA DÉCIMA TERCERA - CADUCIDAD -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA DÉCIMA TERCERA - CADUCIDAD</div>
+    <div class="clausula-contenido">
+        <p>
+            En caso de incumplimiento grave de las obligaciones a cargo de EL CONTRATISTA, EL CONTRATANTE podrá
+            declarar la caducidad del contrato mediante acto administrativo debidamente motivado, de conformidad
+            con el artículo 18 de la Ley 80 de 1993 y el artículo 86 de la Ley 1474 de 2011.
+        </p>
+    </div>
+</div>
+
+<!-- CLÁUSULA DÉCIMA CUARTA - TERMINACIÓN ANTICIPADA -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA DÉCIMA CUARTA - TERMINACIÓN ANTICIPADA</div>
+    <div class="clausula-contenido">
+        <p>
+            EL CONTRATANTE podrá dar por terminado de manera anticipada el presente contrato, cuando concurran
+            razones de interés público, o cuando por causas no imputables a las partes se haga imposible la
+            ejecución del objeto contractual, de conformidad con el artículo 17 de la Ley 80 de 1993.
+        </p>
+    </div>
+</div>
+
+<!-- CLÁUSULA DÉCIMA QUINTA - INDEMNIDAD -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA DÉCIMA QUINTA - INDEMNIDAD</div>
+    <div class="clausula-contenido">
+        <p>
+            EL CONTRATISTA se obliga para con EL CONTRATANTE a mantenerlo indemne de cualquier daño o perjuicio
+            originado en reclamaciones de terceros que se deriven de sus actuaciones o de las de sus subcontratistas
+            o dependientes.
+        </p>
+    </div>
+</div>
+
+<!-- CLÁUSULA DÉCIMA SEXTA - RÉGIMEN LEGAL -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA DÉCIMA SEXTA - RÉGIMEN LEGAL APLICABLE</div>
+    <div class="clausula-contenido">
+        <p>El presente contrato se rige por:</p>
+        {% if normas_aplicables %}
+        <ul>
+            {% for norma in normas_aplicables %}<li>{{ norma.titulo_corto }} - {{ norma.descripcion }}</li>{% endfor %}
+            <li>Código Civil y Código de Comercio en lo no previsto en las normas anteriores</li>
+        </ul>
+        {% elif empresa.regimen_contractual == 'DERECHO_PRIVADO_SPD' %}
+        <ul>
+            <li>Ley 142 de 1994, artículo 31 - Régimen de los Servicios Públicos Domiciliarios</li>
+            <li>Ley 689 de 2001 - Modificaciones a la Ley 142 de 1994</li>
+            <li>Manual de Contratación de {{ empresa.razon_social }}</li>
+            <li>Código Civil y Código de Comercio en lo aplicable</li>
+        </ul>
+        {% else %}
+        <ul>
+            <li>Ley 80 de 1993 - Estatuto General de Contratación de la Administración Pública</li>
+            <li>Ley 1150 de 2007 - Modificaciones al Estatuto General de Contratación</li>
+            <li>Decreto 1082 de 2015 - Decreto Único Reglamentario</li>
+            <li>Ley 1474 de 2011 - Estatuto Anticorrupción</li>
+            <li>Código Civil y Código de Comercio en lo no previsto en las normas anteriores</li>
+        </ul>
+        {% endif %}
+    </div>
+</div>
+
+<!-- CLÁUSULA DÉCIMA SÉPTIMA - SOLUCIÓN DE CONTROVERSIAS -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA DÉCIMA SÉPTIMA - SOLUCIÓN DE CONTROVERSIAS</div>
+    <div class="clausula-contenido">
+        <p>
+            Las partes acuerdan que en caso de surgir controversias en la ejecución del presente contrato,
+            acudirán en primera instancia al arreglo directo, y de no ser posible, a los mecanismos alternativos
+            de solución de conflictos establecidos en la Ley 446 de 1998 y la Ley 640 de 2001.
+        </p>
+        <p>
+            {% if empresa.regimen_contractual == 'DERECHO_PRIVADO_SPD' %}
+            De no lograrse acuerdo, las partes acudirán a la jurisdicción ordinaria civil o a arbitramento,
+            conforme al Manual de Contratación de {{ empresa.razon_social }} y el Código General del Proceso.
+            {% else %}
+            De no lograrse acuerdo, las partes acudirán a la jurisdicción de lo Contencioso Administrativo,
+            de conformidad con lo establecido en el artículo 75 de la Ley 80 de 1993.
+            {% endif %}
+        </p>
+    </div>
+</div>
+
+<!-- CLÁUSULA DÉCIMA OCTAVA - PERFECCIONAMIENTO Y EJECUCIÓN -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA DÉCIMA OCTAVA - PERFECCIONAMIENTO Y EJECUCIÓN</div>
+    <div class="clausula-contenido">
+        <p>
+            El presente contrato se perfecciona con la firma de las partes y para su ejecución se requiere:
+        </p>
+        <ol>
+            <li>Aprobación de las garantías (si aplica)</li>
+            <li>Registro presupuestal (RP No. {{ presupuestal.numero_rp }})</li>
+            <li>Publicación en el SECOP II</li>
+            <li>Suscripción del acta de inicio</li>
+        </ol>
+    </div>
+</div>
+
+<!-- CLÁUSULA DÉCIMA NOVENA - DOCUMENTOS -->
+<div class="clausula">
+    <div class="clausula-titulo">CLÁUSULA DÉCIMA NOVENA - DOCUMENTOS DEL CONTRATO</div>
+    <div class="clausula-contenido">
+        <p>Hacen parte integral del presente contrato:</p>
+        <ol>
+            <li>Certificado de Disponibilidad Presupuestal (CDP) No. {{ presupuestal.numero_cdp }}</li>
+            <li>Registro Presupuestal (RP) No. {{ presupuestal.numero_rp }}</li>
+            <li>Estudio Previo</li>
+            <li>Propuesta económica presentada por EL CONTRATISTA</li>
+            <li>Garantías constituidas (si aplica)</li>
+        </ol>
+    </div>
+</div>
+
+<!-- INFORMACIÓN DE SUSCRIPCIÓN -->
+<div class="clausula">
+    <div class="clausula-titulo">SUSCRIPCIÓN DEL CONTRATO</div>
+    <div class="clausula-contenido">
+        <p>
+            El presente contrato se firma en {{ contrato.lugar_suscripcion }}, a los {{ contrato.fecha_suscripcion|fecha_larga }}.
+        </p>
+    </div>
+</div>
+
+<!-- Metadatos -->
+<div class="metadata">
+    <strong>Información del Documento:</strong><br>
+    Contrato No. {{ contrato.numero }} - Vigencia {{ metadata.vigencia }}<br>
+    Generado automáticamente por GESPRECON el {{ metadata.fecha_generacion|fecha }}<br>
+    Modalidad: {{ contrato.modalidad_seleccion_display }} | Estado: {{ contrato.estado_display }}
+</div>
+
+{% endblock %}
+
+{% block firmas %}
+<div class="page-break"></div>
+<div class="firmas no-break">
+    <h2 class="text-center" style="margin-bottom: 80px;">FIRMAS DEL CONTRATO</h2>
+
+    <div class="firma-bloque">
+        <div class="firma-linea">
+            <div class="firma-nombre">{{ responsables.ordenador_gasto.nombre|upper }}</div>
+            <div class="firma-cargo">{{ responsables.ordenador_gasto.cargo }}</div>
+            <div class="firma-cargo">{{ contratista.tipo_identificacion }}: {{ responsables.ordenador_gasto.identificacion }}</div>
+            <div class="firma-cargo" style="margin-top: 10px;"><strong>EL CONTRATANTE</strong></div>
+        </div>
+    </div>
+
+    <div class="firma-bloque" style="float: right;">
+        <div class="firma-linea">
+            <div class="firma-nombre">{{ contratista.nombre_completo|upper }}</div>
+            <div class="firma-cargo">{{ contratista.tipo_identificacion }}: {{ contratista.identificacion }}</div>
+            <div class="firma-cargo">{{ contratista.direccion }}</div>
+            <div class="firma-cargo" style="margin-top: 10px;"><strong>EL CONTRATISTA</strong></div>
+        </div>
+    </div>
+
+    {% if supervisor %}
+    <div style="clear: both; margin-top: 100px; text-align: center;">
+        <div class="firma-linea" style="width: 50%; margin: 0 auto;">
+            <div class="firma-nombre">{{ supervisor.nombre_completo|upper }}</div>
+            <div class="firma-cargo">{{ supervisor.cargo }}</div>
+            <div class="firma-cargo">{{ supervisor.tipo_identificacion }}: {{ supervisor.identificacion }}</div>
+            <div class="firma-cargo" style="margin-top: 10px;"><strong>SUPERVISOR DEL CONTRATO</strong></div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

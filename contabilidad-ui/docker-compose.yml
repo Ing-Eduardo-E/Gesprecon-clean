@@ -1,0 +1,42 @@
+services:
+  contabilidad-ui:
+    image: gesprecon/contabilidad-ui:${TAG:-latest}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      - VITE_API_URL=${VITE_API_URL:-/api}
+      - VITE_APP_NAME=GESPRECON
+      - VITE_APP_VERSION=${APP_VERSION:-0.1.0}
+      - VITE_IAM_URL=${VITE_IAM_URL:-/iam}
+    labels:
+      - "traefik.enable=true"
+      # Router HTTPS
+      - "traefik.http.routers.contabilidad-ui.rule=Host(`contabilidad.${TENANT_DOMAIN:-gesprecon.local}`)"
+      - "traefik.http.routers.contabilidad-ui.entrypoints=websecure"
+      - "traefik.http.routers.contabilidad-ui.tls=true"
+      - "traefik.http.routers.contabilidad-ui.tls.certresolver=letsencrypt"
+      # Router HTTP → redirect a HTTPS
+      - "traefik.http.routers.contabilidad-ui-http.rule=Host(`contabilidad.${TENANT_DOMAIN:-gesprecon.local}`)"
+      - "traefik.http.routers.contabilidad-ui-http.entrypoints=web"
+      - "traefik.http.routers.contabilidad-ui-http.middlewares=redirect-to-https"
+      # Servicio
+      - "traefik.http.services.contabilidad-ui.loadbalancer.server.port=80"
+      - "traefik.http.services.contabilidad-ui.loadbalancer.healthcheck.path=/health"
+      - "traefik.http.services.contabilidad-ui.loadbalancer.healthcheck.interval=30s"
+      # Middleware rate limit
+      - "traefik.http.middlewares.contabilidad-ui-ratelimit.ratelimit.average=100"
+      - "traefik.http.middlewares.contabilidad-ui-ratelimit.ratelimit.burst=50"
+      - "traefik.http.routers.contabilidad-ui.middlewares=contabilidad-ui-ratelimit"
+    networks:
+      - traefik-public
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 128m
+          cpus: "0.25"
+
+networks:
+  traefik-public:
+    external: true

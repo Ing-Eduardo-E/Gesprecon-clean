@@ -1,0 +1,706 @@
+{% extends "base/base_document.html" %}
+
+{% block title %}Estudio Previo No. {{ estudio.numero_estudio }} - {{ empresa.razon_social }}{% endblock %}
+
+{% block document_title %}
+ESTUDIO PREVIO<br>
+No. {{ estudio.numero_estudio }}
+{% endblock %}
+
+{% block content %}
+
+{# NUMERAL I - MODALIDAD DE SELECCION #}
+<div class="clausula">
+    <div class="clausula-titulo">I. MODALIDAD DE SELECCION</div>
+    <div class="clausula-contenido">
+        <table>
+            <tr><td style="width:40%;font-weight:bold;">Entidad Contratante:</td><td>{{ empresa.razon_social }}</td></tr>
+            <tr><td style="font-weight:bold;">NIT:</td><td>{{ empresa.nit }}</td></tr>
+            <tr><td style="font-weight:bold;">Numero de Estudio Previo:</td><td>{{ estudio.numero_estudio }}</td></tr>
+            <tr><td style="font-weight:bold;">Fecha de Elaboracion:</td><td>{{ estudio.fecha_elaboracion|fecha_larga }}</td></tr>
+            <tr><td style="font-weight:bold;">Modalidad de Seleccion:</td><td><strong>{{ estudio.modalidad_seleccion_display|upper }}</strong></td></tr>
+            <tr><td style="font-weight:bold;">Tipo de Contratacion:</td><td>{{ estudio.tipo_contratacion_display }}</td></tr>
+            <tr><td style="font-weight:bold;">Vigencia Fiscal:</td><td>{{ metadata.vigencia }}</td></tr>
+        </table>
+        <p style="margin-top:12px;">
+            {{ empresa.razon_social }} adelantara el presente proceso de contratacion bajo la modalidad de
+            <strong>{{ estudio.modalidad_seleccion_display|upper }}</strong>, de conformidad con
+            {% if empresa.regimen_contractual == 'DERECHO_PRIVADO_SPD' %}
+                el articulo 31 de la Ley 142 de 1994 y el Manual de Contratacion de {{ empresa.razon_social }}.
+            {% elif estudio.modalidad_seleccion_raw == 'CONTRATACION_DIRECTA' %}
+                el articulo 2, numeral 4 de la Ley 1150 de 2007, reglamentado por el Decreto 1082 de 2015.
+            {% elif estudio.modalidad_seleccion_raw == 'LICITACION_PUBLICA' %}
+                el articulo 30 de la Ley 80 de 1993 y el articulo 2, numeral 1 de la Ley 1150 de 2007.
+            {% elif estudio.modalidad_seleccion_raw == 'SELECCION_ABREVIADA' %}
+                el articulo 2, numeral 2 de la Ley 1150 de 2007.
+            {% elif estudio.modalidad_seleccion_raw == 'CONCURSO_MERITOS' %}
+                el articulo 2, numeral 3 de la Ley 1150 de 2007.
+            {% elif estudio.modalidad_seleccion_raw == 'MINIMA_CUANTIA' %}
+                el articulo 94 de la Ley 1474 de 2011.
+            {% else %}
+                la normativa vigente de contratacion publica colombiana.
+            {% endif %}
+        </p>
+    </div>
+</div>
+
+{# NUMERAL II - NECESIDAD #}
+<div class="clausula">
+    <div class="clausula-titulo">II. DEFINICION DE LA NECESIDAD O PROBLEMA INSTITUCIONAL</div>
+    <div class="clausula-contenido">
+        <p>{{ estudio.descripcion_necesidad }}</p>
+        {% if estudio.justificacion_tecnica %}<p>{{ estudio.justificacion_tecnica }}</p>{% endif %}
+    </div>
+</div>
+
+{# NUMERAL III - OBJETO #}
+<div class="clausula">
+    <div class="clausula-titulo">III. OBJETO</div>
+    <div class="clausula-contenido">
+        <p class="bold uppercase">{{ estudio.objeto_estudio }}</p>
+        {% if estudio.clasificacion_unspsc %}
+        <h4>Clasificacion de Bienes y Servicios - UNSPSC</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:12%;">Segmento</th>
+                    <th style="width:12%;">Familia</th>
+                    <th style="width:12%;">Clase</th>
+                    <th style="width:12%;">Producto</th>
+                    <th style="width:52%;">Descripcion</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in estudio.clasificacion_unspsc %}
+                <tr>
+                    <td style="text-align:center;">{{ item.segmento }}</td>
+                    <td style="text-align:center;">{{ item.familia }}</td>
+                    <td style="text-align:center;">{{ item.clase }}</td>
+                    <td style="text-align:center;">{{ item.producto }}</td>
+                    <td>{{ item.descripcion }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% endif %}
+    </div>
+</div>
+
+{# NUMERAL IV - CLASE DEL CONTRATO Y OBLIGACIONES #}
+<div class="clausula">
+    <div class="clausula-titulo">IV. CLASE DEL CONTRATO Y OBLIGACIONES DE LAS PARTES</div>
+    <div class="clausula-contenido">
+        <p>
+            Se celebrara un contrato de
+            <strong>
+            {% if estudio.tipo_contratacion_raw in ['PRESTACION_SERVICIOS', 'APOYO_GESTION'] %}Prestacion de Servicios
+            {% elif estudio.tipo_contratacion_raw == 'CONSULTORIA' %}Consultoria
+            {% elif estudio.tipo_contratacion_raw == 'OBRA_PUBLICA' %}Obra Publica
+            {% elif estudio.tipo_contratacion_raw == 'INTERVENTORIA' %}Interventoria
+            {% elif estudio.tipo_contratacion_raw == 'SUMINISTRO' %}Suministro
+            {% elif estudio.tipo_contratacion_raw == 'COMPRAVENTA' %}Compraventa
+            {% elif estudio.tipo_contratacion_raw == 'CONVENIO_INTERADMIN' %}Convenio Interadministrativo
+            {% else %}{{ estudio.tipo_contratacion_display }}{% endif %}
+            </strong>,
+            {% if empresa.regimen_contractual == 'DERECHO_PRIVADO_SPD' %}
+            de conformidad con el articulo 31 de la Ley 142 de 1994 y el Manual de Contratacion de {{ empresa.razon_social }}.
+            {% else %}
+            de conformidad con el numeral
+            {% if estudio.tipo_contratacion_raw == 'OBRA_PUBLICA' %}1
+            {% elif estudio.tipo_contratacion_raw in ['CONSULTORIA', 'INTERVENTORIA'] %}2
+            {% elif estudio.tipo_contratacion_raw in ['PRESTACION_SERVICIOS', 'APOYO_GESTION'] %}3
+            {% elif estudio.tipo_contratacion_raw in ['SUMINISTRO', 'COMPRAVENTA'] %}4
+            {% else %}3{% endif %}
+            del articulo 32 de la Ley 80 de 1993.
+            {% endif %}
+        </p>
+
+        <h4>A. DEL CONTRATISTA</h4>
+        <p><strong>Obligaciones Generales:</strong></p>
+        <ol>
+            <li>Ejecutar el objeto del contrato dentro del plazo y condiciones establecidas.</li>
+            <li>Acatar las instrucciones del supervisor designado por {{ empresa.denominacion_corta }}.</li>
+            <li>Mantener la reserva y confidencialidad sobre la informacion que conozca en ejercicio del contrato.</li>
+            <li>Responder por el buen uso de los recursos, elementos y equipos asignados.</li>
+            <li>Presentar los informes de actividades requeridos por el supervisor en los plazos establecidos.</li>
+            <li>Asistir a las reuniones, capacitaciones y eventos convocados por {{ empresa.denominacion_corta }}.</li>
+            <li>No ceder ni subcontratar el presente contrato sin autorizacion previa y escrita de {{ empresa.denominacion_corta }}.</li>
+            <li>Hacer uso racional y responsable de los bienes, espacios e instalaciones asignados.</li>
+            {% if estudio.tipo_contratacion_raw in ['PRESTACION_SERVICIOS', 'APOYO_GESTION'] %}
+            <li>Realizar el pago oportuno de los aportes al Sistema de Seguridad Social Integral (Salud, Pension y ARL).</li>
+            <li>Mantener actualizada su informacion en el Sistema de Informacion y Gestion del Empleo Publico (SIGEP).</li>
+            {% elif estudio.tipo_contratacion_raw == 'OBRA_PUBLICA' %}
+            <li>Cumplir con todas las especificaciones tecnicas, normas NSR-10, NTC y estandares aplicables.</li>
+            <li>Implementar el Plan de Gestion Ambiental y el Plan de Seguridad y Salud en el Trabajo.</li>
+            <li>Obtener todos los permisos, licencias y autorizaciones necesarios para la obra.</li>
+            {% elif estudio.tipo_contratacion_raw in ['CONSULTORIA', 'INTERVENTORIA'] %}
+            <li>Garantizar que el personal asignado cuente con las habilitaciones profesionales vigentes.</li>
+            <li>Emitir los conceptos, informes y documentos con independencia tecnica y objetividad.</li>
+            <li>Guardar confidencialidad sobre los documentos, disenos y especificaciones del proyecto.</li>
+            {% elif estudio.tipo_contratacion_raw in ['SUMINISTRO', 'COMPRAVENTA'] %}
+            <li>Garantizar que los bienes entregados cumplan con las especificaciones tecnicas y estandares de calidad pactados.</li>
+            <li>Responder por garantias de calidad, estabilidad y buen funcionamiento de los bienes suministrados.</li>
+            <li>Asumir los costos de flete, transporte y entrega en el lugar convenido.</li>
+            {% endif %}
+            <li>Dar cumplimiento a las politicas institucionales de Seguridad y Salud en el Trabajo.</li>
+            <li>Cumplir las demas obligaciones derivadas del objeto contractual y de la normativa vigente.</li>
+        </ol>
+
+        {% if estudio.obligaciones_contratista %}
+        <p><strong>Obligaciones Especificas:</strong></p>
+        <ol>
+            {% for obligacion in estudio.obligaciones_contratista %}
+            <li>{{ obligacion }}</li>
+            {% endfor %}
+        </ol>
+        {% endif %}
+
+        <h4>B. DE {{ empresa.denominacion_contratante }}</h4>
+        <ol>
+            {% if estudio.obligaciones_contratante %}
+            {% for obligacion in estudio.obligaciones_contratante %}
+            <li>{{ obligacion }}</li>
+            {% endfor %}
+            {% else %}
+            <li>Realizar el pago de la remuneracion pactada, previa presentacion del informe de actividades aprobado y documentos de cobro.</li>
+            <li>Exigir al contratista los informes de actividades del periodo para proceder al tramite del pago.</li>
+            <li>Verificar el pago de las obligaciones parafiscales del contratista conforme a la ley.</li>
+            <li>Proveer el material informativo, logistico e institucional necesario para el cumplimiento del objeto.</li>
+            <li>Designar el supervisor del contrato y notificarlo oportunamente al contratista.</li>
+            <li>Tramitar oportunamente ante las dependencias correspondientes los pagos al contratista.</li>
+            <li>Comunicar al contratista cualquier observacion sobre la ejecucion del contrato.</li>
+            {% endif %}
+        </ol>
+    </div>
+</div>
+
+{# NUMERAL V - LUGAR DE EJECUCION #}
+<div class="clausula">
+    <div class="clausula-titulo">V. LUGAR DE EJECUCION</div>
+    <div class="clausula-contenido">
+        <p>
+            El contrato se ejecutara en el municipio de
+            <strong>{{ estudio.lugar_ejecucion or empresa.ciudad }}</strong>,
+            Departamento de {{ empresa.departamento }}, o donde {{ empresa.denominacion_corta }}
+            asi lo requiera para el cumplimiento del objeto contractual.
+        </p>
+    </div>
+</div>
+
+{# NUMERAL VI - PLAZO #}
+<div class="clausula">
+    <div class="clausula-titulo">VI. PLAZO TOTAL DE EJECUCION</div>
+    <div class="clausula-contenido">
+        <p>
+            <strong>Plazo:</strong> {{ estudio.plazo_dias }} dias calendario
+            ({{ estudio.plazo_meses }} meses aproximadamente), contados a partir de la firma
+            del acta de inicio o del cumplimiento de los requisitos de perfeccionamiento y
+            ejecucion del contrato, lo que ocurra primero.
+        </p>
+        {% if estudio.justificacion_plazo %}<p>{{ estudio.justificacion_plazo }}</p>{% endif %}
+    </div>
+</div>
+
+{# NUMERAL VII - IDONEIDAD #}
+<div class="clausula">
+    <div class="clausula-titulo">VII. IDONEIDAD DEL CONTRATISTA</div>
+    <div class="clausula-contenido">
+        {% if estudio.idoneidad_contratista %}
+        <p>{{ estudio.idoneidad_contratista }}</p>
+        {% elif estudio.tipo_contratacion_raw in ['PRESTACION_SERVICIOS', 'APOYO_GESTION'] %}
+        <p>
+            La idoneidad del contratista sera verificada mediante certificacion expedida por el
+            {{ empresa.cargo_representante or 'representante legal' }} de {{ empresa.denominacion_corta }},
+            quien debera acreditar el cumplimiento de los requisitos academicos y de experiencia
+            establecidos en los criterios de seleccion del presente estudio previo, de conformidad
+            con el articulo 2.2.1.2.1.4.4 del Decreto 1082 de 2015.
+        </p>
+        {% elif estudio.tipo_contratacion_raw in ['CONSULTORIA', 'INTERVENTORIA'] %}
+        <p>
+            El contratista debera acreditar idoneidad mediante tarjeta o matricula profesional vigente
+            expedida por el consejo o tribunal profesional competente, junto con los certificados
+            de experiencia especifica requeridos.
+        </p>
+        {% elif estudio.tipo_contratacion_raw == 'OBRA_PUBLICA' %}
+        <p>
+            El contratista persona natural debera acreditar matricula o tarjeta profesional vigente
+            expedida por el COPNIA. Si es persona juridica, debera acreditar que el personal tecnico
+            asignado a la obra cuenta con las habilitaciones correspondientes.
+        </p>
+        {% else %}
+        <p>
+            El contratista debera acreditar la idoneidad tecnica, juridica y financiera necesaria
+            para la correcta ejecucion del objeto contractual, conforme a los criterios del
+            presente estudio previo.
+        </p>
+        {% endif %}
+    </div>
+</div>
+
+{# NUMERAL VIII - FUNDAMENTOS JURIDICOS #}
+<div class="clausula">
+    <div class="clausula-titulo">VIII. FUNDAMENTOS JURIDICOS QUE SOPORTAN LA CONTRATACION</div>
+    <div class="clausula-contenido">
+        <p>La presente contratacion se fundamenta en las siguientes normas:</p>
+        {% if normas_aplicables %}
+        <ul>
+            {% for norma in normas_aplicables %}
+            <li>
+                <strong>{{ norma.titulo_corto }}</strong> - {{ norma.descripcion }}.
+            </li>
+            {% endfor %}
+        </ul>
+        {% elif empresa.regimen_contractual == 'DERECHO_PRIVADO_SPD' %}
+        <ul>
+            <li><strong>Ley 142 de 1994, articulo 31</strong> - Regimen de los Servicios Publicos Domiciliarios.</li>
+            <li><strong>Ley 689 de 2001</strong> - Modifica parcialmente la Ley 142 de 1994.</li>
+            <li>Manual de Contratacion de {{ empresa.razon_social }}.</li>
+        </ul>
+        {% else %}
+        <ul>
+            <li><strong>Ley 80 de 1993</strong>, articulo 32
+                {% if estudio.tipo_contratacion_raw == 'OBRA_PUBLICA' %}numeral 1 - contratos de obra publica.
+                {% elif estudio.tipo_contratacion_raw in ['CONSULTORIA', 'INTERVENTORIA'] %}numeral 2 - contratos de consultoria.
+                {% elif estudio.tipo_contratacion_raw in ['PRESTACION_SERVICIOS', 'APOYO_GESTION'] %}numeral 3 - contratos de prestacion de servicios.
+                {% elif estudio.tipo_contratacion_raw in ['SUMINISTRO', 'COMPRAVENTA'] %}numeral 4 - contratos de suministro.
+                {% else %}de la Ley 80 de 1993.{% endif %}
+            </li>
+            <li><strong>Ley 1150 de 2007</strong>, articulo 2
+                {% if estudio.modalidad_seleccion_raw == 'CONTRATACION_DIRECTA' %}
+                    {% if estudio.tipo_contratacion_raw == 'APOYO_GESTION' %}numeral 4, literal h) - Contratacion Directa, servicios de apoyo a la gestion.
+                    {% elif estudio.tipo_contratacion_raw == 'PRESTACION_SERVICIOS' %}numeral 4, literal e) - Contratacion Directa por conocimiento especializado.
+                    {% elif estudio.tipo_contratacion_raw == 'CONVENIO_INTERADMIN' %}numeral 4, literal c) - Contratacion Directa entre entidades publicas.
+                    {% else %}numeral 4 - Contratacion Directa.{% endif %}
+                {% elif estudio.modalidad_seleccion_raw == 'LICITACION_PUBLICA' %}numeral 1 - Licitacion Publica.
+                {% elif estudio.modalidad_seleccion_raw == 'SELECCION_ABREVIADA' %}numeral 2 - Seleccion Abreviada.
+                {% elif estudio.modalidad_seleccion_raw == 'CONCURSO_MERITOS' %}numeral 3 - Concurso de Meritos.
+                {% elif estudio.modalidad_seleccion_raw == 'MINIMA_CUANTIA' %}- Minima Cuantia. Articulo 94 de la Ley 1474 de 2011.
+                {% endif %}
+            </li>
+            <li><strong>Decreto 1082 de 2015</strong> - Decreto Unico Reglamentario del Sector Administrativo de Planeacion Nacional.</li>
+            <li><strong>Ley 1474 de 2011</strong> - Estatuto Anticorrupcion.</li>
+        </ul>
+        {% endif %}
+        {% if estudio.justificacion_legal %}<p>{{ estudio.justificacion_legal }}</p>{% endif %}
+    </div>
+</div>
+
+{# NUMERAL IX - VALOR ESTIMADO #}
+<div class="clausula">
+    <div class="clausula-titulo">IX. VALOR ESTIMADO DEL CONTRATO</div>
+    <div class="clausula-contenido">
+        <h4>a) Estudio del Sector - Estudio del Mercado</h4>
+        {% if estudio.analisis_mercado %}<p>{{ estudio.analisis_mercado }}</p>{% endif %}
+        {% if estudio.justificacion_economica %}<p>{{ estudio.justificacion_economica }}</p>{% endif %}
+
+        {% if estudio.contratos_referencia_secop %}
+        <h4>b) Relacion de Contratos Similares (SECOP)</h4>
+        <p>Como resultado del estudio del mercado se identificaron los siguientes contratos de objeto similar consultados en el SECOP:</p>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:22%;">Entidad</th>
+                    <th style="width:32%;">Objeto</th>
+                    <th style="width:14%;">Valor</th>
+                    <th style="width:12%;">Fecha</th>
+                    <th style="width:20%;">Contratista</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in estudio.contratos_referencia_secop %}
+                <tr>
+                    <td>{{ c.entidad }}</td>
+                    <td>{{ c.objeto }}</td>
+                    <td style="text-align:right;">{{ c.valor }}</td>
+                    <td>{{ c.fecha }}</td>
+                    <td>{{ c.contratista }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% endif %}
+
+        <div class="info-block" style="margin-top:15px;">
+            <p><strong>Valor Total Estimado: {{ estudio.valor_estimado|moneda }}</strong></p>
+            <p>({{ estudio.valor_estimado_letras }})</p>
+        </div>
+    </div>
+</div>
+
+{# NUMERAL X - FORMA DE PAGO #}
+<div class="clausula">
+    <div class="clausula-titulo">X. FORMA DE PAGO</div>
+    <div class="clausula-contenido">
+        {% if estudio.forma_pago %}
+        <p>{{ estudio.forma_pago }}</p>
+        {% elif empresa.regimen_contractual == 'DERECHO_PRIVADO_SPD' %}
+        <p>
+            Los pagos se realizaran previa presentacion de informe de actividades aprobado por el supervisor,
+            cuenta de cobro y certificado de pago de aportes al Sistema de Seguridad Social Integral,
+            de conformidad con el Manual de Contratacion de {{ empresa.razon_social }}.
+        </p>
+        {% else %}
+        <p>
+            Los pagos se realizaran previa presentacion de informe de actividades aprobado por el supervisor,
+            cuenta de cobro y certificado de pago de aportes al Sistema de Seguridad Social Integral,
+            de conformidad con los articulos 23 y 41 de la Ley 80 de 1993.
+        </p>
+        {% endif %}
+    </div>
+</div>
+
+{# NUMERAL XI - CRITERIOS DE SELECCION #}
+<div class="clausula">
+    <div class="clausula-titulo">XI. CRITERIOS DE SELECCION DEL CONTRATISTA</div>
+    <div class="clausula-contenido">
+        {% if estudio.requisitos_tecnicos %}
+        <h4>Perfil Academico y Experiencia Requerida</h4>
+        <p>{{ estudio.requisitos_tecnicos }}</p>
+        {% else %}
+        {% if estudio.tipo_contratacion_raw == 'APOYO_GESTION' %}
+        <p>Bachiller academico, tecnico o tecnologo en cualquier area del conocimiento, con minimo un (1) anio de experiencia en actividades relacionadas con el objeto del contrato.</p>
+        {% elif estudio.tipo_contratacion_raw == 'PRESTACION_SERVICIOS' %}
+        <p>Profesional titulado en el area del conocimiento requerida, con tarjeta o matricula profesional vigente (si aplica) y experiencia minima especifica relacionada con el objeto contractual.</p>
+        {% elif estudio.tipo_contratacion_raw in ['CONSULTORIA', 'INTERVENTORIA'] %}
+        <p>Profesional con tarjeta o matricula profesional vigente expedida por el consejo o tribunal profesional correspondiente, con experiencia especifica en consultoria o interventoria en proyectos similares.</p>
+        {% elif estudio.tipo_contratacion_raw == 'OBRA_PUBLICA' %}
+        <p>Ingeniero Civil o Arquitecto con tarjeta COPNIA vigente, con experiencia acreditada en construccion, mejoramiento o mantenimiento de obras similares.</p>
+        {% else %}
+        <p>{{ estudio.criterios_evaluacion or 'Criterios de seleccion definidos conforme al objeto y tipo de contrato.' }}</p>
+        {% endif %}
+        {% endif %}
+
+        {% if estudio.requisitos_juridicos %}
+        <h4>Requisitos Juridicos Habilitantes</h4>
+        <p>{{ estudio.requisitos_juridicos }}</p>
+        {% endif %}
+
+        {% if estudio.requisitos_financieros %}
+        <h4>Requisitos Financieros Habilitantes</h4>
+        <p>{{ estudio.requisitos_financieros }}</p>
+        {% endif %}
+    </div>
+</div>
+
+{# NUMERAL XII - ANALISIS DE RIESGOS #}
+<div class="clausula">
+    <div class="clausula-titulo">XII. ANALISIS DE RIESGOS Y FORMA DE MITIGARLOS</div>
+    <div class="clausula-contenido">
+        {% if estudio.analisis_riesgos %}
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:25%;">Descripcion del Riesgo</th>
+                    <th style="width:10%;">Tipo</th>
+                    <th style="width:12%;">Probabilidad</th>
+                    <th style="width:12%;">Impacto</th>
+                    <th style="width:30%;">Forma de Mitigarlo</th>
+                    <th style="width:11%;">Responsable</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for riesgo in estudio.analisis_riesgos %}
+                <tr>
+                    <td>{{ riesgo.descripcion }}</td>
+                    <td style="text-align:center;">{{ riesgo.tipo or '' }}</td>
+                    <td style="text-align:center;">{{ riesgo.probabilidad }}</td>
+                    <td style="text-align:center;">{{ riesgo.impacto }}</td>
+                    <td>{{ riesgo.mitigacion }}</td>
+                    <td style="text-align:center;">{{ riesgo.responsable }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>El analisis de riesgos se elaborara de conformidad con la Guia para la Gestion del Riesgo en la Contratacion publicada por Colombia Compra Eficiente.</p>
+        {% endif %}
+    </div>
+</div>
+
+{# NUMERAL XIII - PRESUPUESTO OFICIAL #}
+<div class="clausula">
+    <div class="clausula-titulo">XIII. PRESUPUESTO OFICIAL PARA LA CONTRATACION</div>
+    <div class="clausula-contenido">
+        <p>El presente proceso cuenta con respaldo presupuestal certificado:</p>
+        {% if presupuestal %}
+        <table>
+            <tr><td style="width:45%;font-weight:bold;">CDP Numero:</td><td>{{ presupuestal.numero_cdp }}</td></tr>
+            <tr><td style="font-weight:bold;">Codigo Presupuestal (Rubro):</td><td>{{ presupuestal.rubro }}</td></tr>
+            <tr><td style="font-weight:bold;">Nombre del Rubro:</td><td>{{ presupuestal.descripcion_rubro }}</td></tr>
+            <tr><td style="font-weight:bold;">Fuente de Financiacion:</td><td>{{ presupuestal.fuente_financiacion }}</td></tr>
+            <tr><td style="font-weight:bold;">Valor Certificado:</td><td><strong>{{ presupuestal.valor_total|moneda }}</strong></td></tr>
+        </table>
+        {% else %}
+        <div class="info-block">
+            <p><strong>Valor Estimado:</strong> {{ estudio.valor_estimado|moneda }}</p>
+            <p>({{ estudio.valor_estimado_letras }})</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+{# NUMERAL XIV - MODALIDAD DE SELECCION LEGAL #}
+<div class="clausula">
+    <div class="clausula-titulo">XIV. MODALIDAD DE SELECCION</div>
+    <div class="clausula-contenido">
+        <p>
+            De conformidad con la normativa vigente, la modalidad de seleccion aplicable al presente proceso es la de
+            <strong>{{ estudio.modalidad_seleccion_display|upper }}</strong>,
+            {% if empresa.regimen_contractual == 'DERECHO_PRIVADO_SPD' %}
+            conforme al articulo 31 de la Ley 142 de 1994 y al Manual de Contratacion de {{ empresa.razon_social }}.
+            {% elif estudio.modalidad_seleccion_raw == 'CONTRATACION_DIRECTA' %}
+            establecida en el articulo 2, numeral 4 de la Ley 1150 de 2007, reglamentada por el
+            Capitulo 2, Seccion 1, Subseccion 4 del Decreto 1082 de 2015.
+            {% elif estudio.modalidad_seleccion_raw == 'LICITACION_PUBLICA' %}
+            establecida en el articulo 30 de la Ley 80 de 1993, modificado por el articulo 2 numeral 1 de la Ley 1150 de 2007.
+            {% elif estudio.modalidad_seleccion_raw == 'SELECCION_ABREVIADA' %}
+            establecida en el articulo 2, numeral 2 de la Ley 1150 de 2007.
+            {% elif estudio.modalidad_seleccion_raw == 'CONCURSO_MERITOS' %}
+            establecida en el articulo 2, numeral 3 de la Ley 1150 de 2007.
+            {% elif estudio.modalidad_seleccion_raw == 'MINIMA_CUANTIA' %}
+            establecida en el articulo 94 de la Ley 1474 de 2011.
+            {% else %}conforme a la normativa vigente.{% endif %}
+        </p>
+    </div>
+</div>
+
+{# NUMERAL XV - IDENTIFICACION DEL CONTRATO #}
+<div class="clausula">
+    <div class="clausula-titulo">XV. IDENTIFICACION DEL CONTRATO</div>
+    <div class="clausula-contenido">
+        <p>
+            El contrato que se pretende celebrar es un contrato de
+            <strong>
+            {% if empresa.regimen_contractual == 'DERECHO_PRIVADO_SPD' %}
+                {{ estudio.tipo_contratacion_display }}, de conformidad con el articulo 31 de la Ley 142 de 1994
+                y el Manual de Contratacion de {{ empresa.razon_social }}.
+            {% elif estudio.tipo_contratacion_raw in ['PRESTACION_SERVICIOS', 'APOYO_GESTION'] %}
+                Prestacion de Servicios, previsto en el numeral 3 del articulo 32 de la Ley 80 de 1993,
+                para desarrollar actividades relacionadas con la administracion o funcionamiento de {{ empresa.denominacion_corta }}.
+            {% elif estudio.tipo_contratacion_raw == 'CONSULTORIA' %}
+                Consultoria, previsto en el numeral 2 del articulo 32 de la Ley 80 de 1993,
+                para la realizacion de estudios, diagnosticos, pre-factibilidades, asesorias o proyectos de ingenieria.
+            {% elif estudio.tipo_contratacion_raw == 'OBRA_PUBLICA' %}
+                Obra Publica, previsto en el numeral 1 del articulo 32 de la Ley 80 de 1993,
+                para la construccion, mantenimiento, instalacion y realizacion de trabajos materiales sobre bienes inmuebles.
+            {% elif estudio.tipo_contratacion_raw == 'INTERVENTORIA' %}
+                Interventoria, previsto en el numeral 2 del articulo 32 de la Ley 80 de 1993,
+                para la supervision y control tecnico, administrativo, financiero, contable y juridico de otro contrato.
+            {% elif estudio.tipo_contratacion_raw in ['SUMINISTRO', 'COMPRAVENTA'] %}
+                Suministro, previsto en el numeral 4 del articulo 32 de la Ley 80 de 1993,
+                para la adquisicion de bienes requeridos para el funcionamiento institucional de {{ empresa.denominacion_corta }}.
+            {% elif estudio.tipo_contratacion_raw == 'CONVENIO_INTERADMIN' %}
+                Convenio Interadministrativo, de conformidad con el articulo 2, numeral 4, literal c) de la Ley 1150 de 2007.
+            {% else %}{{ estudio.tipo_contratacion_display }}.{% endif %}
+            </strong>
+        </p>
+    </div>
+</div>
+
+{# NUMERAL XVI - GARANTIAS #}
+<div class="clausula">
+    <div class="clausula-titulo">XVI. GARANTIAS</div>
+    <div class="clausula-contenido">
+        {% if estudio.requiere_garantias and estudio.detalle_garantias %}
+        <p>
+            {% if empresa.regimen_contractual == 'DERECHO_PRIVADO_SPD' %}
+            De conformidad con el Manual de Contratacion de {{ empresa.razon_social }},
+            el contratista debera constituir las siguientes garantias a favor de {{ empresa.denominacion_corta }}:
+            {% else %}
+            De conformidad con los articulos 7 y 8 de la Ley 1150 de 2007 y los articulos 2.2.1.2.3.1.1
+            y ss. del Decreto 1082 de 2015, el contratista debera constituir las siguientes garantias a favor
+            de {{ empresa.denominacion_corta }}:
+            {% endif %}
+        </p>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:30%;">Tipo de Garantia</th>
+                    <th style="width:15%;">Porcentaje</th>
+                    <th style="width:20%;">Vigencia (meses)</th>
+                    <th style="width:35%;">Descripcion / Cobertura</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for garantia in estudio.detalle_garantias %}
+                <tr>
+                    <td>{{ garantia.tipo }}</td>
+                    <td style="text-align:center;">{{ garantia.porcentaje }}%</td>
+                    <td style="text-align:center;">{{ garantia.vigencia_meses }}</td>
+                    <td>{{ garantia.descripcion }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>
+            {% if empresa.regimen_contractual == 'DERECHO_PRIVADO_SPD' %}
+            Conforme al Manual de Contratacion de {{ empresa.razon_social }}, para el presente contrato
+            <strong>no se exigen garantias</strong>, en consideracion a la naturaleza y cuantia del mismo.
+            {% else %}
+            De conformidad con el articulo 7 de la Ley 1150 de 2007 y el articulo 2.2.1.2.3.1.2 del
+            Decreto 1082 de 2015, para el presente contrato <strong>no se exigen garantias</strong>,
+            en consideracion a la naturaleza y cuantia del mismo.
+            {% endif %}
+        </p>
+        {% endif %}
+    </div>
+</div>
+
+{# NUMERAL XVII - ACUERDO INTERNACIONAL #}
+<div class="clausula">
+    <div class="clausula-titulo">XVII. INDICACION SI EL CONTRATO ES COBIJADO POR UN ACUERDO O TRATADO INTERNACIONAL</div>
+    <div class="clausula-contenido">
+        {% if estudio.modalidad_seleccion_raw in ['CONTRATACION_DIRECTA', 'MINIMA_CUANTIA'] %}
+        <p>
+            <strong>NO.</strong> El presente contrato <strong>no esta cobijado</strong> por ningun acuerdo
+            o tratado internacional suscrito por Colombia, en razon a que la modalidad de seleccion aplicable
+            es la {{ estudio.modalidad_seleccion_display|lower }}, la cual se rige exclusivamente por las normas
+            de derecho publico colombiano, conforme al articulo 2.2.1.1.1.7.1 del Decreto 1082 de 2015.
+        </p>
+        {% else %}
+        <p>
+            Se debera verificar si el presente contrato supera los umbrales establecidos en los Acuerdos Comerciales
+            suscritos por Colombia para determinar si aplica el regimen de cobertura internacional, conforme a los
+            articulos 2.2.1.1.1.7.1 y ss. del Decreto 1082 de 2015.
+        </p>
+        {% endif %}
+    </div>
+</div>
+
+{# NUMERAL XVIII - DOCUMENTOS INTEGRANTES #}
+<div class="clausula">
+    <div class="clausula-titulo">XVIII. DOCUMENTOS INTEGRANTES DE LA PROPUESTA</div>
+    <div class="clausula-contenido">
+        <p>Para la celebracion del presente contrato se requeriran los siguientes documentos:</p>
+        <ol>
+            <li>Cedula de ciudadania (persona natural) o certificado de existencia y representacion legal vigente (persona juridica).</li>
+            <li>Registro Unico Tributario (RUT) actualizado.</li>
+            {% if estudio.tipo_contratacion_raw in ['PRESTACION_SERVICIOS', 'APOYO_GESTION', 'CONSULTORIA', 'INTERVENTORIA'] %}
+            <li>Hoja de vida actualizada y firmada, registrada en el SIGEP.</li>
+            <li>Soportes que acrediten estudios academicos y experiencia laboral relacionada.</li>
+            {% endif %}
+            {% if estudio.tipo_contratacion_raw in ['CONSULTORIA', 'INTERVENTORIA', 'OBRA_PUBLICA'] %}
+            <li>Tarjeta o matricula profesional vigente.</li>
+            {% endif %}
+            <li>Certificado de antecedentes disciplinarios - Procuraduria General de la Nacion.</li>
+            <li>Certificado de antecedentes fiscales - Contraloria General de la Republica.</li>
+            <li>Certificado de antecedentes judiciales - Policia Nacional.</li>
+            <li>Constancia de pago de aportes al Sistema de Seguridad Social Integral del ultimo periodo.</li>
+            {% if estudio.tipo_contratacion_raw not in ['PRESTACION_SERVICIOS', 'APOYO_GESTION', 'CONVENIO_INTERADMIN'] %}
+            <li>Registro Unico de Proponentes (RUP), si aplica segun cuantia y tipo de contrato.</li>
+            {% endif %}
+            {% if estudio.requiere_garantias %}
+            <li>Garantias en los terminos del articulo 7 de la Ley 1150 de 2007.</li>
+            {% endif %}
+        </ol>
+    </div>
+</div>
+
+{# NUMERAL XIX - MULTAS Y SANCIONES #}
+<div class="clausula">
+    <div class="clausula-titulo">XIX. ANALISIS QUE SUSTENTAN LAS MULTAS Y SANCIONES APLICABLES</div>
+    <div class="clausula-contenido">
+        <p>
+            En el evento de mora o incumplimiento parcial de las obligaciones contractuales por parte del contratista,
+            {{ empresa.denominacion_corta }} podra imponer multas diarias sucesivas equivalentes al
+            <strong>uno por ciento (1%)</strong> del valor total del contrato, sin que el total supere el
+            <strong>diez por ciento (10%)</strong> del mismo, de conformidad con
+            {% if empresa.regimen_contractual == 'DERECHO_PRIVADO_SPD' %}
+            el Manual de Contratacion de {{ empresa.razon_social }}.
+            {% else %}
+            el articulo 17 de la Ley 80 de 1993, modificado por el articulo 86 de la Ley 1474 de 2011.
+            {% endif %}
+        </p>
+        <p>
+            Se estipulara una clausula penal pecuniaria equivalente al <strong>diez por ciento (10%)</strong>
+            del valor total del contrato como estimacion anticipada de los perjuicios derivados del incumplimiento total.
+        </p>
+    </div>
+</div>
+
+{# NUMERAL XX - SUPERVISION Y CONTROL #}
+<div class="clausula">
+    <div class="clausula-titulo">XX. SUPERVISION Y CONTROL DE LA EJECUCION</div>
+    <div class="clausula-contenido">
+        <p>
+            La supervision del presente contrato estara a cargo de
+            {% if estudio.supervisor_nombre %}
+            <strong>{{ estudio.supervisor_nombre|upper }}</strong>,
+            quien ostenta el cargo de {{ estudio.supervisor_cargo or 'funcionario designado' }}
+            en {{ empresa.denominacion_corta }},
+            {% elif responsables.supervisor %}
+            <strong>{{ responsables.supervisor.nombre|upper }}</strong>,
+            quien ostenta el cargo de {{ responsables.supervisor.cargo }}
+            en {{ empresa.denominacion_corta }},
+            {% else %}
+            el funcionario que {{ empresa.denominacion_corta }} designe mediante acto administrativo,
+            {% endif %}
+            de conformidad con el articulo 83 de la Ley 1474 de 2011.
+        </p>
+        <p>El supervisor tendra las siguientes funciones, entre otras:</p>
+        <ol>
+            <li>Verificar el cumplimiento del objeto y las obligaciones contractuales en los tiempos pactados.</li>
+            <li>Supervisar la calidad y oportunidad en la entrega de los productos, informes o servicios.</li>
+            <li>Aprobar o rechazar los informes de actividades presentados por el contratista.</li>
+            <li>Expedir la certificacion de cumplimiento requerida para el tramite de cada pago.</li>
+            <li>Mantener el archivo del contrato con toda la documentacion generada durante su ejecucion.</li>
+            <li>Reportar oportunamente a {{ empresa.denominacion_corta }} cualquier incumplimiento o anomalia detectada.</li>
+            <li>Verificar el pago continuo y oportuno de los aportes al Sistema de Seguridad Social del contratista.</li>
+            <li>Verificar la publicacion oportuna del contrato y sus novedades en el SECOP II.</li>
+            <li>Mantener comunicacion permanente con el contratista sobre el desarrollo del objeto.</li>
+            <li>Tramitar oportunamente ante las dependencias competentes las solicitudes de pago.</li>
+            <li>Solicitar la imposicion de multas cuando se detecten incumplimientos del contratista.</li>
+            <li>Suscribir las actas de inicio, seguimiento, suspension (si aplica) y liquidacion del contrato.</li>
+        </ol>
+    </div>
+</div>
+
+{# ELABORACION Y APROBACION #}
+<div class="clausula">
+    <div class="clausula-titulo">ELABORACION Y APROBACION</div>
+    <div class="clausula-contenido">
+        <table>
+            <tr><td style="width:40%;font-weight:bold;">Elaborado por:</td><td>{{ estudio.elaborado_por_nombre }}</td></tr>
+            <tr><td style="font-weight:bold;">Cargo:</td><td>{{ estudio.elaborado_por_cargo }}</td></tr>
+            <tr><td style="font-weight:bold;">Fecha de Elaboracion:</td><td>{{ estudio.fecha_elaboracion|fecha_larga }}</td></tr>
+            {% if estudio.aprobado_por %}
+            <tr><td style="font-weight:bold;">Aprobado por:</td><td>{{ estudio.aprobado_por_nombre }}</td></tr>
+            <tr><td style="font-weight:bold;">Cargo:</td><td>{{ estudio.aprobado_por_cargo }}</td></tr>
+            <tr><td style="font-weight:bold;">Fecha de Aprobacion:</td><td>{{ estudio.fecha_aprobacion|fecha_larga }}</td></tr>
+            {% endif %}
+        </table>
+    </div>
+</div>
+
+<div class="metadata">
+    <strong>Informacion del Documento:</strong><br>
+    Estudio Previo No. {{ estudio.numero_estudio }} - {{ empresa.razon_social }}<br>
+    Generado por GESPRECON el {{ metadata.fecha_generacion|fecha }} - Vigencia {{ metadata.vigencia }}<br>
+    Modalidad: {{ estudio.modalidad_seleccion_display }} | Tipo: {{ estudio.tipo_contratacion_display }}
+</div>
+
+{% endblock %}
+
+{% block firmas %}
+<div class="page-break"></div>
+<div class="firmas no-break">
+    <h2 class="text-center">ELABORACION Y FIRMAS</h2>
+
+    <div class="firma-bloque">
+        <div class="firma-linea">
+            <div class="firma-nombre">{{ estudio.elaborado_por_nombre|upper }}</div>
+            <div class="firma-cargo">{{ estudio.elaborado_por_cargo }}</div>
+            <div class="firma-cargo">Elaboro Estudio Previo</div>
+        </div>
+    </div>
+
+    <div class="firma-bloque" style="float:right;">
+        <div class="firma-linea">
+            <div class="firma-nombre">{{ responsables.ordenador_gasto.nombre|upper }}</div>
+            <div class="firma-cargo">{{ responsables.ordenador_gasto.cargo }}</div>
+            <div class="firma-cargo">{{ empresa.denominacion_contratante }}</div>
+        </div>
+    </div>
+</div>
+{% endblock %}

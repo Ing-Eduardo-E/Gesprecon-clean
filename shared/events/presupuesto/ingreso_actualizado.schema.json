@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gesprecon.example/events/presupuesto/ingreso_actualizado.v1.schema.json",
+  "title": "presupuesto.ingreso.actualizado.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["ingreso_id", "changed_fields", "tenant_id"],
+  "properties": {
+    "ingreso_id":     { "type": "string", "format": "uuid" },
+    "changed_fields": { "type": "array", "items": { "type": "string" } },
+    "tenant_id":      { "type": "string", "format": "uuid" }
+  }
+}

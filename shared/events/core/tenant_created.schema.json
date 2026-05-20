@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gesprecon.example/events/core/tenant_created.v1.schema.json",
+  "title": "core.tenant.created.v1",
+  "description": "Emitido cuando se provisiona una nueva empresa (tenant). Producer: core-platform.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["empresa_id", "schema_name", "nombre", "nit", "tenant_id"],
+  "properties": {
+    "empresa_id":  { "type": "string", "format": "uuid" },
+    "schema_name": { "type": "string", "minLength": 1, "maxLength": 63 },
+    "nombre":      { "type": "string", "minLength": 1, "maxLength": 200 },
+    "nit":         { "type": "string", "pattern": "^\\d{9,12}-\\d$" },
+    "tenant_id":   { "type": "string", "format": "uuid" }
+  }
+}

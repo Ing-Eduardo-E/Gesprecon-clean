@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.venv/
+staticfiles/
+cgn/
+ife/
+xbrl/
+media/
+*.sqlite3
+.env

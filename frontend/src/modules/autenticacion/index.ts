@@ -1,0 +1,10 @@
+// Exportaciones principales del módulo de autenticación
+export { AuthProvider } from './AuthContext'
+export { useAuth } from './hooks/useAuth'
+export { LoginPage } from './pages/LoginPage'
+export { PasswordRecoveryPage } from './pages/PasswordRecoveryPage'
+export { WelcomePage } from './pages/WelcomePage'
+export { CambiarContrasenaRequerida } from './pages/CambiarContrasenaRequerida'
+export { LoginForm, PasswordRecoveryForm, AuthLayout, AuthBrandingPanel, ProtectedRoute, PublicRoute } from './components'
+export { authService } from './services/authService'
+export type * from './types/auth.types'

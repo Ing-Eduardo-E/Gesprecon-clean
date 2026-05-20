@@ -1,0 +1,21 @@
+GESPRECON - Cambio de Rol en el Sistema
+
+Hola {{ nombre_completo }},
+
+Te informamos que tu rol en {{ empresa }} ha sido actualizado.
+
+CAMBIO DE ROL:
+- Rol anterior: {{ rol_anterior }}
+- Nuevo rol: {{ rol_nuevo }}
+
+DETALLES:
+- Modificado por: {{ admin_modificador }}
+- Fecha: {{ fecha_cambio|date:"d/m/Y H:i" }}
+
+Este cambio puede afectar los permisos y funcionalidades disponibles en tu cuenta.
+
+Ir al Dashboard: {{ dashboard_url }}
+
+---
+Equipo de GESPRECON
+Este es un mensaje automático, por favor no respondas a este correo.

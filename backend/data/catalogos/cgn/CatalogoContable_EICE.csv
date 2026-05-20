@@ -1,0 +1,3774 @@
+CÓDIGO,DENOMINACIÓN
+1,ACTIVOS
+11,EFECTIVO Y EQUIVALENTES AL EFECTIVO
+1105,CAJA
+110501,Caja principal
+110502,Caja menor
+1110,DEPÓSITOS EN INSTITUCIONES FINANCIERAS
+111005,Cuenta corriente
+111006,Cuenta de ahorro
+111009,Depósitos simples
+111010,Cuentas de compensación Banco de la República
+111011,Depósitos en el exterior
+111012,Depósitos remunerados
+111090,Otros depósitos en instituciones financieras
+1120,FONDOS EN TRÁNSITO
+112005,Cuenta corriente
+112006,Cuenta de ahorro
+112090,Otros depósitos
+1132,EFECTIVO DE USO RESTRINGIDO
+113210,Depósitos en instituciones financieras
+113220,Fondos en tránsito
+1133,EQUIVALENTES AL EFECTIVO
+113301,Certificados de depósito de ahorro a término
+113302,Fondos vendidos ordinarios
+113303,Operaciones overnight
+113304,Compromisos de reventa de cuentas por cobrar
+113305,Compromisos  de  reventa  de  inversiones  de  administración  de liquidez
+113306,Compromisos de reventa de préstamos por cobrar
+113307,Bonos y títulos
+113390,Otros equivalentes al efectivo
+12,INVERSIONES E INSTRUMENTOS DERIVADOS
+1216,INVERSIONES EN ENTIDADES EN LIQUIDACIÓN
+121602,Sociedades de economía mixta
+121603,Empresas públicas societarias
+121604,Empresas privadas
+121605,Empresas del exterior
+121606,Entidades del sector solidario
+1220,DERECHOS DE RECOMPRA DE INVERSIONES
+122015,Inversiones de administración de liquidez a valor de mercado (valor razonable) con cambios en el resultado
+122016,Inversiones de administración de liquidez a valor de mercado (valor razonable) con cambios en el patrimonio (otro resultado integral)
+122017,Inversiones de administración de liquidez a costo amortizado
+122018,Inversiones de administración de liquidez al costo
+1221,"INVERSIONES DE ADMINISTRACIÓN DE LIQUIDEZ A VALOR
+DE  MERCADO  (VALOR  RAZONABLE)  CON  CAMBIOS  EN  EL RESULTADO"
+122101,Títulos de tesorería (TES)
+122102,Certificados de depósito a término (CDT)
+122103,Bonos y títulos emitidos por el sector privado
+122104,Bonos y títulos emitidos por entidades del exterior
+122105,Bonos obligatoriamente convertibles en acciones (BOCAS)
+122106,Bonos y títulos emitidos por el Gobierno General
+122107,Bonos y títulos emitidos por las entidades públicas no financieras
+122108,Bonos y títulos emitidos por las entidades públicas financieras
+122109,Títulos de capitalización
+122110,Aceptaciones
+122111,Pagarés
+122112,Títulos de fomento
+122113,Acciones ordinarias
+122114,Acciones preferenciales
+122115,Cuotas o partes de interés social
+122116,Fondos de inversión colectiva
+122117,Certificados emitidos por fondos de inversión
+122119,Otros certificados
+122190,Otras inversiones de administración de liquidez a valor de mercado (valor razonable) con cambios en el resultado
+1222,"INVERSIONES DE ADMINISTRACIÓN DE LIQUIDEZ A VALOR
+DE  MERCADO  (VALOR  RAZONABLE)  CON  CAMBIOS  EN  EL PATRIMONIO (OTRO RESULTADO INTEGRAL)"
+122201,Instrumentos de patrimonio - Entidades del sector solidario
+122202,Instrumentos de patrimonio - Empresas privadas
+122203,Instrumentos de patrimonio - Empresas del exterior
+122205,Instrumentos de patrimonio - Sociedades de economía mixta
+122206,Instrumentos de patrimonio - Empresas públicas societarias
+122208,Títulos de tesorería (TES)
+122209,Certificados de depósito a término (CDT)
+122210,Bonos y títulos emitidos por el sector privado
+122211,Bonos y títulos emitidos por entidades del exterior
+122212,Bonos obligatoriamente convertibles en acciones (BOCAS)
+122213,Bonos y títulos emitidos por el Gobierno General
+122214,Bonos y títulos emitidos por las entidades públicas no financieras
+122215,Bonos y títulos emitidos por las entidades públicas financieras
+122216,Títulos de fomento
+122217,Otros certificados
+122218,Fondos de inversión colectiva
+122290,Otras inversiones de administración de liquidez a valor de mercado (valor  razonable)  con  cambios  en  el  patrimonio  (otro  resultado integral)
+1223,INVERSIONES DE ADMINISTRACIÓN DE LIQUIDEZ A COSTO AMORTIZADO
+122301,Títulos de tesorería (TES)
+122302,Certificados de depósito a término (CDT)
+122303,Bonos y títulos emitidos por el sector privado
+122304,Bonos y títulos emitidos por entidades del exterior
+122305,Bonos obligatoriamente convertibles en acciones (BOCAS)
+122306,Bonos y títulos emitidos por el Gobierno General
+122307,Bonos y títulos emitidos por las entidades públicas no financieras
+122308,Bonos y títulos emitidos por las entidades públicas financieras
+122310,Títulos de fomento
+122311,Otros certificados
+122312,Pagarés
+122313,Aceptaciones
+122390,Otras inversiones de administración de liquidez a costo amortizado
+1224,INVERSIONES DE ADMINISTRACIÓN DE LIQUIDEZ AL COSTO
+122413,Acciones ordinarias
+122414,Acciones preferenciales
+122415,Cuotas o partes de interés social
+122419,Aportes sociales en entidades del sector solidario
+122490,Otras inversiones de administración de liquidez al costo
+1227,INVERSIONES EN CONTROLADAS CONTABILIZADAS POR EL MÉTODO DE PARTICIPACIÓN PATRIMONIAL
+122701,Empresas privadas
+122702,Empresas del exterior
+122704,Sociedades de economía mixta
+122705,Empresas públicas societarias
+1230,INVERSIONES  EN  ASOCIADAS  CONTABILIZADAS  POR  EL MÉTODO DE PARTICIPACIÓN PATRIMONIAL
+123001,Empresas privadas
+123002,Empresas del exterior
+123004,Sociedades de economía mixta
+123005,Empresas públicas societarias
+1233,INVERSIONES EN NEGOCIOS CONJUNTOS CONTABILIZADAS POR EL MÉTODO DE PARTICIPACIÓN PATRIMONIAL
+123301,Empresas privadas
+123302,Empresas del exterior
+123304,Sociedades de economía mixta
+123305,Empresas públicas societarias
+1234,INSTRUMENTOS DERIVADOS CON FINES DE ESPECULACIÓN
+123401,Derechos en contratos forward
+123402,Obligaciones en contratos forward (Cr)
+123403,Derechos en contratos futuros
+123404,Obligaciones en contratos futuros (Cr)
+123405,Derechos en contratos swaps
+123406,Obligaciones en contratos swaps (Cr)
+123407,Derechos en otros derivados
+123408,Obligaciones en otros derivados (Cr)
+123409,Prima pagada en opciones
+123410,Ganancia en la valoración de opciones compradas
+1235,INSTRUMENTOS DERIVADOS CON FINES DE COBERTURA DE VALOR DE MERCADO (VALOR RAZONABLE)
+123501,Derechos en contratos forward
+123502,Obligaciones en contratos forward (Cr)
+123503,Derechos en contratos futuros
+123504,Obligaciones en contratos futuros (Cr)
+123505,Derechos en contratos swaps
+123506,Obligaciones en contratos swaps (Cr)
+123507,Derechos en otros derivados
+123508,Obligaciones en otros derivados (Cr)
+123509,Prima pagada en opciones
+123510,Ganancia en la valoración de opciones compradas
+1236,INSTRUMENTOS DERIVADOS CON FINES DE COBERTURA DE FLUJOS DE EFECTIVO
+123601,Derechos en contratos forward
+123602,Obligaciones en contratos forward (Cr)
+123603,Derechos en contratos futuros
+123604,Obligaciones en contratos futuros (Cr)
+123605,Derechos en contratos swaps
+123606,Obligaciones en contratos swaps (Cr)
+123607,Derechos en otros derivados
+123608,Obligaciones en otros derivados (Cr)
+123609,Prima pagada en opciones
+123610,Ganancia en la valoración de opciones compradas
+1237,INSTRUMENTOS DERIVADOS CON FINES DE COBERTURA DE UNA INVERSIÓN NETA EN UN NEGOCIO EN EL EXTRANJERO
+123701,Derechos en contratos forward
+123702,Obligaciones en contratos forward (Cr)
+123703,Derechos en contratos futuros
+123704,Obligaciones en contratos futuros (Cr)
+123705,Derechos en contratos swaps
+123706,Obligaciones en contratos swaps (Cr)
+123707,Derechos en otros derivados
+123708,Obligaciones en otros derivados (Cr)
+123709,Prima pagada en opciones
+123710,Ganancia en la valoración de opciones compradas
+1238,"AJUSTE POR COBERTURA DEL VALOR DE MERCADO (VALOR RAZONABLE) DEL RIESGO DE TASA DE INTERÉS ASOCIADO
+CON UNA CARTERA DE ACTIVOS Y/O PASIVOS FINANCIEROS"
+123801,"Ajuste  por  cobertura  del  valor  de  mercado  (valor  razonable)  del
+riesgo  de  tasa  de  interés  asociado  con  una  cartera  de  activos financieros"
+123802,Ajuste  por  cobertura  del  valor  de  mercado  (valor  razonable)  del riesgo  de  tasa  de  interés  asociado  con  una  cartera  de  pasivos financieros
+123803,Ajuste  por  cobertura  del  valor  de  mercado  (valor  razonable)  del riesgo  de  tasa  de  interés  asociado  con  una  cartera  de  activos  y pasivos financieros
+1239,GANANCIA EN LA VALORACIÓN DE COMPROMISOS EN FIRME DESIGNADOS COMO PARTIDAS CUBIERTAS
+123901,Para adquirir un activo
+123902,Para asumir un pasivo
+1280,DETERIORO ACUMULADO DE INVERSIONES (CR)
+128041,Inversiones de administración de liquidez a costo amortizado
+128042,Inversiones de administración de liquidez al costo
+128044,Inversiones   en   controladas   contabilizadas   por   el   método   de participación patrimonial
+128046,Inversiones   en   asociadas   contabilizadas   por   el   método   de participación patrimonial
+128048,Inversiones en negocios conjuntos contabilizadas por el método de participación patrimonial
+13,CUENTAS POR COBRAR
+1311,CONTRIBUCIONES TASAS E INGRESOS NO TRIBUTARIOS
+131102,Multas y sanciones
+131117,Cuotas de sostenimiento
+1316,VENTA DE BIENES
+131604,Bienes producidos
+131606,Bienes comercializados
+1317,PRESTACIÓN DE SERVICIOS
+131702,Servicios de transporte
+131703,Juegos de suerte y azar
+131704,Servicios hoteleros y de promoción turística
+131705,Servicios financieros
+131708,Servicios informáticos
+131710,Servicios de comunicaciones
+131711,Servicio de matadero
+131712,Organización de eventos
+131713,Servicios de apoyo industrial
+131714,Transferencia de tecnología
+131715,Asistencia técnica
+131716,Servicios informativos
+131717,Servicios de almacenamiento y pesaje
+131718,Corporación de abastos
+131719,Administración de proyectos
+131720,Servicios de investigación científica y tecnológica
+131721,Administración y operación de mercados
+131722,Servicios de seguridad y escolta
+131723,Servicios de lavandería
+131724,Servicios de parqueadero
+131725,Publicidad y propaganda
+131726,Recreativos culturales y deportivos
+131727,Gestión  de  los  sistemas  integrados  de  transporte  masivo  de pasajeros
+131728,Servicios de diagnóstico técnico mecánico
+131729,Servicios por administración de contratos
+131730,Servicios de mantenimiento y reparación
+131731,Consultorías
+131732,Servicios de gestión catastral
+131790,Otros servicios
+1318,PRESTACIÓN DE SERVICIOS PÚBLICOS
+131801,Servicio de energía
+131802,Servicio de acueducto
+131803,Servicio de alcantarillado
+131804,Servicio de aseo
+131805,Servicio de gas combustible
+131806,Servicio de telecomunicaciones
+131807,Subsidio servicio de energía
+131808,Subsidio servicio de acueducto
+131809,Subsidio servicio de alcantarillado
+131810,Subsidio servicio de aseo
+131811,Subsidio servicio de gas combustible
+131812,Subsidio servicio de telecomunicaciones
+1319,PRESTACIÓN DE SERVICIOS DE SALUD
+131901,Plan  de  Beneficios  en  Salud  (PBS)  por  EPS  -  sin  facturar  o  con facturación pendiente de radicar
+131902,Plan de Beneficios en Salud (PBS) por EPS - con facturación radicada
+131903,Plan  subsidiado  de  salud  (PBSS)  por  EPS  -  sin  facturar  o  con facturación pendiente de radicar
+131904,Plan subsidiado de salud (PBSS) por EPS - con facturación radicada
+131905,Empresas  de  medicina  prepagada  (EMP)  -  sin  facturar  o  con facturación pendiente de radicar
+131906,Empresas de medicina prepagada (EMP) - con facturación radicada
+131907,Planes complementarios de EPS
+131908,Servicios de salud por IPS privadas - sin facturar o con facturación pendiente de radicar
+131909,Servicios de salud por IPS privadas - con facturación radicada
+131910,Servicios de salud por IPS públicas - sin facturar o con facturación pendiente de radicar
+131911,Servicios de salud por IPS públicas - con facturación radicada
+131912,"Servicios de salud por compañías aseguradoras - sin facturar o con
+facturación pendiente de radicar"
+131913,"Servicios  de  salud  por  compañías  aseguradoras  -  con  facturación
+radicada"
+131914,Servicios de Salud por entidades con régimen especial - sin facturar o con facturación pendiente de radicar
+131915,Servicios  de  Salud  por  entidades  con  régimen  especial  -  con facturación radicada
+131916,Servicios de salud por particulares
+131917,Atención accidentes de tránsito SOAT por compañías de seguros - sin facturar o con facturación pendiente de radicar
+131918,Atención accidentes de tránsito SOAT por compañías de seguros - con facturación radicada
+131919,Atención con cargo a recursos de acciones de salud pública - sin facturar o con facturación pendiente de radicar
+131920,Atención con cargo a recursos de acciones de salud pública - con facturación radicada
+131921,"Atención  con  cargo  al  subsidio  a  la  oferta  -  sin  facturar  o  con
+facturación pendiente de radicar"
+131922,Atención con cargo al subsidio a la oferta - con facturación radicada
+131923,Riesgos laborales (ARL) - sin facturar o con facturación pendiente de radicar
+131924,Riesgos laborales (ARL) - con facturación radicada
+131925,"Convenios con recursos del Sistema General de Seguridad Social en
+Salud  para  trauma  mayor  y  desplazados  -  sin  facturar  o  con facturación pendiente de radicar"
+131926,"Convenios con recursos del Sistema General de Seguridad Social en
+Salud para trauma mayor y desplazados - con facturación radicada"
+131927,"Reclamaciones  con  cargo  a  los  recursos  del  Sistema  General  de
+Seguridad Social en Salud - sin facturar o con facturación pendiente de radicar"
+131928,Reclamaciones  con  cargo  a  los  recursos  del  Sistema  General  de Seguridad Social en Salud - con facturación radicada
+131930,Ministerio de salud - Recursos del IVA social
+131980,Giro para abono de facturación sin identificar (Cr)
+131990,Otras cuentas por cobrar servicios de salud
+1322,ADMINISTRACIÓN DE LA SEGURIDAD SOCIAL EN SALUD
+132201,Unidad de pago por capitación del régimen contributivo (UPC-C)
+132202,Unidad   de   pago   por   capitación   (UPC)   adicional   del   régimen contributivo
+132203,Cuota moderadora régimen contributivo
+132204,Copagos régimen contributivo
+132205,Cuotas de inscripción y afiliación régimen contributivo
+132206,Unidad de pago por capitación del régimen subsidiado (UPC-S)
+132207,Copagos régimen subsidiado
+132208,Comisiones administradoras de riesgos laborales
+132210,Recobros SOAT
+132211,Recobros ARL
+132212,Recobro de enfermedades alto costo
+132213,Recobro a empleadores
+132214,Cuotas de inscripción y afiliación a planes complementarios
+132216,Cuentas por cobrar No PBS radicadas
+132219,Licencias de maternidad y paternidad
+132220,Incapacidades
+132222,Programas de promoción y prevención
+132223,Gestión de cobro manejo de información y servicios financieros EPS o EOC
+132225,Servicios y tecnologías en salud no financiados con la UPC ni con el presupuesto máximo
+132226,Ajuste siniestralidad cuenta de alto costo 
+132227,Compensación de maternidad por contribución solidaria
+132290,Otras cuentas por cobrar por la administración de la de seguridad social en salud
+1324,SUBVENCIONES POR COBRAR
+132416,Recursos en efectivo procedentes de entidades de gobierno
+132417,Recursos en efectivo procedentes de gobiernos extranjeros
+132418,Recursos en efectivo procedentes de organismos internacionales
+132419,Recursos en efectivo procedentes de empresas públicas
+132420,Recursos en efectivo procedentes del sector privado
+132495,Otras subvenciones
+1333,DERECHOS DE RECOMPRA DE CUENTAS POR COBRAR
+133301,Cuentas por cobrar
+1338,SENTENCIAS   LAUDOS   ARBITRALES   Y   CONCILIACIONES EXTRAJUDICIALES A FAVOR DE LA ENTIDAD
+133801,Sentencias
+133802,Laudos arbitrales y conciliaciones extrajudiciales
+133803,Intereses de sentencias
+133804,Intereses de laudos arbitrales y conciliaciones extrajudiciales
+133805,Costas procesales
+1384,OTRAS CUENTAS POR COBRAR
+138401,Aportes de capital por cobrar
+138403,Apoyo del fondo empresarial
+138404,Cartera improductiva adquirida
+138405,Comisiones
+138406,Contratos para la gestión de servicios públicos
+138408,Cuotas partes de pensiones
+138409,Depósitos en entidades intervenidas
+138410,Derechos cobrados por terceros
+138411,Derechos por incumplimiento de créditos garantizados
+138412,Descuentos no autorizados
+138414,Dividendos y participaciones por cobrar
+138416,Enajenación de activos
+138417,Esquemas de cobro
+138420,Honorarios
+138421,Indemnizaciones
+138422,Intereses de fondos vendidos con compromiso de reventa
+138423,Intereses de fondos vendidos ordinarios
+138424,Margen en la comercialización de bienes y servicios
+138426,Pago por cuenta de terceros
+138427,Recursos de acreedores reintegrados a tesorerías
+138431,Rendimiento sobre depósitos judiciales
+138432,Responsabilidades fiscales
+138435,Otros intereses de mora
+138436,Otros intereses por cobrar
+138437,Contratos de construcción
+138438,Compensación   o   indemnización   procedente   de   terceros   por elementos deteriorados
+138439,Arrendamiento operativo
+138445,Derechos  a  favor  en  acuerdos  no  clasificados  como  operaciones conjuntas
+138450,Reembolso por concurrencia en el pago del pasivo pensional
+138451,Reembolso por concurrencia en el pago de cesantías retroactivas
+138454,Derechos  de  reembolso  relacionados  con  demandas  arbitrajes  y conciliaciones extrajudiciales
+138455,Reintegros
+138456,Devolución de transferencias
+138457,Devolución de subvenciones
+138490,Otras cuentas por cobrar
+1385,CUENTAS POR COBRAR DE DIFÍCIL RECAUDO
+138501,Venta de bienes
+138502,Prestación de servicios
+138503,Servicio de energía
+138504,Servicio de acueducto
+138505,Servicio de alcantarillado
+138506,Servicio de aseo
+138507,Servicio de gas combustible
+138508,Servicio de telecomunicaciones
+138509,Prestación de servicios de salud
+138510,Administración de la seguridad social en salud
+138515,Contribuciones tasas e ingresos no tributarios
+138520,Sentencias laudos arbitrales y conciliaciones extrajudiciales a favor de la entidad
+138590,Otras cuentas por cobrar de difícil recaudo
+1386,DETERIORO ACUMULADO DE CUENTAS POR COBRAR (CR)
+138601,Venta de bienes
+138602,Prestación de servicios
+138603,Servicio de energía
+138604,Servicio de acueducto
+138605,Servicio de alcantarillado
+138606,Servicio de aseo
+138607,Servicio de gas combustible
+138608,Servicio de telecomunicaciones
+138609,Prestación de servicios de salud
+138610,Administración de la seguridad social en salud
+138614,Contribuciones tasas e ingresos no tributarios
+138619,Sentencias laudos arbitrales y conciliaciones extrajudiciales a favor de la entidad
+138690,Otras cuentas por cobrar
+14,PRÉSTAMOS POR COBRAR
+1415,PRÉSTAMOS CONCEDIDOS
+141507,Préstamos educativos
+141509,Préstamos a vinculados económicos
+141510,Préstamos para investigaciones
+141520,Préstamos de vivienda
+141521,Préstamos de consumo
+141522,Préstamos comerciales
+141523,Microcrédito
+141524,Préstamos de fomento y desarrollo regional
+141525,Créditos a empleados
+141526,Créditos a socios y accionistas
+141529,Arrendamiento financiero
+141530,Activo financiero por acuerdos de concesión (Concesionario)
+141590,Otros préstamos concedidos
+1427,DERECHOS DE RECOMPRA DE PRÉSTAMOS POR COBRAR
+142707,Préstamos por cobrar
+1477,PRÉSTAMOS POR COBRAR DE DIFÍCIL RECAUDO
+147701,Préstamos concedidos
+1480,DETERIORO ACUMULADO DE PRÉSTAMOS POR COBRAR (CR)
+148003,Préstamos concedidos
+15,INVENTARIOS
+1505,BIENES PRODUCIDOS
+150502,Construcciones
+150506,Impresos y publicaciones
+150507,Licores bebidas y alcoholes
+150511,Productos químicos
+150517,Medicamentos
+150518,Productos artesanales
+150519,Productos alimenticios
+150520,Productos bélicos y explosivos
+150521,Medicamentos de uso veterinario
+150535,Productos metalúrgicos y de microfundición
+150536,Productos de madera
+150541,Equipos
+150543,Productos agropecuarios de silvicultura avicultura y pesca
+150590,Otros bienes producidos
+1510,MERCANCÍAS EN EXISTENCIA
+151002,Terrenos
+151003,Construcciones
+151004,Impresos y publicaciones
+151009,Productos químicos
+151012,Semovientes
+151013,Lubricantes
+151014,Aditivos
+151015,Licores bebidas y alcoholes
+151022,Productos artesanales
+151023,Productos bélicos y explosivos
+151024,Material reactivo
+151030,Equipos de comunicación y computación
+151031,Aparatos telefónicos e identificadores de llamadas
+151032,Medidores de agua luz y gas
+151033,Elementos de campaña
+151037,Muebles y enseres
+151039,Material didáctico
+151041,Maquinaria y elementos de ferretería
+151042,Productos agropecuarios de silvicultura avicultura y pesca
+151060,Medicamentos
+151061,Materiales médico - quirúrgicos
+151065,Víveres y rancho
+151090,Otras mercancías en existencia
+1511,PRESTADORES DE SERVICIOS
+151101,Servicios de consultoría
+151102,Servicios de mantenimiento y reparación
+151190,Otros inventarios de prestadores de servicios
+1512,MATERIAS PRIMAS
+151201,Materias primas
+1514,MATERIALES Y SUMINISTROS
+151401,Envases y empaques
+151402,Materiales para la producción de bienes
+151403,Medicamentos
+151404,Materiales médico - quirúrgicos
+151405,Materiales reactivos y de laboratorio
+151406,Materiales odontológicos
+151407,Materiales para imagenología
+151408,Víveres y rancho
+151409,Repuestos
+151410,Elementos y accesorios de energía
+151411,Elementos y accesorios de gas combustible
+151412,Elementos y accesorios de telecomunicaciones
+151413,Elementos y accesorios de acueducto
+151414,Elementos y accesorios de alcantarillado
+151415,Materiales para educación
+151417,Elementos y accesorios de aseo
+151418,Aguas tratadas
+151419,Banco de componentes anatómicos y de sangre
+151422,Ropa hospitalaria y quirúrgica
+151423,Combustibles y lubricantes
+151424,Elementos y materiales para construcción
+151490,Otros materiales y suministros
+1520,PRODUCTOS EN PROCESO
+152002,Construcciones
+152007,Impresos y publicaciones
+152008,Medicamentos
+152009,Licores bebidas y alcoholes
+152013,Productos químicos
+152018,Productos alimenticios
+152019,Productos bélicos y explosivos
+152020,Productos artesanales
+152021,Medicamentos de uso veterinario
+152025,Productos metalúrgicos y de microfundición
+152026,Productos de madera
+152032,Equipos
+152034,Productos agropecuarios de silvicultura avicultura y pesca
+152090,Otros productos en proceso
+1525,EN TRÁNSITO
+152502,Materias primas
+152505,Envases y empaques
+152507,Medicamentos
+152508,Materiales médico - quirúrgicos
+152512,Víveres y rancho
+152519,Materiales para la producción de bienes
+152520,Impresos y publicaciones
+152521,Especies valoradas
+152522,Productos agropecuarios de silvicultura avicultura y pesca
+152525,Productos químicos
+152528,Lubricantes
+152529,Aditivos
+152530,Semovientes
+152531,Licores bebidas y alcoholes
+152534,Productos bélicos y explosivos
+152535,Materiales reactivos
+152537,Materiales para la prestación de servicios
+152543,Equipos de comunicación y computación
+152544,Aparatos telefónicos e identificadores de llamadas
+152545,Medidores de agua luz y gas
+152590,Otros inventarios en tránsito
+1530,EN PODER DE TERCEROS
+153005,Impresos y publicaciones
+153006,Medicamentos
+153007,Materias primas
+153008,Materiales para la producción de bienes
+153009,Materiales para la prestación de servicios
+153010,Construcciones
+153013,Aditivos
+153014,Licores bebidas y alcoholes
+153015,Productos agropecuarios de silvicultura avicultura y pesca
+153018,Productos químicos
+153021,Productos de minas
+153023,Productos artesanales
+153024,Productos alimenticios
+153028,Víveres y rancho
+153030,Envases y empaques
+153031,Materiales médico - quirúrgicos
+153033,Especies valoradas
+153034,Materiales reactivos
+153040,Equipos de comunicación y computación
+153090,Otros inventarios en poder de terceros
+1580,DETERIORO ACUMULADO DE INVENTARIOS (CR)
+158001,Bienes producidos
+158002,Mercancías en existencia
+158004,Productos en proceso
+158006,Materias primas
+158010,Inventarios en tránsito
+158011,Inventarios en poder de terceros
+158012,Inventarios de prestadores de servicios
+158013,Materiales y suministros
+16,PROPIEDADES PLANTA Y EQUIPO
+1605,TERRENOS
+160501,Urbanos
+160502,Rurales
+160503,Terrenos con destinación ambiental
+160504,Terrenos pendientes de legalizar
+160505,Terrenos de propiedad de terceros
+1610,SEMOVIENTES Y PLANTAS
+161001,De trabajo
+161002,De selección
+161003,De investigación y educación
+161004,De exposición
+161005,Semovientes y plantas pendientes de legalizar
+161006,Semovientes y plantas de propiedad de terceros
+161090,Otros semovientes y plantas
+1612,PLANTAS PRODUCTORAS
+161201,Cultivos en desarrollo
+161202,Cultivos amortizables
+1615,CONSTRUCCIONES EN CURSO
+161501,Edificaciones
+161504,Plantas ductos y túneles
+161505,Redes líneas y cables
+161590,Otras construcciones en curso
+1620,MAQUINARIA PLANTA Y EQUIPO EN MONTAJE
+162001,Plantas ductos y túneles
+162002,Redes líneas y cables
+162003,Maquinaria y equipo
+162004,Equipo médico y científico
+162005,Equipos de comunicación y computación
+162007,Equipos de comedor cocina despensa y hotelería
+162008,Equipos de transporte tracción y elevación
+162090,Otras maquinarias planta y equipo en montaje
+1625,PROPIEDADES PLANTA Y EQUIPO EN TRÁNSITO
+162501,Plantas y ductos
+162502,Redes líneas y cables
+162503,Maquinaria y equipo
+162504,Equipo médico y científico
+162505,Equipos de comunicación y computación
+162506,Equipos de transporte tracción y elevación
+162507,Muebles enseres y equipo de oficina
+162508,Equipos de comedor cocina despensa y hotelería
+162511,Semovientes y plantas
+162512,Componentes de propiedades planta y equipo
+162590,Otras maquinarias planta y equipo en tránsito
+1635,BIENES MUEBLES EN BODEGA
+163501,Maquinaria y equipo
+163502,Equipo médico y científico
+163503,Muebles enseres y equipo de oficina
+163504,Equipos de comunicación y computación
+163505,Equipos de transporte tracción y elevación
+163507,Redes líneas y cables
+163511,Equipos de comedor cocina despensa y hotelería
+163512,Componentes de propiedades planta y equipo
+163590,Otros bienes muebles en bodega
+1636,PROPIEDADES PLANTA Y EQUIPO EN MANTENIMIENTO
+163601,Edificaciones
+163603,Plantas ductos y túneles
+163604,Redes líneas y cables
+163605,Maquinaria y equipo
+163606,Equipo médico y científico
+163607,Muebles enseres y equipo de oficina
+163608,Equipos de comunicación y computación
+163609,Equipos de transporte tracción y elevación
+163610,Equipos de comedor cocina despensa y hotelería
+1637,PROPIEDADES PLANTA Y EQUIPO NO EXPLOTADOS
+163701,Terrenos
+163702,Construcciones en curso
+163703,Edificaciones
+163705,Plantas ductos y túneles
+163706,Redes líneas y cables
+163707,Maquinaria y equipo
+163708,Equipo médico y científico
+163709,Muebles enseres y equipo de oficina
+163710,Equipos de comunicación y computación
+163711,Equipos de transporte tracción y elevación
+163712,Equipos de comedor cocina despensa y hotelería
+1640,EDIFICACIONES
+164001,Edificios y casas
+164002,Oficinas
+164003,Almacenes
+164004,Locales
+164005,Fábricas
+164006,Mataderos
+164007,Salas de exhibición conferencias y ventas
+164008,Cafeterías y casinos
+164009,Colegios y escuelas
+164010,Clínicas y hospitales
+164011,Clubes
+164012,Hoteles hostales y paradores
+164013,Silos
+164014,Invernaderos
+164015,Casetas y campamentos
+164017,Parqueaderos y garajes
+164018,Bodegas
+164019,Instalaciones deportivas y recreacionales
+164020,Estanques
+164022,Presas
+164023,Pozos
+164024,Tanques de almacenamiento
+164025,Estaciones repetidoras
+164027,Edificaciones pendientes de legalizar
+164028,Edificaciones de propiedad de terceros
+164090,Otras edificaciones
+1642,REPUESTOS
+164202,Plantas ductos y túneles
+164203,Redes líneas y cables
+164204,Maquinaria y equipo
+164205,Equipo médico y científico
+164207,Equipos de comunicación y computación
+164208,Equipos de transporte tracción y elevación
+164209,Equipos de comedor cocina despensa y hotelería
+164290,Otros repuestos
+1645,PLANTAS DUCTOS Y TÚNELES
+164501,Plantas de generación
+164502,Plantas de tratamiento
+164503,Plantas deshidratadoras
+164504,Plantas de transmisión
+164505,Plantas de distribución
+164506,Plantas de producción
+164507,Plantas de conducción
+164508,Plantas de telecomunicaciones
+164512,Subestaciones y/o estaciones de regulación
+164513,Acueducto y canalización
+164514,Estaciones de bombeo
+164515,Plantas ductos y túneles pendientes de legalizar
+164516,Plantas ductos y túneles de propiedad de terceros
+164590,Otras plantas ductos y túneles
+1650,REDES LÍNEAS Y CABLES
+165002,Redes de distribución
+165003,Redes de recolección de aguas
+165004,Redes de distribución de vapor
+165005,Redes de aire
+165006,Redes de alimentación de gas
+165007,Líneas y cables de interconexión
+165008,Líneas y cables de transmisión
+165009,Líneas y cables de conducción
+165010,Líneas y cables de telecomunicaciones
+165011,Redes líneas y cables pendientes de legalizar
+165012,Redes líneas y cables de propiedad de terceros
+165090,Otras redes líneas y cables
+1655,MAQUINARIA Y EQUIPO
+165501,Equipo de construcción
+165503,Equipo de perforación
+165504,Maquinaria industrial
+165505,Equipo de música
+165506,Equipo de recreación y deporte
+165508,Equipo agropecuario de silvicultura avicultura y pesca
+165509,Equipo de enseñanza
+165511,Herramientas y accesorios
+165512,Equipo para estaciones de bombeo
+165520,Equipo de centros de control
+165521,Maquinaria y equipo de dragado
+165522,Equipo de ayuda audiovisual
+165523,Equipo de aseo
+165524,Maquinaria y equipo pendiente de legalizar
+165525,Maquinaria y equipo de propiedad de terceros
+165526,Equipo de seguridad y rescate
+165590,Otra maquinaria y equipo
+1660,EQUIPO MÉDICO Y CIENTÍFICO
+166001,Equipo de investigación
+166002,Equipo de laboratorio
+166003,Equipo de urgencias
+166005,Equipo de hospitalización
+166006,Equipo de quirófanos y salas de parto
+166007,Equipo de apoyo diagnóstico
+166008,Equipo de apoyo terapéutico
+166009,Equipo de servicio ambulatorio
+166010,Equipo médico y científico pendiente de legalizar
+166011,Equipo médico y científico de propiedad de terceros
+166090,Otro equipo médico y científico
+1665,MUEBLES ENSERES Y EQUIPO DE OFICINA
+166501,Muebles y enseres
+166502,Equipo y máquina de oficina
+166504,Muebles enseres y equipo de oficina pendientes de legalizar
+166505,Muebles enseres y equipo de oficina de propiedad de terceros
+166590,Otros muebles enseres y equipo de oficina
+1670,EQUIPOS DE COMUNICACIÓN Y COMPUTACIÓN
+167001,Equipo de comunicación
+167002,Equipo de computación
+167004,Satélites y antenas
+167005,Equipos de radares
+167006,Equipos de comunicación y computación pendientes de legalizar
+167007,Equipos de comunicación y computación de propiedad de terceros
+167090,Otros equipos de comunicación y computación
+1675,EQUIPOS DE TRANSPORTE TRACCIÓN Y ELEVACIÓN
+167501,Aéreo
+167502,Terrestre
+167503,Férreo
+167504,Marítimo y fluvial
+167505,De tracción
+167506,De elevación
+167507,Equipos de transporte tracción y elevación pendientes de legalizar
+167508,Equipos de transporte tracción y elevación de propiedad de terceros
+167590,Otros equipos de transporte tracción y elevación
+1680,EQUIPOS DE COMEDOR COCINA DESPENSA Y HOTELERÍA
+168001,Equipo de hotelería
+168002,Equipo de restaurante y cafetería
+168003,Equipo de calderas
+168004,Equipo de lavandería
+168005,Equipos  de  comedor  cocina  despensa  y  hotelería  pendientes  de legalizar
+168006,"Equipos de comedor cocina despensa y hotelería de propiedad de
+terceros"
+168090,Otros equipos de comedor cocina despensa y hotelería
+1681,BIENES DE ARTE Y CULTURA
+168101,Obras de arte
+168103,Bienes de culto
+168104,Joyas
+168105,Elementos de museo
+168106,Elementos musicales
+168107,Libros y publicaciones de investigación y consulta
+168190,Otros bienes de arte y cultura
+1683,PROPIEDADES PLANTA Y EQUIPO EN CONCESIÓN
+168301,Terrenos
+168302,Edificaciones
+168303,Plantas ductos y túneles
+168304,Redes líneas y cables
+168305,Maquinaria y Equipo
+168306,Equipo médico y científico
+168307,Muebles enseres y equipo de oficina
+168308,Equipos de comunicación y computación
+168309,Equipos de transporte tracción y elevación
+168310,Construcciones en curso
+168390,Otras propiedades planta y equipo en concesión
+1685,DEPRECIACIÓN  ACUMULADA  DE  PROPIEDADES  PLANTA  Y EQUIPO (CR)
+168501,Edificaciones
+168502,Plantas ductos y túneles
+168503,Redes líneas y cables
+168504,Maquinaria y equipo
+168505,Equipo médico y científico
+168506,Muebles enseres y equipo de oficina
+168507,Equipos de comunicación y computación
+168508,Equipos de transporte tracción y elevación
+168509,Equipos de comedor cocina despensa y hotelería
+168510,Semovientes y plantas
+168511,Plantas productoras
+168512,Bienes de arte y cultura
+168513,Bienes muebles en bodega
+168514,Propiedades planta y equipo en mantenimiento
+168515,Propiedades planta y equipo no explotados
+168516,Propiedades planta y equipo en concesión
+168518,Repuestos
+168517,Terrenos con vida útil finita
+1695,DETERIORO   ACUMULADO   DE   PROPIEDADES   PLANTA   Y EQUIPO (CR)
+169501,Terrenos
+169502,Semovientes y plantas
+169503,Construcciones en curso
+169504,Maquinaria planta y equipo en montaje
+169505,Edificaciones
+169506,Plantas ductos y túneles
+169507,Redes líneas y cables
+169508,Maquinaria y equipo
+169509,Equipo médico y científico
+169510,Muebles enseres y equipo de oficina
+169511,Equipos de comunicación y computación
+169512,Equipo de transporte tracción y elevación
+169513,Equipos de comedor cocina despensa y hotelería
+169514,Plantas productoras
+169515,Repuestos
+169520,Maquinaria planta y equipo en tránsito
+169521,Bienes de arte y cultura
+169522,Propiedades planta y equipo en concesión
+169523,Bienes muebles en bodega
+169524,Propiedades planta y equipo en mantenimiento
+169525,Propiedades planta y equipo no explotados
+19,OTROS ACTIVOS
+1902,PLAN DE ACTIVOS PARA BENEFICIOS A LOS EMPLEADOS A LARGO PLAZO
+190201,Efectivo y equivalentes al efectivo
+190202,Recursos entregados en administración a entidades distintas de las sociedades fiduciarias
+190203,Inversiones
+190204,Encargos fiduciarios
+190205,Propiedades planta y equipo
+190206,Propiedades de inversión
+190207,Otros activos
+190208,Derechos en fideicomiso
+190209,Derechos por concurrencia en el pago de cesantías retroactivas
+190210,Cuentas por cobrar
+1904,PLAN DE ACTIVOS PARA BENEFICIOS POSEMPLEO
+190401,Efectivo y equivalentes al efectivo
+190402,Recursos entregados en administración a entidades distintas de las sociedades fiduciarias
+190403,Inversiones
+190404,Encargos fiduciarios
+190405,Propiedades planta y equipo
+190406,Propiedades de inversión
+190407,Otros activos
+190408,Derechos por concurrencia para el pago de pensiones
+190409,Recursos para cubrir el pasivo pensional conmutado
+190410,Derechos en fideicomiso
+190412,Cuentas por cobrar
+1905,BIENES Y SERVICIOS PAGADOS POR ANTICIPADO
+190502,Intereses
+190503,Comisiones
+190504,Arrendamiento operativo
+190505,Impresos publicaciones suscripciones y afiliaciones
+190506,Honorarios
+190508,Mantenimiento
+190509,Bodegaje
+190510,Administración y emisión de títulos valores
+190511,Sueldos y salarios
+190512,Contribuciones efectivas
+190513,Estudios y proyectos
+190515,Otros beneficios a los empleados
+190516,Beneficios  a  empleados  por  préstamos  condicionados  a  tasa  de interés cero o inferior a la del mercado
+190590,Otros bienes y servicios pagados por anticipado
+1906,AVANCES Y ANTICIPOS ENTREGADOS
+190601,Anticipos sobre convenios y acuerdos
+190602,Avances a agentes de aduana
+190603,Avances para viáticos y gastos de viaje
+190604,Anticipo para adquisición de bienes y servicios
+190690,Otros avances y anticipos
+1907,DERECHOS    DE    COMPENSACIONES    POR    IMPUESTOS    Y CONTRIBUCIONES
+190701,Anticipo de impuesto sobre la renta
+190702,Retención en la fuente
+190703,Saldos a favor en liquidaciones privadas
+190704,Anticipo contribución especial
+190705,Saldo a favor de impuesto a las ventas
+190706,Anticipo de impuesto de industria y comercio
+190708,Anticipo de impuesto a las ventas
+190709,Impuesto de industria y comercio retenido
+190711,Anticipo sobretasa al impuesto sobre la renta y complementarios
+190712,Descuento de IVA en el impuesto sobre la renta
+190790,Otros derechos de compensaciones por impuestos y contribuciones
+1908,RECURSOS ENTREGADOS EN ADMINISTRACIÓN
+190801,En administración
+190802,Encargo fiduciario - Fiducia de inversión
+190803,Encargo fiduciario - Fiducia de administración y pagos
+190804,Encargo fiduciario - Fiducia de garantía
+1909,DEPÓSITOS ENTREGADOS EN GARANTÍA
+190901,Para servicios
+190902,Para bienes
+190903,Depósitos judiciales
+190904,Depósitos sobre contratos
+190905,Para importaciones
+190906,Para inversiones
+190907,Depósitos para procesos de titularización
+190911,Depósitos en contratos de futuros
+190990,Otros depósitos entregados
+1926,DERECHOS EN FIDEICOMISO
+192603,Fiducia mercantil - Patrimonio autónomo
+1930,BIENES RECIBIDOS EN FORMA DE PAGO
+193001,Muebles
+193002,Inmuebles
+193005,Intangibles
+193006,Semovientes
+1935,DETERIORO ACUMULADO DE BIENES RECIBIDOS EN FORMA DE PAGO (CR)
+193501,Muebles
+193502,Inmuebles
+193505,Intangibles
+193506,Semovientes
+1951,PROPIEDADES DE INVERSIÓN
+195101,Terrenos
+195102,Edificaciones
+195103,Terrenos con uso indeterminado
+195104,Edificaciones con uso indeterminado 
+"
+195105",Construcciones en curso
+1952,DEPRECIACIÓN     ACUMULADA     DE     PROPIEDADES     DE INVERSIÓN (CR)
+195201,Edificaciones
+195202,Edificaciones con uso indeterminado
+1953,"DETERIORO  ACUMULADO  DE  PROPIEDADES  DE  INVERSIÓN
+(CR)"
+195301,Terrenos
+195302,Edificaciones
+195303,Terrenos con uso indeterminado
+195304,Edificaciones con uso indeterminado
+1970,ACTIVOS INTANGIBLES
+197001,Plusvalía
+197002,Marcas
+197003,Patentes
+197004,Concesiones y franquicias
+197005,Derechos
+197007,Licencias
+197008,Softwares
+197010,Activos intangibles en fase de desarrollo
+197012,Activos intangibles en concesión
+197090,Otros activos intangibles
+1975,AMORTIZACIÓN   ACUMULADA   DE   ACTIVOS   INTANGIBLES (CR)
+197502,Marcas
+197503,Patentes
+197504,Concesiones y franquicias
+197505,Derechos
+197507,Licencias
+197508,Softwares
+197511,Activos intangibles en concesión
+197590,Otros activos intangibles
+1976,DETERIORO ACUMULADO DE ACTIVOS INTANGIBLES (CR)
+197601,Plusvalía
+197602,Marcas
+197603,Patentes
+197604,Concesiones y franquicias
+197605,Derechos
+197606,Licencias
+197607,Softwares
+197609,Activos intangibles en fase de desarrollo
+197611,Activos intangibles en concesión
+197690,Otros activos intangibles
+1980,ACTIVOS   BIOLÓGICOS   A   VALOR   DE   MERCADO   (VALOR RAZONABLE) MENOS COSTOS DE DISPOSICIÓN
+198001,Maduros para consumo
+198002,Por madurar para consumo
+198003,Maduros para producir frutos
+198004,Por madurar para producir frutos
+1981,ACTIVOS BIOLÓGICOS A COSTO DE REPOSICIÓN
+198101,Maduros para consumo
+198102,Por madurar para consumo
+198103,Maduros para producir frutos
+198104,Por madurar para producir frutos
+1982,ACTIVOS BIOLÓGICOS AL COSTO
+198201,Maduros para consumo
+198202,Por madurar para consumo
+198203,Maduros para producir frutos
+198204,Por madurar para producir frutos
+1985,ACTIVOS POR IMPUESTOS DIFERIDOS
+198501,Efectivo y equivalentes al efectivo
+198502,Inversiones e instrumentos derivados
+198503,Cuentas por cobrar
+198504,Préstamos por cobrar
+198505,Inventarios
+198506,Propiedades planta y equipo
+198507,Activos intangibles
+198508,Propiedades de inversión
+198509,Activos biológicos
+198510,Otros activos
+198511,Operaciones de instituciones financieras
+198512,Emisión y colocación de títulos de deuda
+198513,Préstamos por pagar
+198514,Cuentas por pagar
+198515,Beneficios a empleados
+198516,Operaciones con instrumentos derivados
+198517,Provisiones
+198518,Otros pasivos
+1986,ACTIVOS DIFERIDOS
+198603,Pérdida  diferida  por  transacciones  de  venta  con  arrendamiento posterior
+198604,Gasto diferido por transferencias condicionadas
+198605,Gasto diferido por subvenciones condicionadas
+198606,Costos de transacción - Activos y pasivos financieros
+198607,Bonos de carbono con fines de certificación como carbono neutro
+198609,Seguros con cobertura mayor a doce meses
+1989,"RECURSOS DE LA ENTIDAD CONCEDENTE EN PATRIMONIOS
+AUTÓNOMOS     CONSTITUIDOS     POR     CONCESIONARIOS PRIVADOS"
+198901,Recursos  de  la  entidad  concedente  en  patrimonios  autónomos constituidos por concesionarios privados
+1990,DERECHOS DE REEMBOLSO Y DE SUSTITUCIÓN DE ACTIVOS DETERIORADOS
+199001,Derechos de sustitución de activos deteriorados por daño físico
+199002,Derechos de reembolso relacionados con provisiones
+199003,Derechos de reembolso relacionados con cuotas partes de pensiones
+199004,Derechos de reembolso relacionados con la concurrencia en el pago del pasivo pensional
+199006,Derechos de reembolso relacionados con la concurrencia en el pago de cesantías retroactivas
+199007,"Derechos  de  reembolso  por  servicios  y  tecnologías  en  salud  no
+financiados  con  la  UPC  ni  con  el  presupuesto  máximo  y  con facturación radicada"
+199095,Giro previo (Cr)
+2,PASIVOS
+21,OPERACIONES   DE   BANCA   CENTRAL   E   INSTITUCIONES FINANCIERAS
+2110,OPERACIONES DE CAPTACIÓN Y SERVICIOS FINANCIEROS
+211001,Cuentas corrientes
+211002,Depósitos simples
+211003,Certificados de depósito a término (CDT)
+211005,Depósitos de ahorro
+211007,Cuentas de ahorro especial
+211011,Depósitos especiales
+211090,Otras operaciones de captación y servicios financieros
+22,EMISIÓN Y COLOCACIÓN DE TÍTULOS DE DEUDA
+2222,FINANCIAMIENTO INTERNO DE CORTO PLAZO
+222201,Bonos y títulos emitidos y colocados
+2223,FINANCIAMIENTO INTERNO DE LARGO PLAZO
+222390,Otros bonos y títulos emitidos y colocados
+2224,FINANCIAMIENTO EXTERNO DE CORTO PLAZO
+222401,Bonos y títulos emitidos y colocados
+2225,FINANCIAMIENTO EXTERNO DE LARGO PLAZO
+222590,Otros bonos y títulos emitidos y colocados
+23,PRÉSTAMOS POR PAGAR
+2313,FINANCIAMIENTO INTERNO DE CORTO PLAZO
+231301,Préstamos banca comercial
+231302,Préstamos banca de fomento
+231303,Préstamos entidades de fomento y desarrollo regional
+231304,Créditos transitorios
+231307,Fondos adquiridos con compromiso de recompra
+231309,Sobregiros
+231310,Préstamos de vinculados económicos
+231311,Préstamos de fondos empresariales
+231312,Préstamos del Gobierno General
+231313,Préstamos de empresas no financieras
+231314,Préstamos de otras entidades
+231315,Arrendamiento financiero
+231316,Préstamos de asociados
+231317,Préstamos de socios y accionistas
+231390,Otros préstamos
+2314,FINANCIAMIENTO INTERNO DE LARGO PLAZO
+231401,Préstamos banca comercial
+231402,Préstamos banca de fomento
+231403,Préstamos entidades de fomento y desarrollo regional
+231405,Préstamos de vinculados económicos
+231406,Préstamos de fondos empresariales
+231407,Préstamos del Gobierno General
+231408,Préstamos de empresas no financieras
+231409,Préstamos de otras entidades
+231410,Arrendamiento financiero
+231411,Préstamos de asociados
+231412,Préstamos de socios y accionistas
+231413,Pasivo financiero por acuerdos de concesión (Concedente)
+231414,Titularización de flujos futuros
+231490,Otros préstamos
+2316,FINANCIAMIENTO EXTERNO DE CORTO PLAZO
+231601,Préstamos banca comercial
+231603,Préstamos banca de fomento
+231605,Préstamos de vinculados económicos
+231607,Arrendamiento financiero
+231690,Otros préstamos
+2317,FINANCIAMIENTO EXTERNO DE LARGO PLAZO
+231701,Préstamos banca comercial
+231703,Préstamos banca de fomento
+231705,Préstamos de vinculados económicos
+231706,Arrendamiento financiero
+231790,Otros préstamos
+2319,PRÉSTAMOS   ORIGINADOS   POR   LA   TRANSFERENCIA   DE ACTIVOS FINANCIEROS QUE NO SE DAN DE BAJA
+231901,Inversiones de administración de liquidez transferidas que no se dan de baja
+231902,Cuentas por cobrar transferidas que no se dan de baja
+231903,Préstamos por cobrar transferidos que no se dan de baja
+24,CUENTAS POR PAGAR
+2401,ADQUISICIÓN DE BIENES Y SERVICIOS NACIONALES
+240101,Bienes y servicios
+240102,Proyectos de inversión
+2403,TRANSFERENCIAS POR PAGAR
+240315,Otras transferencias
+2402,SUBVENCIONES POR PAGAR
+240205,Otras  subvenciones  por  recursos  transferidos  a  las  empresas públicas
+240290,Otras   subvenciones   por   recursos   transferidos   a   entidades   de naturaleza privada
+2406,ADQUISICIÓN DE BIENES Y SERVICIOS DEL EXTERIOR
+240601,Bienes y servicios
+240607,Proyectos de inversión
+2407,RECURSOS A FAVOR DE TERCEROS
+240703,Impuestos
+240704,Ventas por cuenta de terceros
+240706,Cobro cartera de terceros
+240710,Seguro sobre préstamos
+240713,Venta de servicio de directorio telefónico
+240717,Venta de servicio de televisión
+240720,Recaudos por clasificar
+240721,Recaudos a favor del concedente
+240722,Estampillas
+240723,Fondo de Solidaridad y Redistribución del Ingreso - Servicios públicos
+240725,Venta de servicios públicos
+240726,Rendimientos financieros
+240727,Retención a contratistas por aportes al Sistema de Seguridad Social Integral
+240790,Otros recursos a favor de terceros
+2424,DESCUENTOS DE NÓMINA
+242401,Aportes a fondos pensionales
+242402,Aportes a seguridad social en salud
+242404,Sindicatos
+242405,Cooperativas
+242406,Fondos de empleados
+242407,Libranzas
+242408,Contratos de medicina prepagada
+242409,Descuentos no autorizados
+242410,Fondos mutuos
+242411,Embargos judiciales
+242412,Seguros
+242413,Cuenta de ahorro para el fomento de la construcción (AFC)
+242490,Otros descuentos de nómina
+2436,RETENCIÓN EN LA FUENTE E IMPUESTO DE TIMBRE
+243602,Dividendos y participaciones
+243603,Honorarios
+243604,Comisiones
+243605,Servicios
+243606,Arrendamientos
+243607,Rendimientos financieros e intereses
+243608,Compras
+243609,Loterías rifas apuestas y similares
+243610,Pagos o abonos en cuentas en el exterior
+243611,Por ingresos obtenidos en el exterior
+243612,Enajenación de activos fijos de personas naturales
+243613,Rentas de pensiones
+243614,Regalías y explotación de la propiedad intelectual
+243615,Rentas de trabajo
+243619,Transacciones con tarjeta débito y crédito
+243625,Impuesto a las ventas retenido
+243626,Contratos de construcción
+243627,Retención de impuesto de industria y comercio por compras
+243628,Retención de impuesto de industria y comercio por ventas
+243690,Otras retenciones
+243695,Autorretenciones
+243698,Impuesto de timbre
+2440,IMPUESTOS CONTRIBUCIONES Y TASAS
+244001,Impuesto sobre la renta y complementarios
+244003,Impuesto predial unificado
+244004,Impuesto de industria y comercio
+244007,Impuesto sobre aduana y recargos
+244009,Impuesto de registro
+244010,Regalías y compensaciones monetarias
+244011,Licencias registro y salvoconducto
+244014,Cuota de fiscalización y auditaje
+244016,Impuesto sobre vehículos automotores
+244017,Intereses de mora
+244019,Impuesto de timbre
+244020,Gravamen a los movimientos financieros
+244022,Impuesto al patrimonio
+244023,Contribuciones
+244024,Tasas
+244027,Impuestos contribuciones y tasas en el exterior
+244029,Impuesto nacional al consumo
+244031,Impuesto a la riqueza
+244032,Impuesto de normalización tributaria complementario al de renta y al de patrimonio
+244034,Sobretasa ambiental
+244035,Estampillas
+244036,Sobretasa al impuesto sobre la renta y complementarios
+244037,Impuesto sobre el servicio de alumbrado público
+244040,Tasa Pro Deporte y Recreación
+244075,Otros impuestos nacionales
+244080,Otros impuestos departamentales
+244085,Otros impuestos municipales
+244090,Otros impuestos distritales
+244091,Otras contribuciones y tasas
+2445,IMPUESTO AL VALOR AGREGADO - IVA
+244501,Venta de bienes
+244502,Venta de servicios
+244503,Devoluciones en compra de bienes
+244504,Devoluciones en compra de servicios
+244505,Compra de bienes (Db)
+244506,Compra de servicios (Db)
+244507,Devoluciones en venta de bienes (Db)
+244508,Devoluciones en venta de servicios (Db)
+244575,Impuesto a las ventas retenido (Db)
+244580,Valor pagado (Db)
+2460,CRÉDITOS JUDICIALES
+246002,Sentencias
+246003,Laudos arbitrales y conciliaciones extrajudiciales
+246090,Otros créditos judiciales
+246091,Intereses de sentencias
+246092,Intereses de laudos arbitrales y conciliaciones extrajudiciales
+246093,Intereses de otros créditos judiciales
+2465,PREMIOS POR PAGAR
+246501,Premios mayores pendientes de pago
+246502,Premios secos pendientes de pago
+246503,Premios de aproximaciones pendientes de pago
+246550,Apuestas permanentes
+246590,Otros premios
+2475,RECURSOS RECIBIDOS DEL SISTEMA DE SEGURIDAD SOCIAL EN SALUD A FAVOR DE LA ADRES
+247501,Cotizaciones
+247507,Rendimientos de la cuenta maestra de recaudo
+247509,Intereses de mora
+247590,Otros recursos recibidos del sistema de seguridad social en salud
+2481,ADMINISTRACIÓN DE LA SEGURIDAD SOCIAL EN SALUD
+248103,Promoción y prevención - Contributivo
+248104,Sistema de garantía y calidad - Contributivo
+248105,Reaseguro enfermedades de alto costo - Contributivo
+248106,Incapacidades por enfermedad general liquidadas
+248109,Promoción y prevención - Subsidiado
+248110,Sistema de garantía y calidad - Subsidiado
+248111,Reaseguro enfermedades de alto costo - Subsidiado
+248114,Promoción y prevención - Complementario
+248115,Sistema de garantía y calidad - Complementario
+248116,Reaseguro enfermedades de alto costo - Complementario
+248119,Servicios y tecnologías en salud liquidados financiados con la UPC
+248120,Servicios  y  tecnologías  en  salud  liquidados  financiados  con  el presupuesto máximo
+248121,Servicios y tecnologías en salud no financiados con la UPC ni con el presupuesto máximo
+248122,Licencias de maternidad y paternidad
+248124,Ajuste siniestralidad cuenta de alto costo 
+248125,Compensación de maternidad por contribución solidaria
+248190,Otras obligaciones por la administración de la seguridad social en salud
+2490,OTRAS CUENTAS POR PAGAR
+249011,Esquemas de pago
+249013,Recursos de acreedores reintegrados por entidades públicas
+249015,Obligaciones pagadas por terceros
+249019,Garantías contractuales - Concesiones
+249024,Recursos del Fondo Único TIC recibidos no ejecutados
+249025,Suscripción de acciones o participaciones
+249026,Suscripciones
+249027,Viáticos y gastos de viaje
+249028,Seguros
+249029,Excedentes de remates
+249031,Gastos legales
+249032,Cheques no cobrados o por reclamar
+249033,Gastos de representación
+249034,Aportes a escuelas industriales institutos técnicos y ESAP
+249035,Prima en contratos de estabilidad jurídica
+249036,Cartera adquirida por movilización de activos
+249040,Saldos a favor de beneficiarios
+249042,Ingresos a favor del concedente
+249044,Otros intereses de mora
+249045,Multas y sanciones
+249046,Servicios financieros
+249050,Aportes al ICBF y SENA
+249051,Servicios públicos
+249053,Comisiones
+249054,Honorarios
+249055,Servicios
+249056,Dividendos y participaciones
+249057,Excedentes financieros
+249058,Arrendamiento operativo
+249060,Obligaciones a cargo en acuerdos no clasificados como operaciones conjuntas
+249061,Aportes a sindicatos
+249062,Renta del monopolio de los juegos de suerte y azar
+249064,Aportes al Fondo de Contingencias de las Entidades Estatales por garantías financieras de la Nación
+249066,Precios públicos por bienes o servicios
+249068,Obligaciones de reembolso relacionadas con demandas arbitrajes y conciliaciones extrajudiciales
+249070,Devolución de subvenciones
+249071,Recursos en efectivo transferidos sin contraprestación a entidades de gobierno
+249072,Otros intereses de cuentas por pagar
+249090,Otras cuentas por pagar
+25,BENEFICIOS A LOS EMPLEADOS
+2511,BENEFICIOS A LOS EMPLEADOS A CORTO PLAZO
+251101,Nómina por pagar
+251102,Cesantías
+251103,Intereses sobre cesantías
+251104,Vacaciones
+251105,Prima de vacaciones
+251106,Prima de servicios
+251107,Prima de navidad
+251108,Licencias
+251109,Bonificaciones
+251110,Otras primas
+251111,Aportes a riesgos laborales
+251113,Remuneración por servicios técnicos
+251115,Capacitación bienestar social y estímulos
+251116,Dotación y suministro a trabajadores
+251117,Gastos deportivos y de recreación
+251118,Contratos de personal temporal
+251119,Gastos de viaje
+251120,Comisiones
+251121,Remuneración electoral
+251122,Aportes a fondos pensionales - empleador
+251123,Aportes a seguridad social en salud - empleador
+251124,Aportes a cajas de compensación familiar
+251125,Incapacidades
+251126,Medicina prepagada
+251127,Incentivos al ahorro
+251190,Otros beneficios a los empleados a corto plazo
+2512,BENEFICIOS A LOS EMPLEADOS A LARGO PLAZO
+251201,Bonificaciones
+251202,Primas
+251203,Capacitación bienestar social y estímulos
+251204,Cesantías retroactivas
+251290,Otros beneficios a los empleados a largo plazo
+2513,BENEFICIOS  POR  TERMINACIÓN  DEL  VÍNCULO  LABORAL  O CONTRACTUAL
+251301,Indemnizaciones
+251302,Capacitación bienestar social y estímulos
+251390,Otros beneficios por terminación del vínculo laboral o contractual
+2514,BENEFICIOS POSEMPLEO - PENSIONES
+251401,Pensiones de jubilación patronales
+251402,Retroactivos y reintegros pensionales
+251403,Indemnización sustitutiva
+251404,Mesadas pensionales no reclamadas
+251405,Cuotas partes de pensiones
+251406,Bonos pensionales o cuotas partes de bonos pensionales emitidos
+251407,Aportes pensionales
+251410,Cálculo actuarial de pensiones actuales
+251412,Cálculo actuarial de futuras pensiones
+251414,Cálculo actuarial de cuotas partes de pensiones
+251415,Cálculo actuarial pasivo pensional conmutado
+2515,OTROS BENEFICIOS POSEMPLEO
+251501,Capacitación bienestar social estímulos y otros beneficios legales o extralegales
+251502,Auxilio funerario y gastos de inhumación
+251504,Cálculo actuarial de otros beneficios posempleo
+26,OPERACIONES CON INSTRUMENTOS DERIVADOS
+2601,INSTRUMENTOS DERIVADOS CON FINES DE ESPECULACIÓN
+260101,Derechos en contratos forward (Db)
+260102,Obligaciones en contratos forward
+260103,Derechos en contratos futuros (Db)
+260104,Obligaciones en contratos futuros
+260105,Derechos en contratos swaps (Db)
+260106,Obligaciones en contratos swaps
+260107,Derechos en otros derivados (Db)
+260108,Obligaciones en otros derivados
+260109,Prima recibida en opciones
+260111,Pérdida en la valoración de opciones vendidas
+2602,INSTRUMENTOS DERIVADOS CON FINES DE COBERTURA DE VALOR DE MERCADO (VALOR RAZONABLE)
+260201,Derechos en contratos forward (Db)
+260202,Obligaciones en contratos forward
+260203,Derechos en contratos futuros (Db)
+260204,Obligaciones en contratos futuros
+260205,Derechos en contratos swaps (Db)
+260206,Obligaciones en contratos swaps
+260207,Derechos en otros derivados (Db)
+260208,Obligaciones en otros derivados
+260209,Prima recibida en opciones
+260211,Pérdida en la valoración de opciones vendidas
+2603,INSTRUMENTOS DERIVADOS CON FINES DE COBERTURA DE FLUJOS DE EFECTIVO
+260301,Derechos en contratos forward (Db)
+260302,Obligaciones en contratos forward
+260303,Derechos en contratos futuros (Db)
+260304,Obligaciones en contratos futuros
+260305,Derechos en contratos swaps (Db)
+260306,Obligaciones en contratos swaps
+260307,Derechos en otros derivados (Db)
+260308,Obligaciones en otros derivados
+260309,Prima recibida en opciones
+260311,Pérdida en la valoración de opciones vendidas
+2604,INSTRUMENTOS DERIVADOS CON FINES DE COBERTURA DE UNA INVERSIÓN NETA EN UN NEGOCIO EN EL EXTRANJERO
+260401,Derechos en contratos forward (Db)
+260402,Obligaciones en contratos forward
+260403,Derechos en contratos futuros (Db)
+260404,Obligaciones en contratos futuros
+260405,Derechos en contratos swaps (Db)
+260406,Obligaciones en contratos swaps
+260407,Derechos en otros derivados (Db)
+260408,Obligaciones en otros derivados
+260409,Prima recibida en opciones
+260411,Pérdida en la valoración de opciones vendidas
+2605,"AJUSTE POR COBERTURA DEL VALOR DE MERCADO (VALOR
+RAZONABLE) DEL RIESGO DE TASA DE INTERÉS ASOCIADO CON UNA CARTERA DE ACTIVOS O PASIVOS FINANCIEROS"
+260501,"Ajuste  por  cobertura  del  valor  de  mercado  (valor  razonable)  del
+riesgo  de  tasa  de  interés  asociado  con  una  cartera  de  activos financieros"
+260502,"Ajuste  por  cobertura  del  valor  de  mercado  (valor  razonable)  del riesgo  de  tasa  de  interés  asociado  con  una  cartera  de  pasivos
+financieros"
+260503,Ajuste  por  cobertura  del  valor  de  mercado  (valor  razonable)  del riesgo  de  tasa  de  interés  asociado  con  una  cartera  de  activos  y pasivos financieros
+2606,PÉRDIDA EN LA VALORACIÓN DE COMPROMISOS EN FIRME COMO PARTIDAS CUBIERTAS
+260601,Para adquirir un activo
+260602,Para asumir un pasivo
+27,PROVISIONES
+2701,LITIGIOS Y DEMANDAS
+270101,Civiles
+270102,Penales
+270103,Administrativas
+270104,Obligaciones fiscales
+270105,Laborales
+270190,Otros litigios y demandas
+2707,GARANTÍAS
+270701,Garantías contractuales
+270702,Garantías contractuales - Concesiones
+2732,SERVICIOS Y TECNOLOGÍAS EN SALUD
+273201,Reserva técnica por servicios y tecnologías en salud conocidos no liquidados financiados con la UPC
+273202,Reserva técnica por servicios y tecnologías en salud ocurridos no conocidos financiados con la UPC
+273203,Reserva   técnica   por   incapacidades   por   enfermedad   general conocidas no liquidadas
+273207,Reserva técnica por servicios y tecnologías en salud conocidos no liquidados financiados con presupuesto máximo
+273208,Reserva técnica por servicios y tecnologías en salud ocurridos no conocidos financiados con el presupuesto máximo
+273209,Reserva técnica por incapacidades por enfermedad general ocurridas no conocidas
+273210,Reserva técnica por servicios y tecnologías en salud conocidos no liquidados de los planes complementarios
+273211,Reserva técnica por servicios y tecnologías en salud ocurridos no conocidos de los planes complementarios
+273212,Servicios y tecnologías en salud no financiados con la UPC ni con el presupuesto máximo
+273290,Otros servicios y tecnologías en salud
+273295,Giro previo (Db)
+2790,PROVISIONES DIVERSAS
+279015,Mecanismos alternativos de solución de conflictos
+279016,Reserva técnica para el pago de premios
+279017,Obligaciones implícitas
+279018,Contratos onerosos
+279019,Reestructuraciones
+279020,Desmantelamientos
+279025,Obligaciones originadas por inversiones en entidades en liquidación
+279029,Obligaciones de reembolso relacionadas con demandas arbitrajes y conciliaciones extrajudiciales
+279090,Otras provisiones diversas
+29,OTROS PASIVOS
+2901,AVANCES Y ANTICIPOS RECIBIDOS
+290101,Anticipos sobre ventas de bienes y servicios
+290102,Anticipos sobre convenios y acuerdos
+290103,Anticipos juegos de suerte y azar
+290190,Otros avances y anticipos
+2902,RECURSOS RECIBIDOS EN ADMINISTRACIÓN
+290201,En administración
+2903,DEPÓSITOS RECIBIDOS EN GARANTÍA
+290301,Para servicios
+290302,Para bienes
+290304,Depósitos sobre contratos
+290305,Inventarios
+290390,Otros depósitos
+2910,INGRESOS RECIBIDOS POR ANTICIPADO
+291001,Intereses
+291002,Comisiones
+291005,Arrendamiento operativo
+291006,Honorarios
+291007,Ventas
+291013,Contribuciones
+291017,Venta de servicio de energía
+291018,Venta de servicio de acueducto
+291019,Venta de servicio de alcantarillado
+291020,Venta de servicio de aseo
+291021,Venta de servicio de gas combustible
+291022,Venta de servicio de telecomunicaciones
+291023,Recursos recibidos para fomentar telefonía social
+291025,Contratos de construcción
+291027,Venta de servicios de salud
+291028,Presupuesto  máximo  para  servicios  y  tecnologías  en  salud  no financiados con la UPC
+291031,Venta de servicios de gestión catastral
+291090,Otros ingresos recibidos por anticipado
+2918,PASIVOS POR IMPUESTOS DIFERIDOS
+291801,Efectivo y equivalentes al efectivo
+291802,Inversiones e instrumentos derivados
+291803,Cuentas por cobrar
+291804,Préstamos por cobrar
+291805,Inventarios
+291806,Propiedades planta y equipo
+291807,Activos intangibles
+291808,Propiedades de inversión
+291809,Activos biológicos
+291810,Otros activos
+291811,Operaciones de instituciones financieras
+291812,Emisión y colocación de títulos de deuda
+291813,Préstamos por pagar
+291814,Cuentas por pagar
+291815,Beneficios a empleados
+291816,Operaciones con instrumentos derivados
+291817,Provisiones
+291818,Otros pasivos
+2990,OTROS PASIVOS DIFERIDOS
+299001,Ganancia  diferida  por  transacciones  de  venta  con  arrendamiento posterior
+299003,Ingreso diferido por subvenciones condicionadas
+299004,Ingreso diferido por concesiones - concedente
+299005,Costo medio de inversión de las empresas de servicios públicos
+299090,Otros pasivos diferidos
+3,PATRIMONIO
+32,PATRIMONIO DE LAS EMPRESAS
+3203,APORTES SOCIALES
+320301,Cuotas o partes de interés social
+3204,CAPITAL SUSCRITO Y PAGADO
+320401,Capital autorizado
+320402,Capital por suscribir (Db)
+320403,Capital suscrito por cobrar (Db)
+3208,CAPITAL FISCAL
+320801,Capital fiscal
+3210,PRIMA EN COLOCACIÓN DE ACCIONES CUOTAS O PARTES DE INTERÉS SOCIAL
+321001,Prima en colocación de acciones
+321002,Prima en colocación de acciones por cobrar (Db)
+321003,Prima en colocación de cuotas o partes de interés social
+321004,"Prima en colocación de cuotas o partes de interés social por cobrar
+(Db)"
+3215,RESERVAS
+321501,Reservas de Ley
+321502,Reservas estatutarias
+321503,Reservas ocasionales
+321504,Reservas para readquisición de acciones y cuotas partes
+321505,Fondos patrimoniales
+321507,Reserva de resultado cambiario banca central
+321508,Reserva para fluctuaciones de moneda banca central
+321511,Acciones y cuotas partes propias readquiridas (Db)
+321590,Otras reservas
+3220,DIVIDENDOS Y PARTICIPACIONES DECRETADOS EN ESPECIE
+322001,Dividendos decretados en acciones
+322002,Participaciones decretadas en cuotas o partes de interés social
+3225,RESULTADOS DE EJERCICIOS ANTERIORES
+322501,Utilidades o excedentes acumulados
+322502,Pérdidas o déficit acumulados
+3230,RESULTADO DEL EJERCICIO
+323001,Utilidad o excedente del ejercicio
+323002,Pérdida o déficit del ejercicio
+3271,"GANANCIAS      O      PÉRDIDAS      EN      INVERSIONES      DE
+ADMINISTRACIÓN DE LIQUIDEZ A VALOR RAZONABLE CON CAMBIOS EN EL OTRO RESULTADO INTEGRAL"
+327101,Instrumentos de patrimonio - Entidades del sector solidario
+327102,Instrumentos de patrimonio - Empresas privadas
+327103,Instrumentos de patrimonio - Empresas del exterior
+327105,Instrumentos de patrimonio - Sociedades de economía mixta
+327106,Instrumentos de patrimonio - Empresas públicas societarias
+327108,Títulos de tesorería (TES)
+327109,Certificados de depósito a término (CDT)
+327110,Bonos y títulos emitidos por el sector privado
+327111,Bonos y títulos emitidos por entidades del exterior
+327112,Bonos obligatoriamente convertibles en acciones (BOCAS)
+327113,Bonos y títulos emitidos por el Gobierno General
+327114,Bonos y títulos emitidos por las entidades públicas no financieras
+327115,Bonos y títulos emitidos por las entidades públicas financieras
+327116,Títulos de fomento
+327117,Otros certificados
+327118,Fondos de inversión colectiva
+327190,Otras inversiones de administración de liquidez a valor razonable con cambios en el otro resultado integral
+3272,GANANCIAS O PÉRDIDAS POR COBERTURAS DE FLUJOS DE EFECTIVO
+327201,Ganancias o pérdidas por cobertura de flujos de efectivo
+3273,GANANCIAS    O    PÉRDIDAS    POR    COBERTURA    DE    UNA INVERSIÓN NETA EN UN NEGOCIO EN EL EXTRANJERO
+327301,Ganancias  o  pérdidas  por  cobertura  de  una  inversión  neta  en  un negocio en el extranjero
+3274,"GANANCIAS O PÉRDIDAS POR LA APLICACIÓN DEL MÉTODO DE   PARTICIPACIÓN   PATRIMONIAL   DE   INVERSIONES   EN
+CONTROLADAS"
+327402,Inversiones en sociedades de economía mixta
+327403,Inversiones en empresas públicas societarias
+327404,Inversiones en empresas privadas
+327405,Inversiones en empresas del exterior
+3275,"GANANCIAS O PÉRDIDAS POR LA APLICACIÓN DEL MÉTODO
+DE   PARTICIPACIÓN   PATRIMONIAL   DE   INVERSIONES   EN ASOCIADAS"
+327502,Inversiones en sociedades de economía mixta
+327503,Inversiones en empresas públicas societarias
+327504,Inversiones en empresas privadas
+327505,Inversiones en empresas del exterior
+3276,"GANANCIAS O PÉRDIDAS POR LA APLICACIÓN DEL MÉTODO DE   PARTICIPACIÓN   PATRIMONIAL   DE   INVERSIONES   EN
+NEGOCIOS CONJUNTOS"
+327602,Inversiones en sociedades de economía mixta
+327603,Inversiones en empresas públicas societarias
+327604,Inversiones en empresas privadas
+327605,Inversiones en empresas del exterior
+3280,GANANCIAS O PÉRDIDAS POR BENEFICIOS POSEMPLEO
+328001,Ganancias o pérdidas actuariales por planes de beneficios posempleo
+328003,Ganancias o pérdidas del plan de activos para beneficios posempleo
+3283,"GANANCIAS      O      PÉRDIDAS      EN      INVERSIONES      DE ADMINISTRACIÓN DE LIQUIDEZ A VALOR RAZONABLE CON
+CAMBIOS      EN      EL      OTRO      RESULTADO      INTEGRAL RECLASIFICADAS A LA CATEGORÍA DEL COSTO"
+328303,Instrumentos de patrimonio - Entidades del sector solidario
+328304,Instrumentos de patrimonio - Empresas privadas
+328305,Instrumentos de patrimonio - Sociedades de economía mixta
+328306,Instrumentos de patrimonio - Empresas públicas societarias
+328307,Instrumentos de patrimonio - Empresas del exterior
+328390,"Otras inversiones de administración de liquidez a valor razonable con
+cambios en el otro resultado integral reclasificadas a la categoría del costo"
+3284,"GANANCIAS O PÉRDIDAS EN  INVERSIONES EN  ENTIDADES
+EN LIQUIDACIÓN"
+328401,Ganancias o pérdidas en inversiones en entidades en liquidación
+4,INGRESOS
+41,INGRESOS FISCALES
+4110,CONTRIBUCIONES TASAS E INGRESOS NO TRIBUTARIOS
+411002,Multas y sanciones
+411045,Cuotas de sostenimiento
+4195,DEVOLUCIONES Y DESCUENTOS (DB)
+419502,Contribuciones tasas e ingresos no tributarios
+42,VENTA DE BIENES
+4204,BIENES PRODUCIDOS
+420401,Impresos y publicaciones
+420405,Productos químicos
+420406,Medicamentos
+420407,Medicamentos de uso veterinario
+420409,Productos artesanales
+420410,Productos metalúrgicos y de microfundición
+420411,Productos bélicos y explosivos
+420412,Productos de madera
+420415,Equipos
+420416,Productos agropecuarios de silvicultura avicultura y pesca
+420417,Licores bebidas y alcoholes
+420418,Productos alimenticios
+420419,Construcciones
+420490,Otros bienes producidos
+4210,BIENES COMERCIALIZADOS
+421002,Terrenos
+421003,Construcciones
+421004,Impresos y publicaciones
+421011,Productos químicos
+421012,Semovientes
+421013,Lubricantes
+421014,Aditivos
+421015,Licores bebidas y alcoholes
+421016,Productos artesanales
+421017,Productos bélicos y explosivos
+421018,Material reactivo
+421026,Equipos de comunicación y computación
+421027,Aparatos telefónicos e identificadores de llamadas
+421028,Medidores de agua luz y gas
+421030,Elementos de campaña
+421033,Equipo de transporte
+421034,Muebles y enseres
+421036,Material didáctico
+421038,Maquinaria y elementos de ferretería
+421040,Productos agropecuarios de silvicultura avicultura y pesca
+421060,Medicamentos
+421061,Materiales médico - quirúrgicos
+421065,Víveres y rancho
+421090,Otros bienes comercializados
+4295,DEVOLUCIONES  REBAJAS  Y  DESCUENTOS  EN  VENTA  DE BIENES (DB)
+429502,Bienes comercializados
+429506,Bienes producidos
+43,VENTA DE SERVICIOS
+4311,ADMINISTRACIÓN DE LA SEGURIDAD SOCIAL EN SALUD
+431101,Unidad de pago por capitación del régimen contributivo (UPC-C)
+431102,Unidad   de   pago   por   capitación   (UPC)   adicional   del   régimen contributivo
+431103,Cuota moderadora régimen contributivo
+431104,Copagos régimen contributivo
+431105,Cuotas de inscripción y afiliación régimen contributivo
+431106,Unidad de pago por capitación del régimen subsidiado (UPC-S)
+431107,Copagos régimen subsidiado
+431108,Comisiones administradoras de riesgos laborales
+431114,Cuotas de inscripción y afiliación a planes complementarios
+431119,Licencias de maternidad y paternidad
+431120,Incapacidades
+431121,Ajuste siniestralidad cuenta de alto costo
+431122,Programas de promoción y prevención
+431123,Gestión de cobro manejo de información y servicios financieros EPS o EOC
+431125,Presupuesto  máximo  para  servicios  y  tecnologías  en  salud  no financiados con la UPC
+431126,Compensación de maternidad por contribución solidaria
+431190,Otros ingresos por la administración de la seguridad social en salud
+4312,SERVICIOS DE SALUD
+431208,Urgencias - Consulta y procedimientos
+431209,Urgencias - Observación
+431217,Servicios ambulatorios - Consulta externa y procedimientos
+431218,Servicios ambulatorios - Consulta especializada
+431219,Servicios ambulatorios - Salud oral
+431220,Servicios ambulatorios - Promoción y prevención
+431221,Servicios ambulatorios - Otras actividades extramurales
+431227,Hospitalización - Estancia general
+431228,Hospitalización - Cuidados intensivos
+431229,Hospitalización - Cuidados intermedios
+431230,Hospitalización - Recién nacidos
+431231,Hospitalización - Salud mental
+431232,Hospitalización - Quemados
+431233,Hospitalización - Otros cuidados especiales
+431236,Quirófanos y salas de parto - Quirófanos
+431237,Quirófanos y salas de parto - Salas de parto
+431246,Apoyo diagnóstico - Laboratorio clínico
+431247,Apoyo diagnóstico - Imagenología
+431248,Apoyo diagnóstico - Anatomía patológica
+431249,Apoyo diagnóstico - Otras unidades de apoyo diagnóstico
+431256,Apoyo terapéutico - Rehabilitación y terapias
+431257,Apoyo terapéutico - Banco de componentes anatómicos
+431258,Apoyo terapéutico - Banco de sangre
+431259,Apoyo terapéutico - Unidad renal
+431260,Apoyo terapéutico - Unidad de hemodinamia
+431261,Apoyo terapéutico - Terapias oncológicas
+431262,Apoyo terapéutico - Farmacia e insumos hospitalarios
+431263,Apoyo terapéutico - Otras unidades de apoyo terapéutico
+431287,Servicios conexos a la salud - Medio ambiente
+431288,Servicios conexos a la salud - Ancianatos y albergues
+431289,Servicios conexos a la salud - Centros y puestos de salud
+431291,Servicios conexos a la salud - Servicios docentes
+431292,Servicios conexos a la salud - Investigación Científica
+431293,Servicios conexos a la salud - Medicina legal
+431294,Servicios conexos a la salud - Servicios de ambulancias
+431295,Servicios conexos a la salud - Otros servicios
+431296,Servicios  de  salud  prestados  con  el  mecanismo  de  pago  por capitación
+431297,Servicios  de  salud  prestados  con  el  mecanismo  de  pago  global prospectivo
+4315,SERVICIO DE ENERGÍA
+431517,Generación
+431518,Transmisión
+431519,Distribución
+431520,Comercialización
+4321,SERVICIO DE ACUEDUCTO
+432108,Abastecimiento
+432109,Distribución
+432110,Comercialización
+4322,SERVICIO DE ALCANTARILLADO
+432208,Recolección y transporte
+432209,Tratamiento de aguas residuales
+432210,Comercialización
+4323,SERVICIO DE ASEO
+432307,Recolección domiciliaria
+432308,Transporte
+432309,Barrido y limpieza
+432310,Transferencia
+432311,Aprovechamiento
+432312,Tratamiento
+432313,Disposición final
+432314,Corte de césped y poda de árboles
+432315,Limpieza y lavado de áreas públicas
+432316,Otros servicios de aseo especiales
+432317,Comercialización
+4325,SERVICIO DE GAS COMBUSTIBLE
+432525,Transporte gas natural
+432526,Distribución gas natural
+432527,Comercialización gas natural
+432528,Transporte gas licuado de petróleo (GLP)
+432529,Distribución gas licuado de petróleo (GLP)
+432530,Comercialización mayorista gas licuado de petróleo (GLP)
+4330,SERVICIOS DE TRANSPORTE
+433010,Servicio de transporte terrestre
+433011,Servicio de transporte aéreo
+433014,Servicios aeronáuticos
+433015,Servicio de terminal de transporte terrestre
+433090,Otros servicios de transporte
+4333,SERVICIOS DE COMUNICACIONES
+433301,Correo nacional
+433302,Correo internacional
+433304,Comisiones de giro
+433305,Radiodifusión sonora
+433306,Difusión de televisión
+433307,Programación y producción de televisión
+433390,Otros servicios de comunicaciones
+4335,SERVICIO DE TELECOMUNICACIONES
+433545,Local
+433546,Local extendida
+433547,Móvil rural
+433548,Larga distancia
+433549,Valor agregado
+433550,Interconexión
+433552,Comercialización
+433590,Otros servicios de telecomunicaciones
+4340,JUEGOS DE SUERTE Y AZAR
+434001,Loterías ordinarias
+434002,Apuestas permanentes
+434003,Rifas
+434004,Sorteos
+434005,Juegos en línea
+434006,Certificaciones y derechos
+434007,Sorteos extraordinarios
+434008,Licencias
+434090,Otros juegos de suerte y azar
+4345,SERVICIOS HOTELEROS Y DE PROMOCIÓN TURÍSTICA
+434502,Campamentos
+434503,Promoción de vacaciones y recreación
+434504,Turismo
+434505,Alojamiento
+434506,Suministro de bebidas y alimentos
+434590,Otros servicios hoteleros
+4370,SERVICIOS INFORMÁTICOS
+437001,De procesamiento
+437002,De desarrollo e implementación de software
+437003,De arrendamiento de equipo y accesorios
+437090,Otros servicios informáticos
+4371,SERVICIOS DE GESTIÓN CATASTRAL
+437101,Formación
+437102,Actualización
+437103,Conservación
+437104,Difusión
+437190,Otros servicios de gestión catastral
+4390,OTROS SERVICIOS
+439002,Servicios de apoyo industrial
+439003,Transferencia de tecnología
+439004,Asistencia técnica
+439005,Servicios informativos
+439006,Servicios de almacenamiento y pesaje
+439007,Publicidad y propaganda
+439008,Corporación de abastos
+439014,Administración de proyectos
+439016,Recreativos culturales y deportivos
+439017,Servicios de investigación científica y tecnológica
+439018,Servicio de matadero
+439022,Organización de eventos
+439026,Servicios de lavandería
+439027,Administración y operación de mercados
+439029,Servicios de seguridad y escolta
+439030,Servicios de parqueadero
+439031,Gestión  de  los  sistemas  integrados  de  transporte  masivo  de pasajeros
+439032,Consultorías
+439033,Servicios de diagnóstico técnico mecánico
+439034,Servicios por administración de contratos
+439035,Servicios de mantenimiento y reparación
+439090,Otros servicios
+4395,DEVOLUCIONES  REBAJAS  Y  DESCUENTOS  EN  VENTA  DE SERVICIOS (DB)
+439503,Servicio de energía
+439505,Servicio de gas combustible
+439506,Servicios de transporte
+439507,Servicio de telecomunicaciones
+439508,Juegos de suerte y azar
+439509,Servicios hoteleros y de promoción turística
+439512,Servicios de salud
+439514,Servicio de acueducto
+439515,Servicio de alcantarillado
+439516,Servicio de aseo
+439517,Servicios informáticos
+439519,Servicios de comunicaciones
+439520,Servicios de gestión catastral
+439590,Otros servicios
+44,TRANSFERENCIAS Y SUBVENCIONES
+4430,SUBVENCIONES
+443001,Subvención por préstamos con tasa de interés cero
+443002,Subvención por préstamos con tasas de interés inferiores a las del mercado
+443003,Subvención por préstamos condonables
+443005,Bienes derechos y recursos en efectivo procedentes de entidades de gobierno
+443007,Subvención por asunción de deudas
+443008,Bienes y recursos en efectivo procedentes de gobiernos extranjeros
+443009,Bienes   y   recursos   en   efectivo   procedentes   de   organismos internacionales
+443010,"Bienes derechos y recursos en efectivo procedentes de empresas
+públicas"
+443011,Bienes  derechos  y  recursos  en  efectivo  procedentes  del  sector privado
+443090,Otras subvenciones
+48,OTROS INGRESOS
+4802,FINANCIEROS
+480201,Intereses sobre depósitos en instituciones financieras
+480202,Intereses de fondos vendidos ordinarios
+480203,Intereses de fondos vendidos con compromiso de reventa
+480204,Intereses de fondos de uso restringido
+480205,"Ganancia por medición inicial de inversiones de administración de
+liquidez  a  valor  de  mercado  (valor  razonable)  con  cambios  en  el resultado"
+480206,Ganancia por valoración de inversiones de administración de liquidez a valor de mercado (valor razonable) con cambios en el resultado
+480207,"Ganancia por baja en cuentas de inversiones de administración de
+liquidez  a  valor  de  mercado  (valor  razonable)  con  cambios  en  el resultado"
+480209,"Ganancia por baja en cuentas de inversiones de administración de
+liquidez  a  valor  de  mercado  (valor  razonable)  con  cambios  en  el patrimonio (otro resultado integral)"
+480210,Ganancia por medición inicial de inversiones de administración de liquidez a costo amortizado
+480211,Rendimiento efectivo de inversiones de administración de liquidez a costo amortizado
+480212,Ganancia por baja en cuentas de inversiones de administración de liquidez a costo amortizado
+480213,Intereses    dividendos    y    participaciones    de    inversiones    de administración de liquidez al costo
+480214,Ganancia por baja en cuentas de inversiones de administración de liquidez al costo
+480215,Ganancia  por  valoración  de  instrumentos  derivados  con  fines  de especulación
+480216,"Ganancia  por  valoración  de  instrumentos  derivados  con  fines  de
+cobertura de valor de mercado (valor razonable)"
+480217,Ganancia  por  valoración  de  instrumentos  derivados  con  fines  de cobertura de flujos de efectivo
+480218,Ganancia  por  valoración  de  instrumentos  derivados  con  fines  de cobertura de una inversión neta en un negocio en el extranjero
+480220,Ganancia por baja en cuentas de cuentas por pagar
+480221,Rendimiento efectivo préstamos por cobrar
+480222,Ganancia por baja en cuentas de préstamos por pagar
+480223,Comisiones
+480226,Rendimientos por reajuste monetario
+480227,Ganancia por negociación de divisas
+480229,Ganancia por medición inicial de títulos emitidos y colocados
+480231,Ganancia por medición inicial de préstamos por pagar
+480232,Rendimientos sobre recursos entregados en administración
+480233,Otros intereses de mora
+480236,Rendimiento efectivo dividendos y participaciones de inversiones de administración de liquidez a valor de mercado (valor razonable) con cambios en el patrimonio (otro resultado integral)
+480238,"Ajuste  de  partida  cubierta  que  hace  parte  de  una  relación  de
+cobertura de valor de mercado (valor razonable)"
+480239,Ganancia en la valoración de opciones compradas
+480241,Ganancia por la recuperación de cartera improductiva adquirida
+480242,Rendimiento de cuentas por cobrar al costo
+480243,Interés del plan de activos para beneficios a los empleados
+480247,Ganancia por baja en cuentas de títulos emitidos y colocados
+480248,Actualización financiera de derechos de reembolso relacionados con provisiones
+480250,Intereses de sentencias a favor de la entidad
+480251,Intereses de laudos arbitrales y conciliaciones extrajudiciales a favor de la entidad
+480253,"Recuperación  de  cuentas  por  cobrar  préstamos  por  cobrar  e
+inversiones dados de baja en periodos anteriores"
+480254,Ganancia por baja en cuentas de cuentas por cobrar
+480255,Ganancia por baja en cuentas de préstamos por cobrar
+480290,Otros ingresos financieros
+4806,AJUSTE POR DIFERENCIA EN CAMBIO
+480601,Efectivo y equivalentes al efectivo
+480602,Cuentas por cobrar
+480612,Adquisición de bienes y servicios nacionales
+480613,Adquisición de bienes y servicios del exterior
+480634,Operaciones de banca central e instituciones financieras
+480636,Inversiones
+480637,Financiamiento interno de corto plazo en emisión y colocación de títulos de deuda
+480638,Financiamiento interno de largo plazo en  emisión y colocación de títulos de deuda
+480639,Financiamiento externo de corto plazo en emisión y colocación de títulos de deuda
+480640,Financiamiento externo de largo plazo en emisión y colocación de títulos de deuda
+480642,Financiamiento interno de corto plazo en préstamos por pagar
+480643,Financiamiento interno de largo plazo en préstamos por pagar
+480644,Financiamiento externo de corto plazo en préstamos por pagar
+480645,Financiamiento externo de largo plazo en préstamos por pagar
+480646,Préstamos por cobrar
+480647,Cuentas por pagar
+480650,Recursos entregados en administración
+480651,Fiducia mercantil - Patrimonio autónomo
+480690,Otros ajustes por diferencia en cambio
+4808,INGRESOS DIVERSOS
+480801,Alimentación a empleados
+480803,Cuotas partes de pensiones
+480805,Ganancia por baja en cuentas de activos no financieros
+480806,Publicaciones
+480807,Margen en la comercialización de bienes y servicios
+480808,Honorarios
+480809,Excedentes financieros
+480810,Títulos prescritos
+480813,Comisiones
+480815,Fotocopias
+480817,Arrendamiento operativo
+480818,Contratos para la gestión de servicios públicos
+480820,Apoyo del fondo empresarial
+480823,Incentivos tributarios
+480824,Aportes pensionales
+480825,Sobrantes
+480827,Aprovechamientos
+480828,Indemnizaciones
+480829,Responsabilidades fiscales
+480832,Ganancia  por  baja  en  cuentas  de  inversiones  en  controladas asociadas o negocios conjuntos
+480833,Ganancia por transacciones de venta con arrendamiento posterior
+480834,Ganancia por absorción en condiciones favorables
+480835,Servicios financieros
+480836,Variaciones de pensiones por el costo del servicio pasado
+480837,Variaciones  de  beneficios  a  los  empleados  a  largo  plazo  y  de beneficios por terminación del vínculo laboral o contractual
+480838,Contratos de construcción
+480839,Compensación   o   indemnización   procedente   de   terceros   por elementos deteriorados
+480849,"Ganancias del plan de activos para beneficios a los empleados a largo
+plazo  y  para  beneficios  por  terminación  del  vínculo  laboral  o contractual"
+480851,Ganancia por derechos en fideicomiso
+480852,Amortización del pasivo diferido de la entidad concedente
+480853,Derechos de sustitución de activos deteriorados por daño físico
+480854,Derechos de reembolso
+480856,Ganancia por la liquidación final de beneficios a los empleados
+480857,Variaciones de otros beneficios posempleo por el costo del servicio pasado
+480859,Ganancia por medición inicial de inventarios y propiedades planta y equipo provenientes de semovientes y plantas
+480860,Sentencias a favor de la entidad
+480861,Laudos  arbitrales  y  conciliaciones  extrajudiciales  a  favor  de  la entidad
+480862,Costas procesales a favor de la entidad
+480863,Reintegros
+480864,Devolución  de  transferencias  no  condicionadas  reconocidas  en periodos anteriores
+480865,Devolución   de   subvenciones   no   condicionadas   reconocidas   en periodos anteriores
+480866,Recuperación de activos no financieros dados de baja en periodos anteriores
+480890,Otros ingresos diversos
+4811,"GANANCIAS    POR    LA    APLICACIÓN    DEL    MÉTODO    DE PARTICIPACIÓN    PATRIMONIAL    DE    INVERSIONES    EN
+CONTROLADAS"
+481101,Empresas privadas
+481102,Empresas del exterior
+481104,Sociedades de economía mixta
+481105,Empresas públicas societarias
+4812,"GANANCIAS    POR    LA    APLICACIÓN    DEL    MÉTODO    DE PARTICIPACIÓN    PATRIMONIAL    DE    INVERSIONES    EN
+ASOCIADAS"
+481201,Empresas privadas
+481202,Empresas del exterior
+481204,Sociedades de economía mixta
+481205,Empresas públicas societarias
+4813,GANANCIAS    POR    LA    APLICACIÓN    DEL    MÉTODO    DE PARTICIPACIÓN    PATRIMONIAL    DE    INVERSIONES    EN NEGOCIOS CONJUNTOS
+481301,Empresas privadas
+481302,Empresas del exterior
+481304,Sociedades de economía mixta
+481305,Empresas públicas societarias
+4819,GANANCIAS POR ACTUALIZACIÓN DE INVENTARIOS
+481901,Materias primas cotizadas
+481902,Productos agropecuarios y minerales
+4823,GANANCIAS POR ACTUALIZACIÓN DE ACTIVOS BIOLÓGICOS
+482301,Maduros para consumo
+482302,Por madurar para consumo
+482303,Maduros para producir frutos
+482304,Por madurar para producir frutos
+4825,IMPUESTO A LAS GANANCIAS DIFERIDO
+482501,Efectivo y equivalentes al efectivo
+482502,Inversiones e instrumentos derivados
+482503,Cuentas por cobrar
+482504,Préstamos por cobrar
+482505,Inventarios
+482506,Propiedades planta y equipo
+482507,Activos intangibles
+482508,Propiedades de inversión
+482509,Activos biológicos
+482510,Otros activos
+482511,Operaciones de instituciones financieras
+482512,Emisión y colocación de títulos de deuda
+482513,Préstamos por pagar
+482514,Cuentas por pagar
+482515,Beneficios a empleados
+482516,Operaciones con instrumentos derivados
+482517,Provisiones
+482518,Otros pasivos
+4830,REVERSIÓN DEL DETERIORO DEL VALOR
+483001,Inversiones
+483002,Cuentas por cobrar
+483004,Préstamos por cobrar
+483005,Inventarios
+483006,Propiedades planta y equipo
+483010,Propiedades de inversión
+483012,Activos intangibles
+483017,Bienes recibidos en forma de pago
+4831,REVERSIÓN DE PROVISIONES
+483101,Litigios y demandas
+483102,Garantías
+483105,Servicios y tecnologías en salud
+483190,Provisiones diversas
+5,GASTOS
+51,DE ADMINISTRACIÓN Y OPERACIÓN
+5101,SUELDOS Y SALARIOS
+510101,Sueldos
+510102,Jornales
+510103,Horas extras y festivos
+510105,Gastos de representación
+510108,Sueldo por comisiones al exterior
+510119,Bonificaciones
+510123,Auxilio de transporte
+510145,Salario integral
+510151,Estímulo a la eficiencia
+510159,Subsidio de vivienda
+510160,Subsidio de alimentación
+510163,Aportes a fondos mutuos de inversión
+5102,CONTRIBUCIONES IMPUTADAS
+510201,Incapacidades
+510202,Subsidio familiar
+510203,Indemnizaciones
+510204,Gastos médicos y drogas
+510215,Subsidio por dependiente
+510216,Licencias
+510218,Incentivos al ahorro
+510290,Otras contribuciones imputadas
+5103,CONTRIBUCIONES EFECTIVAS
+510301,Seguros de vida
+510302,Aportes a cajas de compensación familiar
+510303,Cotizaciones a seguridad social en salud
+510304,Aportes sindicales
+510305,Cotizaciones a riesgos laborales
+510306,"Cotizaciones  a  entidades  administradoras  del  régimen  de  prima
+media"
+510307,"Cotizaciones  a  entidades  administradoras  del  régimen  de  ahorro
+individual"
+510308,Medicina prepagada
+510390,Otras contribuciones efectivas
+5104,APORTES SOBRE LA NÓMINA
+510401,Aportes al ICBF
+510402,Aportes al SENA
+510403,Aportes a la ESAP
+510404,Aportes a escuelas industriales e institutos técnicos
+5107,PRESTACIONES SOCIALES
+510701,Vacaciones
+510702,Cesantías
+510703,Intereses a las cesantías
+510704,Prima de vacaciones
+510705,Prima de navidad
+510706,Prima de servicios
+510708,Cesantías retroactivas
+510790,Otras primas
+510795,Otras prestaciones sociales
+5108,GASTOS DE PERSONAL DIVERSOS
+510801,Remuneración por servicios técnicos
+510803,Capacitación bienestar social y estímulos
+510804,Dotación y suministro a trabajadores
+510805,Gastos deportivos y de recreación
+510806,Contratos de personal temporal
+510807,Gastos de viaje
+510808,Remuneración electoral
+510810,Viáticos
+510812,"Variaciones  de  beneficios  a  los  empleados  a  largo  plazo  y  de
+beneficios por terminación del vínculo laboral o contractual"
+510813,"Beneficios  por  préstamos  a  empleados  a  tasa  de  interés  cero  o
+inferior a la del mercado"
+510814,Variaciones de otros beneficios posempleo por el costo del servicio presente
+510890,Otros gastos de personal diversos
+5111,GENERALES
+511101,Moldes y troqueles
+511102,Material quirúrgico
+511103,Elementos de lencería y ropería
+511104,Loza y cristalería
+511105,Gastos de organización y puesta en marcha
+511106,Estudios y proyectos
+511109,Gastos de desarrollo
+511110,Gastos de asociación
+511112,Obras y mejoras en propiedad ajena
+511113,Vigilancia y seguridad
+511114,Materiales y suministros
+511115,Mantenimiento
+511116,Reparaciones
+511117,Servicios públicos
+511118,Arrendamiento operativo
+511119,Viáticos y gastos de viaje
+511120,Publicidad y propaganda
+511121,Impresos publicaciones suscripciones y afiliaciones
+511122,Fotocopias
+511123,Comunicaciones y transporte
+511125,Seguros generales
+511127,Promoción y divulgación
+511132,Diseños y estudios
+511133,Seguridad industrial
+511134,Asistencia técnica agropecuaria
+511139,Participaciones y compensaciones
+511140,Contratos de administración
+511141,Sostenimiento de semovientes y plantas
+511142,Gastos de operación aduanera
+511146,Combustibles y lubricantes
+511147,Servicios portuarios y aeroportuarios
+511149,Servicios de aseo cafetería restaurante y lavandería
+511150,Procesamiento de información
+511151,Gastos por control de calidad
+511152,Consulta centrales de riesgo
+511154,Organización de eventos
+511155,Elementos de aseo lavandería y cafetería
+511156,Bodegaje
+511157,Concursos y licitaciones
+511158,Videos
+511159,Licencias
+511161,Relaciones públicas
+511162,Equipo de seguridad industrial
+511163,Contratos de aprendizaje
+511164,Gastos legales
+511165,Intangibles
+511166,Costas procesales
+511167,Prima en contratos de estabilidad jurídica
+511173,Interventorías auditorías y evaluaciones
+511174,Asignación de bienes y servicios
+511178,Comisiones
+511179,Honorarios
+511180,Servicios
+511190,Otros gastos generales
+5120,IMPUESTOS CONTRIBUCIONES Y TASAS
+512001,Impuesto predial unificado
+512002,Cuota de fiscalización y auditaje
+512009,Impuesto de industria y comercio
+512010,Tasas
+512011,Impuesto sobre vehículos automotores
+512012,Impuesto de registro
+512013,Regalías y compensaciones monetarias
+512017,Intereses de mora
+512019,Registro y salvoconducto
+512023,Impuesto al patrimonio
+512024,Gravamen a los movimientos financieros
+512025,Impuesto de timbre
+512026,Contribuciones
+512027,Licencias
+512028,Impuesto sobre aduana y recargos
+512029,Impuestos contribuciones y tasas en el exterior
+512030,Impuesto nacional al consumo
+512032,Impuesto a la riqueza
+512033,Impuesto de normalización tributaria complementario al de renta y al de patrimonio
+512034,Sobretasa ambiental
+512035,Estampillas
+512036,Impuesto sobre el servicio de alumbrado público
+512037,Tasa Pro Deporte y Recreación
+512090,Otros impuestos contribuciones y tasas
+52,DE VENTAS
+5202,SUELDOS Y SALARIOS
+520201,Sueldos
+520202,Jornales
+520203,Horas extras y festivos
+520207,Sueldo por comisiones al exterior
+520218,Bonificaciones
+520220,Auxilio de transporte
+520226,Salario integral
+520230,Comisiones
+520232,Estímulo a la eficiencia
+520239,Subsidio de vivienda
+520240,Subsidio de alimentación
+520243,Aportes a fondos mutuos de inversión
+5203,CONTRIBUCIONES IMPUTADAS
+520301,Incapacidades
+520302,Subsidio familiar
+520303,Indemnizaciones
+520304,Gastos médicos y drogas
+520315,Subsidio por dependiente
+520316,Licencias
+520317,Incentivos al ahorro
+520390,Otras contribuciones imputadas
+5204,CONTRIBUCIONES EFECTIVAS
+520401,Seguros de vida
+520402,Aportes a cajas de compensación familiar
+520403,Cotizaciones a seguridad social en salud
+520404,Aportes sindicales
+520405,Cotizaciones a riesgos laborales
+520406,Cotizaciones  a  entidades  administradoras  del  régimen  de  prima media
+520407,"Cotizaciones  a  entidades  administradoras  del  régimen  de  ahorro
+individual"
+520408,Medicina prepagada
+520490,Otras contribuciones efectivas
+5207,APORTES SOBRE LA NÓMINA
+520701,Aportes al ICBF
+520702,Aportes al SENA
+520703,Aportes a la ESAP
+520704,Aportes a escuelas industriales e institutos técnicos
+5208,PRESTACIONES SOCIALES
+520801,Vacaciones
+520802,Cesantías
+520803,Intereses a las cesantías
+520804,Prima de vacaciones
+520805,Prima de navidad
+520806,Prima de servicios
+520807,Cesantías retroactivas
+520890,Otras primas
+520895,Otras prestaciones sociales
+5211,GENERALES
+521110,Obras y mejoras en propiedad ajena
+521111,Vigilancia y seguridad
+521113,Mantenimiento
+521114,Reparaciones
+521115,Servicios públicos
+521116,Arrendamiento operativo
+521117,Viáticos y gastos de viaje
+521118,Publicidad y propaganda
+521119,Impresos publicaciones suscripciones y afiliaciones
+521120,Fotocopias
+521121,Comunicaciones y transporte
+521123,Seguros generales
+521125,Promoción y divulgación
+521130,Diseños y estudios
+521144,Combustibles y lubricantes
+521147,Servicios de aseo cafetería restaurante y lavandería
+521153,Elementos de aseo lavandería y cafetería
+521154,Bodegaje
+521160,Relaciones públicas
+521162,Contratos de aprendizaje
+521163,Gastos legales
+521171,Comisiones
+521172,Honorarios
+521173,Servicios
+521190,Otros gastos generales
+5212,GASTOS DE PERSONAL DIVERSOS
+521201,Remuneración por servicios técnicos
+521203,Capacitación bienestar social y estímulos
+521204,Dotación y suministro a trabajadores
+521205,Gastos deportivos y de recreación
+521206,Contratos de personal temporal
+521207,Gastos de viaje
+521209,Gastos de representación
+521210,Viáticos
+521212,Variaciones  de  beneficios  a  los  empleados  a  largo  plazo  y  de beneficios por terminación del vínculo laboral o contractual
+521213,Beneficios  por  préstamos  a  empleados  a  tasa  de  interés  cero  o inferior a la del mercado
+521214,Variaciones de otros beneficios posempleo por el costo del servicio presente
+521290,Otros gastos de personal diversos
+5220,IMPUESTOS CONTRIBUCIONES Y TASAS
+522001,Impuesto predial unificado
+522009,Impuesto de industria y comercio
+522010,Tasas
+522011,Impuesto sobre vehículos automotores
+522012,Impuesto de registro
+522017,Intereses de mora
+522019,Registro y salvoconducto
+522024,Gravamen a los movimientos financieros
+522025,Impuesto de timbre
+522026,Contribuciones
+522028,Impuesto sobre aduana y recargos
+522029,Impuestos contribuciones y tasas en el exterior
+522034,Estampillas
+522035,Sobretasa ambiental
+522036,Impuesto sobre el servicio de alumbrado público
+522037,Tasa Pro Deporte y Recreación
+522090,Otros impuestos contribuciones y tasas
+53,DETERIORO     DEPRECIACIONES     AMORTIZACIONES     Y PROVISIONES
+5346,DETERIORO DE INVERSIONES
+534601,Inversiones de administración de liquidez a valor de mercado (valor razonable) con cambios en el patrimonio (otro resultado integral)
+534602,Inversiones de administración de liquidez a costo amortizado
+534603,Inversiones de administración de liquidez al costo
+534605,En  controladas   contabilizadas   por   el   método   de   participación patrimonial
+534607,En   asociadas   contabilizadas   por   el   método   de   participación patrimonial
+534609,En negocios conjuntos contabilizadas por el método de participación patrimonial
+5347,DETERIORO DE CUENTAS POR COBRAR
+534701,Venta de bienes
+534702,Prestación de servicios
+534703,Servicio de energía
+534704,Servicio de acueducto
+534705,Servicio de alcantarillado
+534706,Servicio de aseo
+534707,Servicio de gas combustible
+534708,Servicio de telecomunicaciones
+534709,Prestación de servicios de salud
+534710,Administración de la seguridad social en salud
+534714,Contribuciones tasas e ingresos no tributarios
+534719,Sentencias laudos arbitrales y conciliaciones extrajudiciales a favor de la entidad
+534790,Otras cuentas por cobrar
+5349,DETERIORO DE PRÉSTAMOS POR COBRAR
+534901,Préstamos concedidos
+5350,DETERIORO DE INVENTARIOS
+535001,Bienes producidos
+535002,Mercancías en existencia
+535003,Productos en proceso
+535004,Materias primas
+535005,Inventarios en tránsito
+535006,Inventarios en poder de terceros
+535007,Inventarios de prestadores de servicios
+535008,Materiales y suministros
+5351,DETERIORO DE PROPIEDADES PLANTA Y EQUIPO
+535101,Terrenos
+535102,Semovientes y plantas
+535103,Construcciones en curso
+535104,Maquinaria planta y equipo en montaje
+535105,Edificaciones
+535106,Plantas ductos y túneles
+535107,Redes líneas y cables
+535108,Maquinaria y equipo
+535109,Equipo médico y científico
+535110,Muebles enseres y equipo de oficina
+535111,Equipos de comunicación y computación
+535112,Equipo de transporte tracción y elevación
+535113,Equipos de comedor cocina despensa y hotelería
+535114,Plantas productoras
+535115,Repuestos
+535116,Maquinaria planta y equipo en tránsito
+535117,Bienes de arte y cultura
+535118,Propiedades planta y equipo en concesión
+535119,Bienes muebles en bodega
+535120,Propiedades planta y equipo en mantenimiento
+535121,Propiedades planta y equipo no explotados
+5355,DETERIORO DE PROPIEDADES DE INVERSIÓN
+535501,Terrenos
+535502,Edificaciones
+535503,Terrenos con uso indeterminado
+535504,Edificaciones con uso indeterminado
+5357,DETERIORO DE ACTIVOS INTANGIBLES
+535701,Plusvalía
+535702,Marcas
+535703,Patentes
+535704,Concesiones y franquicias
+535705,Derechos
+535706,Licencias
+535707,Softwares
+535709,Activos intangibles en fase de desarrollo
+535711,Activos intangibles en concesión
+535790,Otros activos intangibles
+5360,DEPRECIACIÓN DE PROPIEDADES PLANTA Y EQUIPO
+536001,Edificaciones
+536002,Plantas ductos y túneles
+536003,Redes líneas y cables
+536004,Maquinaria y equipo
+536005,Equipo médico y científico
+536006,Muebles enseres y equipo de oficina
+536007,Equipos de comunicación y computación
+536008,Equipos de transporte tracción y elevación
+536009,Equipos de comedor cocina despensa y hotelería
+536010,Semovientes y plantas
+536011,Plantas productoras
+536012,Bienes de arte y cultura
+536013,Bienes muebles en bodega
+536014,Propiedades planta y equipo en mantenimiento
+536015,Propiedades planta y equipo no explotados
+536016,Propiedades planta y equipo en concesión
+536017,Terrenos con vida útil finita
+536018,Repuestos
+5362,DEPRECIACIÓN DE PROPIEDADES DE INVERSIÓN
+536201,Edificaciones
+536202,Edificaciones con uso indeterminado
+5366,AMORTIZACIÓN DE ACTIVOS INTANGIBLES
+536601,Marcas
+536602,Patentes
+536603,Concesiones y franquicias
+536604,Derechos
+536605,Licencias
+536606,Softwares
+536609,Activos intangibles en concesión
+536690,Otros activos intangibles
+5368,PROVISIÓN LITIGIOS Y DEMANDAS
+536801,Civiles
+536802,Penales
+536803,Administrativas
+536804,Obligaciones fiscales
+536805,Laborales
+536890,Otros litigios y demandas
+5369,PROVISIÓN POR GARANTÍAS
+536901,Garantías contractuales
+536902,Garantías contractuales - Concesiones
+5372,SERVICIOS Y TECNOLOGÍAS EN SALUD
+537201,Reserva técnica por servicios y tecnologías en salud conocidos no liquidados financiados con la UPC
+537202,Reserva técnica por servicios y tecnologías en salud ocurridos no conocidos financiados con la UPC
+537203,Reserva   técnica   por   incapacidades   por   enfermedad   general conocidas no liquidadas
+537206,Reserva técnica por servicios y tecnologías en salud conocidos no liquidados financiados con el presupuesto máximo
+537207,Reserva técnica por servicios y tecnologías en salud ocurridos no conocidos financiados con el presupuesto máximo
+537208,Reserva técnica por incapacidades por enfermedad general ocurridas no conocidas
+537209,"Reserva técnica por servicios y tecnologías en salud conocidos no
+liquidados de los planes complementarios"
+537210,Reserva técnica por servicios y tecnologías en salud ocurridos no conocidos de los planes complementarios
+537211,Servicios y tecnologías en salud no financiados con la UPC ni con el presupuesto máximo
+537290,Otros servicios y tecnologías en salud
+5373,PROVISIONES DIVERSAS
+537302,Mecanismos alternativos de solución de conflictos
+537304,Obligaciones implícitas
+537305,Contratos onerosos
+537306,Reestructuraciones
+537307,Desmantelamientos
+537308,Obligaciones originadas por inversiones en entidades en liquidación
+537316,Obligaciones de reembolso relacionadas con demandas arbitrajes y conciliaciones extrajudiciales
+537390,Otras provisiones diversas
+5377,DETERIORO DE BIENES RECIBIDOS EN FORMA DE PAGO
+537701,Muebles
+537702,Inmuebles
+537705,Intangibles
+537706,Semovientes
+54,TRANSFERENCIAS Y SUBVENCIONES
+5423,OTRAS TRANSFERENCIAS
+542307,Bienes entregados sin contraprestación
+542390,Otras transferencias
+5424,SUBVENCIONES
+542405,Otras  subvenciones  por  recursos  transferidos  a  las  empresas públicas
+542407,Bienes entregados sin contraprestación
+542490,Otras   subvenciones   por   recursos   transferidos   a   entidades   de naturaleza privada
+56,DE ACTIVIDADES Y/O SERVICIOS ESPECIALIZADOS
+5613,ADMINISTRACIÓN DE LA SEGURIDAD SOCIAL EN SALUD
+561303,Promoción y prevención - Contributivo
+561304,Sistema de garantía y calidad - Contributivo
+561305,Reaseguro enfermedades de alto costo - Contributivo
+561309,Promoción y prevención - Subsidiado
+561310,Sistema de garantía y calidad - Subsidiado
+561311,Reaseguro enfermedades de alto costo - Subsidiado
+561315,Sistema de garantía y calidad - Complementario
+561316,Reaseguro enfermedades de alto costo - Complementario
+561318,Licencias de maternidad y paternidad
+561319,Ajuste siniestralidad cuenta de alto costo
+561325,Promoción y prevención  Complementario 
+561326,Compensación de maternidad por contribución solidaria
+561390,Otros gastos por la administración de la seguridad social en salud
+5618,JUEGOS DE SUERTE Y AZAR
+561802,Pago de premios
+561804,Comisiones a distribuidores y loteros
+561805,Bonificación por pago de premios
+561807,Impresión de billetes
+561808,Transporte
+561809,Publicidad
+561810,Reserva técnica para el pago de premios
+561811,Renta del monopolio de los juegos de suerte y azar
+561890,Otros gastos por juegos de suerte y azar
+58,OTROS GASTOS
+5802,COMISIONES
+580206,Adquisición de bienes y servicios
+580237,Comisiones sobre recursos entregados en administración
+580239,Derechos en fideicomiso
+580240,Comisiones servicios financieros
+580290,Otras comisiones
+5803,AJUSTE POR DIFERENCIA EN CAMBIO
+580301,Efectivo y equivalentes al efectivo
+580302,Cuentas por cobrar
+580303,Préstamos por cobrar
+580312,Adquisición de bienes y servicios nacionales
+580313,Adquisición de bienes y servicios del exterior
+580334,Operaciones de banca central e instituciones financieras
+580336,Inversiones
+580337,Financiamiento interno de corto plazo en emisión y colocación de títulos de deuda
+580338,"Financiamiento interno de largo plazo en  emisión y colocación de
+títulos de deuda"
+580339,Financiamiento externo de corto plazo en emisión y colocación de títulos de deuda
+580340,Financiamiento externo de largo plazo en emisión y colocación de títulos de deuda
+580342,Financiamiento interno de corto plazo en préstamos por pagar
+580343,Financiamiento interno de largo plazo en préstamos por pagar
+580344,Financiamiento externo de corto plazo en préstamos por pagar
+580345,Financiamiento externo de largo plazo en préstamos por pagar
+580346,Cuentas por pagar
+580349,Recursos entregados en administración
+580350,Fiducia mercantil - Patrimonio autónomo
+580390,Otros ajustes por diferencia en cambio
+5804,FINANCIEROS
+580401,Actualización financiera de provisiones
+580402,Interés del pasivo por beneficios a los empleados
+580403,Sostenimiento en bolsa y registro
+580405,Administración y emisión de títulos valores
+580406,Seguros operaciones financieras
+580407,Descuento en venta de cartera
+580409,Pérdida por compraventa de divisas
+580410,"Pérdida  por  medición  inicial  de  inversiones  de  administración  de liquidez  a  valor  de  mercado  (valor  razonable)  con  cambios  en  el
+resultado"
+580411,Pérdida por valoración de inversiones de administración de liquidez a valor de mercado (valor razonable) con cambios en el resultado
+580412,"Pérdida  por  baja  en  cuentas  de  inversiones  de  administración  de
+liquidez  a  valor  de  mercado  (valor  razonable)  con  cambios  en  el resultado"
+580414,"Pérdida  por  baja  en  cuentas  de  inversiones  de  administración  de
+liquidez  a  valor  de  mercado  (valor  razonable)  con  cambios  en  el patrimonio (otro resultado integral)"
+580415,Pérdida  por  medición  inicial  de  inversiones  de  administración  de liquidez a costo amortizado
+580416,Pérdida  por  baja  en  cuentas  de  inversiones  de  administración  de liquidez a costo amortizado
+580417,Pérdida  por  baja  en  cuentas  de  inversiones  de  administración  de liquidez al costo
+580418,Pérdida  por  valoración  de  instrumentos  derivados  con  fines  de especulación
+580419,Pérdida  por  valoración  de  instrumentos  derivados  con  fines  de cobertura de valor de mercado (valor razonable)
+580420,Pérdida  por  valoración  de  instrumentos  derivados  con  fines  de cobertura de flujos de efectivo
+580421,"Pérdida  por  valoración  de  instrumentos  derivados  con  fines  de
+cobertura de una inversión neta en un negocio el extranjero"
+580423,Pérdida por baja en cuentas de cuentas por cobrar
+580426,Pérdida por baja en cuentas de préstamos por cobrar
+580427,Pérdida por medición inicial de títulos emitidos y colocados
+580428,Costo  efectivo  de  títulos  emitidos  y  colocados  -  Financiamiento interno de corto plazo
+580429,Costo  efectivo  de  títulos  emitidos  y  colocados  -  Financiamiento interno de largo plazo
+580430,Costo  efectivo  de  títulos  emitidos  y  colocados  -  Financiamiento externo de corto plazo
+580431,Costo  efectivo  de  títulos  emitidos  y  colocados  -  Financiamiento externo de largo plazo
+580434,Costo efectivo de préstamos por pagar - Financiamiento interno de corto plazo
+580435,Costo efectivo de préstamos por pagar - Financiamiento interno de largo plazo
+580436,Costo efectivo de préstamos por pagar - Financiamiento externo de corto plazo
+580437,"Costo efectivo de préstamos por pagar - Financiamiento externo de
+largo plazo"
+580439,Otros intereses de mora
+580440,Intereses sobre depósitos y exigibilidades
+580442,Intereses crédito de redescuento
+580444,Ajuste  de  partida  cubierta  que  hace  parte  de  una  relación  de cobertura de valor de mercado (valor razonable)
+580445,Pérdida en la valoración de opciones vendidas
+580446,Pérdida por la recuperación de cartera improductiva adquirida
+580447,Intereses de sentencias
+580452,Aportes al Fondo de Contingencias de las Entidades Estatales por garantías financieras de la Nación
+580453,Intereses de laudos arbitrales y conciliaciones extrajudiciales
+580454,Intereses de otros créditos judiciales
+580470,Otros intereses de cuentas por pagar
+580490,Otros gastos financieros
+5811,PÉRDIDAS    POR    LA    APLICACIÓN    DEL    MÉTODO    DE PARTICIPACIÓN    PATRIMONIAL    DE    INVERSIONES    EN CONTROLADAS
+581101,Empresas privadas
+581102,Empresas del exterior
+581104,Sociedades de economía mixta
+581105,Empresas públicas societarias
+5812,"PÉRDIDAS    POR    LA    APLICACIÓN    DEL    MÉTODO    DE PARTICIPACIÓN    PATRIMONIAL    DE    INVERSIONES    EN
+ASOCIADAS"
+581201,Empresas privadas
+581202,Empresas del exterior
+581204,Sociedades de economía mixta
+581205,Empresas públicas societarias
+5813,"PÉRDIDAS    POR    LA    APLICACIÓN    DEL    MÉTODO    DE
+PARTICIPACIÓN    PATRIMONIAL    DE    INVERSIONES    EN NEGOCIOS CONJUNTOS"
+581301,Empresas privadas
+581302,Empresas del exterior
+581304,Sociedades de economía mixta
+581305,Empresas públicas societarias
+5816,PÉRDIDAS POR ACTUALIZACIÓN DE INVENTARIOS
+581601,Materias primas cotizadas
+581602,Productos agropecuarios y minerales
+5820,PÉRDIDAS POR ACTUALIZACIÓN DE ACTIVOS BIOLÓGICOS
+582001,Maduros para consumo
+582002,Por madurar para consumo
+582003,Maduros para producir frutos
+582004,Por madurar para producir frutos
+5821,IMPUESTO A LAS GANANCIAS CORRIENTE
+582101,Impuesto sobre la renta y complementarios
+582104,Sobretasa al impuesto sobre la renta y complementarios
+5822,IMPUESTO A LAS GANANCIAS DIFERIDO
+582201,Efectivo y equivalentes al efectivo
+582202,Inversiones e instrumentos derivados
+582203,Cuentas por cobrar
+582204,Préstamos por cobrar
+582205,Inventarios
+582206,Propiedades planta y equipo
+582207,Activos intangibles
+582208,Propiedades de inversión
+582209,Activos biológicos
+582210,Otros activos
+582211,Operaciones de instituciones financieras
+582212,Emisión y colocación de títulos de deuda
+582213,Préstamos por pagar
+582214,Cuentas por pagar
+582215,Beneficios a empleados
+582216,Operaciones con instrumentos derivados
+582217,Provisiones
+582218,Otros pasivos
+5890,GASTOS DIVERSOS
+589003,Impuestos asumidos
+589004,Incentivos tributarios
+589012,Sentencias
+589013,Laudos arbitrales y conciliaciones extrajudiciales
+589015,Margen en la comercialización de bienes y servicios
+589017,Pérdidas en siniestros
+589018,Pérdida en escisiones
+589019,Pérdida por baja en cuentas de activos no financieros
+589020,Pérdida por baja en cuentas de inversiones en controladas asociadas o negocios conjuntos
+589021,Desembolso intangibles durante la fase de investigación
+589022,Desembolsos del proceso de transformación de los activos biológicos
+589024,Pérdida por transacciones de venta con arrendamiento posterior
+589025,Multas y sanciones
+589026,Servicios financieros
+589027,Indemnizaciones
+589034,"Pérdidas del plan de activos para beneficios a los empleados a largo
+plazo  y  para  beneficios  por  terminación  del  vínculo  laboral  o contractual"
+589035,Pérdida por derechos en fideicomiso
+589036,Garantías contractuales - concesiones
+589037,Pérdida en la actualización de los derechos de reembolso
+589040,Pérdida por la liquidación final de beneficios a los empleados
+589041,Precios públicos por bienes o servicios
+589042,Variaciones de pensiones por el costo del servicio pasado
+589043,Variaciones de otros beneficios posempleo por el costo del servicio pasado
+589045,Devolución   de   subvenciones   no   condicionadas   reconocidas   en periodos anteriores
+589090,Otros gastos diversos
+5893,DEVOLUCIONES Y DESCUENTOS INGRESOS FISCALES
+589301,Contribuciones tasas e ingresos no tributarios
+5894,DEVOLUCIONES  REBAJAS  Y  DESCUENTOS  EN  VENTA  DE BIENES
+589401,Bienes comercializados
+589405,Bienes producidos
+5895,DEVOLUCIONES  REBAJAS  Y  DESCUENTOS  EN  VENTA  DE SERVICIOS
+589502,Servicio de energía
+589503,Servicio de gas combustible
+589504,Servicios de transporte
+589505,Servicio de telecomunicaciones
+589506,Juegos de suerte y azar
+589507,Servicios hoteleros y de promoción turística
+589509,Servicios de salud
+589511,Servicio de acueducto
+589512,Servicio de alcantarillado
+589513,Servicio de aseo
+589514,Servicios informáticos
+589515,Servicios de comunicaciones
+589516,Otros servicios
+589517,Servicios de gestión catastral
+5897,COSTOS Y GASTOS POR DISTRIBUIR
+589701,Bienes producidos
+589723,Servicios
+59,CIERRE DE INGRESOS GASTOS Y COSTOS
+5905,CIERRE DE INGRESOS GASTOS Y COSTOS
+590501,Cierre de ingresos gastos y costos
+6,COSTOS DE VENTAS
+62,COSTO DE VENTAS DE BIENES
+6205,BIENES PRODUCIDOS
+620507,Impresos y publicaciones
+620511,Productos químicos
+620513,Medicamentos
+620514,Medicamentos de uso veterinario
+620515,Productos artesanales
+620516,Productos metalúrgicos y de microfundición
+620517,Productos bélicos y explosivos
+620518,Productos de madera
+620519,Licores bebidas y alcoholes
+620520,Productos alimenticios
+620521,Construcciones
+620528,Equipos
+620529,Productos agropecuarios de silvicultura avicultura y pesca
+620590,Otros bienes producidos
+6210,BIENES COMERCIALIZADOS
+621001,Terrenos
+621002,Construcciones
+621003,Impresos y publicaciones
+621008,Productos químicos
+621010,Semovientes
+621011,Lubricantes
+621012,Aditivos
+621013,Licores bebidas y alcoholes
+621015,Productos artesanales
+621016,Productos bélicos y explosivos
+621017,Material reactivo
+621023,Medicamentos
+621024,Materiales médico - quirúrgicos
+621025,Víveres y rancho
+621028,Equipos de comunicación y computación
+621029,Aparatos telefónicos e identificadores de llamadas
+621030,Medidores de agua luz y gas
+621031,Elementos de campaña
+621033,Repuestos equipos férreos y otros
+621034,Equipo de transporte
+621035,Muebles y enseres
+621037,Material didáctico
+621039,Maquinaria y elementos de ferretería
+621040,Productos agropecuarios de silvicultura avicultura y pesca
+621090,Otros bienes comercializados
+63,COSTO DE VENTAS DE SERVICIOS
+6310,SERVICIOS DE SALUD
+631001,Urgencias - Consulta y procedimientos
+631002,Urgencias - Observación
+631015,Servicios ambulatorios - Consulta externa y procedimientos
+631016,Servicios ambulatorios - Consulta especializada
+631017,Servicios ambulatorios - Actividades de salud oral
+631018,Servicios ambulatorios - Actividades de promoción y prevención
+631019,Servicios ambulatorios - Otras actividades extramurales
+631025,Hospitalización - Estancia general
+631026,Hospitalización - Cuidados intensivos
+631027,Hospitalización - Cuidados intermedios
+631028,Hospitalización - Recién nacidos
+631029,Hospitalización - Salud mental
+631030,Hospitalización - Quemados
+631031,Hospitalización - Otros cuidados especiales
+631035,Quirófanos y salas de parto - Quirófanos
+631036,Quirófanos y salas de parto - Salas de parto
+631040,Apoyo diagnóstico - Laboratorio clínico
+631041,Apoyo diagnóstico - Imagenología
+631042,Apoyo diagnóstico - Anatomía patológica
+631043,Apoyo diagnóstico - Otras unidades de apoyo diagnóstico
+631050,Apoyo terapéutico - Rehabilitación y terapias
+631051,Apoyo terapéutico - Banco de componentes anatómicos
+631052,Apoyo terapéutico - Banco de sangre
+631053,Apoyo terapéutico - Unidad renal
+631054,Apoyo terapéutico - Unidad de hemodinamia
+631055,Apoyo terapéutico - Terapias oncológicas
+631056,Apoyo terapéutico - Farmacia e insumos hospitalarios
+631057,Apoyo terapéutico - Otras unidades de apoyo terapéutico
+631060,Servicios conexos a la salud - Medio ambiente
+631061,Servicios conexos a la salud - Ancianatos y albergues
+631062,Servicios conexos a la salud - Centros y puestos de salud
+631063,Servicios conexos a la salud - Servicios docentes
+631064,Servicios conexos a la salud - Investigación científica
+631065,Servicios conexos a la salud - Medicina legal
+631066,Servicios conexos a la salud - Servicios de ambulancias
+631067,Servicios conexos a la salud - Otros servicios
+6345,SERVICIOS DE TRANSPORTE
+634501,Servicio de transporte aéreo
+634502,Servicio de transporte terrestre
+634503,Servicios aeronáuticos
+634505,Servicio de terminal de transporte terrestre
+634590,Otros servicios de transporte
+6350,SERVICIOS HOTELEROS Y DE PROMOCIÓN TURÍSTICA
+635001,Alojamiento
+635002,Suministro de bebidas y alimentos
+635090,Otros servicios de hotelería y de promoción turística
+6360,SERVICIOS PÚBLICOS
+636002,Acueducto
+636003,Alcantarillado
+636004,Aseo
+636005,Energía
+636006,Gas combustible
+636007,Telecomunicaciones
+636090,Otros servicios públicos
+6390,OTROS SERVICIOS
+639002,Servicios informáticos
+639004,Servicios de apoyo industrial
+639006,Servicios de comunicaciones
+639007,Servicios de investigación científica y tecnológica
+639008,Servicio de matadero
+639010,Servicios de lavandería
+639012,Consultorías
+639013,Servicios de diagnóstico técnico mecánico
+639014,Servicios de mantenimiento y reparación
+639015,Servicios de gestión catastral
+639090,Otros servicios
+7,COSTOS DE TRANSFORMACIÓN
+71,BIENES
+7116,IMPRESOS Y PUBLICACIONES
+711601,Materia prima
+711602,Materiales
+711603,Generales
+711604,Sueldos y salarios
+711605,Contribuciones imputadas
+711606,Contribuciones efectivas
+711607,Aportes sobre la nómina
+711608,Depreciación y amortización
+711609,Impuestos
+711610,Prestaciones sociales
+711611,Gastos de personal diversos
+711695,Traslado de costos (Cr)
+7120,PRODUCTOS QUÍMICOS
+712001,Materia prima
+712002,Materiales
+712003,Generales
+712004,Sueldos y salarios
+712005,Contribuciones imputadas
+712006,Contribuciones efectivas
+712007,Aportes sobre la nómina
+712008,Depreciación y amortización
+712009,Impuestos
+712010,Prestaciones sociales
+712011,Gastos de personal diversos
+712095,Traslado de costos (Cr)
+7122,MEDICAMENTOS
+712201,Materia prima
+712202,Materiales
+712203,Generales
+712204,Sueldos y salarios
+712205,Contribuciones imputadas
+712206,Contribuciones efectivas
+712207,Aportes sobre la nómina
+712208,Depreciación y amortización
+712209,Impuestos
+712210,Prestaciones sociales
+712211,Gastos de personal diversos
+712295,Traslado de costos (Cr)
+7123,MEDICAMENTOS DE USO VETERINARIO
+712301,Materia prima
+712302,Materiales
+712303,Generales
+712304,Sueldos y salarios
+712305,Contribuciones imputadas
+712306,Contribuciones efectivas
+712307,Aportes sobre la nómina
+712308,Depreciación y amortización
+712309,Impuestos
+712310,Prestaciones sociales
+712311,Gastos de personal diversos
+712395,Traslado de costos (Cr)
+7124,PRODUCTOS ARTESANALES
+712401,Materia prima
+712402,Materiales
+712403,Generales
+712404,Sueldos y salarios
+712405,Contribuciones imputadas
+712406,Contribuciones efectivas
+712407,Aportes sobre la nómina
+712408,Depreciación y amortización
+712409,Impuestos
+712410,Prestaciones sociales
+712411,Gastos de personal diversos
+712495,Traslado de costos (Cr)
+7125,PRODUCTOS METALÚRGICOS Y DE MICROFUNDICIÓN
+712501,Materia prima
+712502,Materiales
+712503,Generales
+712504,Sueldos y salarios
+712505,Contribuciones imputadas
+712506,Contribuciones efectivas
+712507,Aportes sobre la nómina
+712508,Depreciación y amortización
+712509,Impuestos
+712510,Prestaciones sociales
+712511,Gastos de personal diversos
+712595,Traslado de costos (Cr)
+7126,PRODUCTOS BÉLICOS Y EXPLOSIVOS
+712601,Materia prima
+712602,Materiales
+712603,Generales
+712604,Sueldos y salarios
+712605,Contribuciones imputadas
+712606,Contribuciones efectivas
+712607,Aportes sobre la nómina
+712608,Depreciación y amortización
+712609,Impuestos
+712610,Prestaciones sociales
+712611,Gastos de personal diversos
+712695,Traslado de costos (Cr)
+7127,PRODUCTOS DE MADERA
+712701,Materia prima
+712702,Materiales
+712703,Generales
+712704,Sueldos y salarios
+712705,Contribuciones imputadas
+712706,Contribuciones efectivas
+712707,Aportes sobre la nómina
+712708,Depreciación y amortización
+712709,Impuestos
+712710,Prestaciones sociales
+712711,Gastos de personal diversos
+712795,Traslado de costos (Cr)
+7128,LICORES BEBIDAS Y ALCOHOLES
+712801,Materia prima
+712802,Materiales
+712803,Generales
+712804,Sueldos y salarios
+712805,Contribuciones imputadas
+712806,Contribuciones efectivas
+712807,Aportes sobre la nómina
+712808,Depreciación y amortización
+712809,Impuestos
+712810,Prestaciones sociales
+712811,Gastos de personal diversos
+712895,Traslado de costos (Cr)
+7129,PRODUCTOS ALIMENTICIOS
+712901,Materia prima
+712902,Materiales
+712903,Generales
+712904,Sueldos y salarios
+712905,Contribuciones imputadas
+712906,Contribuciones efectivas
+712907,Aportes sobre la nómina
+712908,Depreciación y amortización
+712909,Impuestos
+712910,Prestaciones sociales
+712911,Gastos de personal diversos
+712995,Traslado de costos (Cr)
+7130,CONSTRUCCIONES
+713001,Materia prima
+713002,Materiales
+713003,Generales
+713004,Sueldos y salarios
+713005,Contribuciones imputadas
+713006,Contribuciones efectivas
+713007,Aportes sobre la nómina
+713008,Depreciación y amortización
+713009,Impuestos
+713010,Prestaciones sociales
+713011,Gastos de personal diversos
+713095,Traslado de costos (Cr)
+7136,EQUIPOS
+713601,Materia prima
+713602,Materiales
+713603,Generales
+713604,Sueldos y salarios
+713605,Contribuciones imputadas
+713606,Contribuciones efectivas
+713607,Aportes sobre la nómina
+713608,Depreciación y amortización
+713609,Impuestos
+713610,Prestaciones sociales
+713611,Gastos de personal diversos
+713695,Traslado de costos (Cr)
+7190,OTROS BIENES PRODUCIDOS
+719001,Materia prima
+719002,Materiales
+719003,Generales
+719004,Sueldos y salarios
+719005,Contribuciones imputadas
+719006,Contribuciones efectivas
+719007,Aportes sobre la nómina
+719008,Depreciación y amortización
+719009,Impuestos
+719010,Prestaciones sociales
+719011,Gastos de personal diversos
+719095,Traslado de costos (Cr)
+73,SERVICIOS DE SALUD
+7301,URGENCIAS - CONSULTA Y PROCEDIMIENTOS
+730101,Materiales
+730102,Generales
+730103,Sueldos y salarios
+730104,Contribuciones imputadas
+730105,Contribuciones efectivas
+730106,Aportes sobre la nómina
+730107,Depreciación y amortización
+730108,Impuestos
+730109,Prestaciones sociales
+730110,Gastos de personal diversos
+730195,Traslado de costos (Cr)
+7302,URGENCIAS - OBSERVACIÓN
+730201,Materiales
+730202,Generales
+730203,Sueldos y salarios
+730204,Contribuciones imputadas
+730205,Contribuciones efectivas
+730206,Aportes sobre la nómina
+730207,Depreciación y amortización
+730208,Impuestos
+730209,Prestaciones sociales
+730210,Gastos de personal diversos
+730295,Traslado de costos (Cr)
+7310,SERVICIOS    AMBULATORIOS    -    CONSULTA    EXTERNA    Y PROCEDIMIENTOS
+731001,Materiales
+731002,Generales
+731003,Sueldos y salarios
+731004,Contribuciones imputadas
+731005,Contribuciones efectivas
+731006,Aportes sobre la nómina
+731007,Depreciación y amortización
+731008,Impuestos
+731009,Prestaciones sociales
+731010,Gastos de personal diversos
+731095,Traslado de costos (Cr)
+7311,SERVICIOS AMBULATORIOS - CONSULTA ESPECIALIZADA
+731101,Materiales
+731102,Generales
+731103,Sueldos y salarios
+731104,Contribuciones imputadas
+731105,Contribuciones efectivas
+731106,Aportes sobre la nómina
+731107,Depreciación y amortización
+731108,Impuestos
+731109,Prestaciones sociales
+731110,Gastos de personal diversos
+731195,Traslado de costos (Cr)
+7312,SERVICIOS AMBULATORIOS - SALUD ORAL
+731201,Materiales
+731202,Generales
+731203,Sueldos y salarios
+731204,Contribuciones imputadas
+731205,Contribuciones efectivas
+731206,Aportes sobre la nómina
+731207,Depreciación y amortización
+731208,Impuestos
+731209,Prestaciones sociales
+731210,Gastos de personal diversos
+731295,Traslado de costos (Cr)
+7313,SERVICIOS AMBULATORIOS - PROMOCIÓN Y PREVENCIÓN
+731301,Materiales
+731302,Generales
+731303,Sueldos y salarios
+731304,Contribuciones imputadas
+731305,Contribuciones efectivas
+731306,Aportes sobre la nómina
+731307,Depreciación y amortización
+731308,Impuestos
+731309,Prestaciones sociales
+731310,Gastos de personal diversos
+731395,Traslado de costos (Cr)
+7314,SERVICIOS     AMBULATORIOS     -     OTRAS     ACTIVIDADES EXTRAMURALES
+731401,Materiales
+731402,Generales
+731403,Sueldos y salarios
+731404,Contribuciones imputadas
+731405,Contribuciones efectivas
+731406,Aportes sobre la nómina
+731407,Depreciación y amortización
+731408,Impuestos
+731409,Prestaciones sociales
+731410,Gastos de personal diversos
+731495,Traslado de costos (Cr)
+7320,HOSPITALIZACIÓN - ESTANCIA GENERAL
+732001,Materiales
+732002,Generales
+732003,Sueldos y salarios
+732004,Contribuciones imputadas
+732005,Contribuciones efectivas
+732006,Aportes sobre la nómina
+732007,Depreciación y amortización
+732008,Impuestos
+732009,Prestaciones sociales
+732010,Gastos de personal diversos
+732095,Traslado de costos (Cr)
+7321,HOSPITALIZACIÓN - CUIDADOS INTENSIVOS
+732101,Materiales
+732102,Generales
+732103,Sueldos y salarios
+732104,Contribuciones imputadas
+732105,Contribuciones efectivas
+732106,Aportes sobre la nómina
+732107,Depreciación y amortización
+732108,Impuestos
+732109,Prestaciones sociales
+732110,Gastos de personal diversos
+732195,Traslado de costos (Cr)
+7322,HOSPITALIZACIÓN - CUIDADOS INTERMEDIOS
+732201,Materiales
+732202,Generales
+732203,Sueldos y salarios
+732204,Contribuciones imputadas
+732205,Contribuciones efectivas
+732206,Aportes sobre la nómina
+732207,Depreciación y amortización
+732208,Impuestos
+732209,Prestaciones sociales
+732210,Gastos de personal diversos
+732295,Traslado de costos (Cr)
+7323,HOSPITALIZACIÓN - RECIÉN NACIDOS
+732301,Materiales
+732302,Generales
+732303,Sueldos y salarios
+732304,Contribuciones imputadas
+732305,Contribuciones efectivas
+732306,Aportes sobre la nómina
+732307,Depreciación y amortización
+732308,Impuestos
+732309,Prestaciones sociales
+732310,Gastos de personal diversos
+732395,Traslado de costos (Cr)
+7324,HOSPITALIZACIÓN - SALUD MENTAL
+732401,Materiales
+732402,Generales
+732403,Sueldos y salarios
+732404,Contribuciones imputadas
+732405,Contribuciones efectivas
+732406,Aportes sobre la nómina
+732407,Depreciación y amortización
+732408,Impuestos
+732409,Prestaciones sociales
+732410,Gastos de personal diversos
+732495,Traslado de costos (Cr)
+7325,HOSPITALIZACIÓN - QUEMADOS
+732501,Materiales
+732502,Generales
+732503,Sueldos y salarios
+732504,Contribuciones imputadas
+732505,Contribuciones efectivas
+732506,Aportes sobre la nómina
+732507,Depreciación y amortización
+732508,Impuestos
+732509,Prestaciones sociales
+732510,Gastos de personal diversos
+732595,Traslado de costos (Cr)
+7326,HOSPITALIZACIÓN - OTROS CUIDADOS ESPECIALES
+732601,Materiales
+732602,Generales
+732603,Sueldos y salarios
+732604,Contribuciones imputadas
+732605,Contribuciones efectivas
+732606,Aportes sobre la nómina
+732607,Depreciación y amortización
+732608,Impuestos
+732609,Prestaciones sociales
+732610,Gastos de personal diversos
+732695,Traslado de costos (Cr)
+7330,QUIRÓFANOS Y SALAS DE PARTO - QUIRÓFANOS
+733001,Materiales
+733002,Generales
+733003,Sueldos y salarios
+733004,Contribuciones imputadas
+733005,Contribuciones efectivas
+733006,Aportes sobre la nómina
+733007,Depreciación y amortización
+733008,Impuestos
+733009,Prestaciones sociales
+733010,Gastos de personal diversos
+733095,Traslado de costos (Cr)
+7331,QUIRÓFANOS Y SALAS DE PARTO - SALAS DE PARTO
+733101,Materiales
+733102,Generales
+733103,Sueldos y salarios
+733104,Contribuciones imputadas
+733105,Contribuciones efectivas
+733106,Aportes sobre la nómina
+733107,Depreciación y amortización
+733108,Impuestos
+733109,Prestaciones sociales
+733110,Gastos de personal diversos
+733195,Traslado de costos (Cr)
+7340,APOYO DIAGNÓSTICO - LABORATORIO CLÍNICO
+734001,Materiales
+734002,Generales
+734003,Sueldos y salarios
+734004,Contribuciones imputadas
+734005,Contribuciones efectivas
+734006,Aportes sobre la nómina
+734007,Depreciación y amortización
+734008,Impuestos
+734009,Prestaciones sociales
+734010,Gastos de personal diversos
+734095,Traslado de costos (Cr)
+7341,APOYO DIAGNÓSTICO - IMAGENOLOGÍA
+734101,Materiales
+734102,Generales
+734103,Sueldos y salarios
+734104,Contribuciones imputadas
+734105,Contribuciones efectivas
+734106,Aportes sobre la nómina
+734107,Depreciación y amortización
+734108,Impuestos
+734109,Prestaciones sociales
+734110,Gastos de personal diversos
+734195,Traslado de costos (Cr)
+7342,APOYO DIAGNÓSTICO - ANATOMÍA PATOLÓGICA
+734201,Materiales
+734202,Generales
+734203,Sueldos y salarios
+734204,Contribuciones imputadas
+734205,Contribuciones efectivas
+734206,Aportes sobre la nómina
+734207,Depreciación y amortización
+734208,Impuestos
+734209,Prestaciones sociales
+734210,Gastos de personal diversos
+734295,Traslado de costos (Cr)
+7343,APOYO   DIAGNÓSTICO   -   OTRAS   UNIDADES   DE   APOYO DIAGNÓSTICO
+734301,Materiales
+734302,Generales
+734303,Sueldos y salarios
+734304,Contribuciones imputadas
+734305,Contribuciones efectivas
+734306,Aportes sobre la nómina
+734307,Depreciación y amortización
+734308,Impuestos
+734309,Prestaciones sociales
+734310,Gastos de personal diversos
+734395,Traslado de costos (Cr)
+7349,APOYO TERAPÉUTICO - REHABILITACIÓN Y TERAPIAS
+734901,Materiales
+734902,Generales
+734903,Sueldos y salarios
+734904,Contribuciones imputadas
+734905,Contribuciones efectivas
+734906,Aportes sobre la nómina
+734907,Depreciación y amortización
+734908,Impuestos
+734909,Prestaciones sociales
+734910,Gastos de personal diversos
+734995,Traslado de costos (Cr)
+7350,APOYO     TERAPÉUTICO     -     BANCO     DE     COMPONENTES ANATÓMICOS
+735001,Materiales
+735002,Generales
+735003,Sueldos y salarios
+735004,Contribuciones imputadas
+735005,Contribuciones efectivas
+735006,Aportes sobre la nómina
+735007,Depreciación y amortización
+735008,Impuestos
+735009,Prestaciones sociales
+735010,Gastos de personal diversos
+735095,Traslado de costos (Cr)
+7351,APOYO TERAPÉUTICO - BANCO DE SANGRE
+735101,Materiales
+735102,Generales
+735103,Sueldos y salarios
+735104,Contribuciones imputadas
+735105,Contribuciones efectivas
+735106,Aportes sobre la nómina
+735107,Depreciación y amortización
+735108,Impuestos
+735109,Prestaciones sociales
+735110,Gastos de personal diversos
+735195,Traslado de costos (Cr)
+7352,APOYO TERAPÉUTICO - UNIDAD RENAL
+735201,Materiales
+735202,Generales
+735203,Sueldos y salarios
+735204,Contribuciones imputadas
+735205,Contribuciones efectivas
+735206,Aportes sobre la nómina
+735207,Depreciación y amortización
+735208,Impuestos
+735209,Prestaciones sociales
+735210,Gastos de personal diversos
+735295,Traslado de costos (Cr)
+7353,APOYO TERAPÉUTICO - UNIDAD DE HEMODINAMIA
+735301,Materiales
+735302,Generales
+735303,Sueldos y salarios
+735304,Contribuciones imputadas
+735305,Contribuciones efectivas
+735306,Aportes sobre la nómina
+735307,Depreciación y amortización
+735308,Impuestos
+735309,Prestaciones sociales
+735310,Gastos de personal diversos
+735395,Traslado de costos (Cr)
+7354,APOYO TERAPÉUTICO - TERAPIAS ONCOLÓGICAS
+735401,Materiales
+735402,Generales
+735403,Sueldos y salarios
+735404,Contribuciones imputadas
+735405,Contribuciones efectivas
+735406,Aportes sobre la nómina
+735407,Depreciación y amortización
+735408,Impuestos
+735409,Prestaciones sociales
+735410,Gastos de personal diversos
+735495,Traslado de costos (Cr)
+7355,APOYO      TERAPÉUTICO      -      FARMACIA      E      INSUMOS HOSPITALARIOS
+735501,Materiales
+735502,Generales
+735503,Sueldos y salarios
+735504,Contribuciones imputadas
+735505,Contribuciones efectivas
+735506,Aportes sobre la nómina
+735507,Depreciación y amortización
+735508,Impuestos
+735509,Prestaciones sociales
+735510,Gastos de personal diversos
+735595,Traslado de costos (Cr)
+7356,APOYO   TERAPÉUTICO   -   OTRAS   UNIDADES   DE   APOYO TERAPÉUTICO
+735601,Materiales
+735602,Generales
+735603,Sueldos y salarios
+735604,Contribuciones imputadas
+735605,Contribuciones efectivas
+735606,Aportes sobre la nómina
+735607,Depreciación y amortización
+735608,Impuestos
+735609,Prestaciones sociales
+735610,Gastos de personal diversos
+735695,Traslado de costos (Cr)
+7380,SERVICIOS CONEXOS A LA SALUD - MEDIO AMBIENTE
+738001,Materiales
+738002,Generales
+738003,Sueldos y salarios
+738004,Contribuciones imputadas
+738005,Contribuciones efectivas
+738006,Aportes sobre la nómina
+738007,Depreciación y amortización
+738008,Impuestos
+738009,Prestaciones sociales
+738010,Gastos de personal diversos
+738095,Traslado de costos (Cr)
+7381,SERVICIOS   CONEXOS   A   LA   SALUD   -   ANCIANATOS   Y ALBERGUES
+738101,Materiales
+738102,Generales
+738103,Sueldos y salarios
+738104,Contribuciones imputadas
+738105,Contribuciones efectivas
+738106,Aportes sobre la nómina
+738107,Depreciación y amortización
+738108,Impuestos
+738109,Prestaciones sociales
+738110,Gastos de personal diversos
+738195,Traslado de costos (Cr)
+7382,SERVICIOS CONEXOS A LA SALUD - CENTROS Y PUESTOS DE SALUD
+738201,Materiales
+738202,Generales
+738203,Sueldos y salarios
+738204,Contribuciones imputadas
+738205,Contribuciones efectivas
+738206,Aportes sobre la nómina
+738207,Depreciación y amortización
+738208,Impuestos
+738209,Prestaciones sociales
+738210,Gastos de personal diversos
+738295,Traslado de costos (Cr)
+7383,SERVICIOS CONEXOS A LA SALUD - SERVICIOS DOCENTES
+738301,Materiales
+738302,Generales
+738303,Sueldos y salarios
+738304,Contribuciones imputadas
+738305,Contribuciones efectivas
+738306,Aportes sobre la nómina
+738307,Depreciación y amortización
+738308,Impuestos
+738309,Prestaciones sociales
+738310,Gastos de personal diversos
+738395,Traslado de costos (Cr)
+7384,SERVICIOS   CONEXOS   A   LA   SALUD   -   INVESTIGACIÓN CIENTÍFICA
+738401,Materiales
+738402,Generales
+738403,Sueldos y salarios
+738404,Contribuciones imputadas
+738405,Contribuciones efectivas
+738406,Aportes sobre la nómina
+738407,Depreciación y amortización
+738408,Impuestos
+738409,Prestaciones sociales
+738410,Gastos de personal diversos
+738495,Traslado de costos (Cr)
+7385,SERVICIOS CONEXOS A LA SALUD - MEDICINA LEGAL
+738501,Materiales
+738502,Generales
+738503,Sueldos y salarios
+738504,Contribuciones imputadas
+738505,Contribuciones efectivas
+738506,Aportes sobre la nómina
+738507,Depreciación y amortización
+738508,Impuestos
+738509,Prestaciones sociales
+738510,Gastos de personal diversos
+738595,Traslado de costos (Cr)
+7386,SERVICIOS    CONEXOS    A    LA    SALUD    -    SERVICIO    DE AMBULANCIAS
+738601,Materiales
+738602,Generales
+738603,Sueldos y salarios
+738604,Contribuciones imputadas
+738605,Contribuciones efectivas
+738606,Aportes sobre la nómina
+738607,Depreciación y amortización
+738608,Impuestos
+738609,Prestaciones sociales
+738610,Gastos de personal diversos
+738695,Traslado de costos (Cr)
+7387,SERVICIOS CONEXOS A LA SALUD - OTROS SERVICIOS
+738701,Materiales
+738702,Generales
+738703,Sueldos y salarios
+738704,Contribuciones imputadas
+738705,Contribuciones efectivas
+738706,Aportes sobre la nómina
+738707,Depreciación y amortización
+738708,Impuestos
+738709,Prestaciones sociales
+738710,Gastos de personal diversos
+738795,Traslado de costos (Cr)
+74,SERVICIOS DE TRANSPORTE
+7401,SERVICIO DE TRANSPORTE AÉREO
+740101,Materiales
+740102,Generales
+740103,Sueldos y salarios
+740104,Contribuciones imputadas
+740105,Contribuciones efectivas
+740106,Aportes sobre la nómina
+740107,Depreciación y amortización
+740108,Impuestos
+740109,Prestaciones sociales
+740110,Gastos de personal diversos
+740195,Traslado de costos (Cr)
+7402,SERVICIO DE TRANSPORTE TERRESTRE
+740201,Materiales
+740202,Generales
+740203,Sueldos y salarios
+740204,Contribuciones imputadas
+740205,Contribuciones efectivas
+740206,Aportes sobre la nómina
+740207,Depreciación y amortización
+740208,Impuestos
+740209,Prestaciones sociales
+740210,Gastos de personal diversos
+740295,Traslado de costos (Cr)
+7403,SERVICIOS AERONÁUTICOS
+740301,Materiales
+740302,Generales
+740303,Sueldos y salarios
+740304,Contribuciones imputadas
+740305,Contribuciones efectivas
+740306,Aportes sobre la nómina
+740307,Depreciación y amortización
+740308,Impuestos
+740309,Prestaciones sociales
+740310,Gastos de personal diversos
+740395,Traslado de costos (Cr)
+7405,SERVICIO DE TERMINAL DE TRANSPORTE TERRESTRE
+740501,Materiales
+740502,Generales
+740503,Sueldos y salarios
+740504,Contribuciones imputadas
+740505,Contribuciones efectivas
+740506,Aportes sobre la nómina
+740507,Depreciación y amortización
+740508,Impuestos
+740509,Prestaciones sociales
+740510,Gastos de personal diversos
+740595,Traslado de costos (Cr)
+7490,OTROS SERVICIOS DE TRANSPORTE
+749001,Materiales
+749002,Generales
+749003,Sueldos y salarios
+749004,Contribuciones imputadas
+749005,Contribuciones efectivas
+749006,Aportes sobre la nómina
+749007,Depreciación y amortización
+749008,Impuestos
+749009,Prestaciones sociales
+749010,Gastos de personal diversos
+749095,Traslado de costos (Cr)
+75,SERVICIOS PÚBLICOS
+7501,ENERGÍA
+750101,Materiales
+750102,Generales
+750103,Sueldos y salarios
+750104,Contribuciones imputadas
+750105,Contribuciones efectivas
+750106,Aportes sobre la nómina
+750107,Depreciación y amortización
+750108,Impuestos
+750109,Prestaciones sociales
+750110,Gastos de personal diversos
+750195,Traslado de costos (Cr)
+7502,ACUEDUCTO
+750201,Materiales
+750202,Generales
+750203,Sueldos y salarios
+750204,Contribuciones imputadas
+750205,Contribuciones efectivas
+750206,Aportes sobre la nómina
+750207,Depreciación y amortización
+750208,Impuestos
+750209,Prestaciones sociales
+750210,Gastos de personal diversos
+750295,Traslado de costos (Cr)
+7503,ALCANTARILLADO
+750301,Materiales
+750302,Generales
+750303,Sueldos y salarios
+750304,Contribuciones imputadas
+750305,Contribuciones efectivas
+750306,Aportes sobre la nómina
+750307,Depreciación y amortización
+750308,Impuestos
+750309,Prestaciones sociales
+750310,Gastos de personal diversos
+750395,Traslado de costos (Cr)
+7504,ASEO
+750401,Materiales
+750402,Generales
+750403,Sueldos y salarios
+750404,Contribuciones imputadas
+750405,Contribuciones efectivas
+750406,Aportes sobre la nómina
+750407,Depreciación y amortización
+750408,Impuestos
+750409,Prestaciones sociales
+750410,Gastos de personal diversos
+750495,Traslado de costos (Cr)
+7505,GAS COMBUSTIBLE
+750501,Materiales
+750502,Generales
+750503,Sueldos y salarios
+750504,Contribuciones imputadas
+750505,Contribuciones efectivas
+750506,Aportes sobre la nómina
+750507,Depreciación y amortización
+750508,Impuestos
+750509,Prestaciones sociales
+750510,Gastos de personal diversos
+750595,Traslado de costos (Cr)
+7506,TELECOMUNICACIONES
+750601,Materiales
+750602,Generales
+750603,Sueldos y salarios
+750604,Contribuciones imputadas
+750605,Contribuciones efectivas
+750606,Aportes sobre la nómina
+750607,Depreciación y amortización
+750608,Impuestos
+750609,Prestaciones sociales
+750610,Gastos de personal diversos
+750695,Traslado de costos (Cr)
+76,SERVICIOS HOTELEROS Y DE PROMOCIÓN TURÍSTICA
+7601,ALOJAMIENTO
+760101,Materiales
+760102,Generales
+760103,Sueldos y salarios
+760104,Contribuciones imputadas
+760105,Contribuciones efectivas
+760106,Aportes sobre la nómina
+760107,Depreciación y amortización
+760108,Impuestos
+760109,Prestaciones sociales
+760110,Gastos de personal diversos
+760195,Traslado de costos (Cr)
+7602,SUMINISTRO DE BEBIDAS Y ALIMENTOS
+760201,Materia prima
+760202,Materiales
+760203,Generales
+760204,Sueldos y salarios
+760205,Contribuciones imputadas
+760206,Contribuciones efectivas
+760207,Aportes sobre la nómina
+760208,Depreciación y amortización
+760209,Impuestos
+760210,Prestaciones sociales
+760211,Gastos de personal diversos
+760295,Traslado de costos (Cr)
+7690,OTROS   SERVICIOS   DE   HOTELERÍA   Y   DE   PROMOCIÓN TURÍSTICA
+769001,Materiales
+769002,Generales
+769003,Sueldos y salarios
+769004,Contribuciones imputadas
+769005,Contribuciones efectivas
+769006,Aportes sobre la nómina
+769007,Depreciación y amortización
+769008,Impuestos
+769009,Prestaciones sociales
+769010,Gastos de personal diversos
+769095,Traslado de costos (Cr)
+79,OTROS SERVICIOS
+7902,SERVICIOS INFORMÁTICOS
+790201,Materiales
+790202,Generales
+790203,Sueldos y salarios
+790204,Contribuciones imputadas
+790205,Contribuciones efectivas
+790206,Aportes sobre la nómina
+790207,Depreciación y amortización
+790208,Impuestos
+790209,Prestaciones sociales
+790210,Gastos de personal diversos
+790295,Traslado de costos (Cr)
+7904,SERVICIOS DE APOYO INDUSTRIAL
+790401,Materiales
+790402,Generales
+790403,Sueldos y salarios
+790404,Contribuciones imputadas
+790405,Contribuciones efectivas
+790406,Aportes sobre la nómina
+790407,Depreciación y amortización
+790408,Impuestos
+790409,Prestaciones sociales
+790410,Gastos de personal diversos
+790495,Traslado de costos (Cr)
+7905,SERVICIOS DE COMUNICACIONES
+790501,Materiales
+790502,Generales
+790503,Sueldos y salarios
+790504,Contribuciones imputadas
+790505,Contribuciones efectivas
+790506,Aportes sobre la nómina
+790507,Depreciación y amortización
+790508,Impuestos
+790509,Prestaciones sociales
+790510,Gastos de personal diversos
+790595,Traslado de costos (Cr)
+7906,SERVICIOS DE INVESTIGACIÓN CIENTÍFICA Y TECNOLÓGICA
+790601,Materiales
+790602,Generales
+790603,Sueldos y salarios
+790604,Contribuciones imputadas
+790605,Contribuciones efectivas
+790606,Aportes sobre la nómina
+790607,Depreciación y amortización
+790608,Impuestos
+790609,Prestaciones sociales
+790610,Gastos de personal diversos
+790695,Traslado de costos (Cr)
+7907,SERVICIOS DE MATADERO
+790701,Materiales
+790702,Generales
+790703,Sueldos y salarios
+790704,Contribuciones imputadas
+790705,Contribuciones efectivas
+790706,Aportes sobre la nómina
+790707,Depreciación y amortización
+790708,Impuestos
+790709,Prestaciones sociales
+790710,Gastos de personal diversos
+790795,Traslado de costos (Cr)
+7908,SERVICIOS DE LAVANDERÍA
+790801,Materiales
+790802,Generales
+790803,Sueldos y salarios
+790804,Contribuciones imputadas
+790805,Contribuciones efectivas
+790806,Aportes sobre la nómina
+790807,Depreciación y amortización
+790808,Impuestos
+790809,Prestaciones sociales
+790810,Gastos de personal diversos
+790895,Traslado de costos (Cr)
+7910,SERVICIOS DE CONSULTORÍA
+791001,Materiales
+791002,Generales
+791003,Sueldos y salarios
+791004,Contribuciones imputadas
+791005,Contribuciones efectivas
+791006,Aportes sobre la nómina
+791007,Depreciación y amortización
+791008,Impuestos
+791009,Prestaciones sociales
+791010,Gastos de personal diversos
+791095,Traslado de costos (Cr)
+7911,SERVICIOS DE MANTENIMIENTO Y REPARACIÓN
+791101,Materiales
+791102,Generales
+791103,Sueldos y salarios
+791104,Contribuciones imputadas
+791105,Contribuciones efectivas
+791106,Aportes sobre la nómina
+791107,Depreciación y amortización
+791108,Impuestos
+791109,Prestaciones sociales
+791110,Gastos de personal diversos
+791195,Traslado de costos (Cr)
+7912,SERVICIOS DE DIAGNÓSTICO TÉCNICO MECÁNICO
+791201,Materiales
+791202,Generales
+791203,Sueldos y salarios
+791204,Contribuciones imputadas
+791205,Contribuciones efectivas
+791206,Aportes sobre la nómina
+791207,Depreciación y amortización
+791208,Impuestos
+791209,Prestaciones sociales
+791210,Gastos de personal diversos
+791295,Traslado de costos (Cr)
+7913,GESTIÓN CATASTRAL
+791301,Materiales
+791302,Generales
+791303,Sueldos y salarios
+791304,Contribuciones imputadas
+791305,Contribuciones efectivas
+791306,Aportes sobre la nómina
+791307,Depreciación y amortización
+791308,Impuestos
+791309,Prestaciones sociales
+791310,Gastos de personal diversos
+791395,Traslado de costos (Cr)
+7990,OTROS SERVICIOS
+799001,Materiales
+799002,Generales
+799003,Sueldos y salarios
+799004,Contribuciones imputadas
+799005,Contribuciones efectivas
+799006,Aportes sobre la nómina
+799007,Depreciación y amortización
+799008,Impuestos
+799009,Prestaciones sociales
+799010,Gastos de personal diversos
+799095,Traslado de costos (Cr)
+8,CUENTAS DE ORDEN DEUDORAS
+81,ACTIVOS CONTINGENTES
+8120,LITIGIOS Y MECANISMOS ALTERNATIVOS DE SOLUCIÓN DE CONFLICTOS
+812001,Civiles
+812002,Laborales
+812003,Penales
+812004,Administrativas
+812005,Fiscales
+812090,Otros litigios y mecanismos alternativos de solución de conflictos
+8128,GARANTÍAS CONTRACTUALES
+812801,Acuerdos de concesión
+812802,Contratos de asociación
+812803,Contratos a riesgo compartido
+812804,Contratos de obra
+812805,Contratos para servicios públicos
+812806,Uniones temporales
+812807,Promesas de compraventa
+812890,Otras garantías contractuales
+8129,DERECHOS EN OPCIONES
+812907,Vendidas
+812908,Compradas
+8190,OTROS ACTIVOS CONTINGENTES
+819002,Garantías
+819003,Intereses de mora
+819004,Derechos  de  reembolso  relacionados  con  demandas  arbitrajes  y conciliaciones extrajudiciales
+819005,Derechos  contingentes  a  favor  en  acuerdos  no  clasificados  como operaciones conjuntas
+819090,Otros activos contingentes
+82,DEUDORAS FISCALES
+83,DEUDORAS DE CONTROL
+8301,BIENES Y DERECHOS ENTREGADOS EN GARANTÍA
+830101,Bienes
+830102,Derechos
+8306,BIENES ENTREGADOS EN CUSTODIA
+830601,Inversiones
+830602,Inventarios
+830616,Pagarés letras de cambio y otros
+830617,Propiedades planta y equipo
+830618,Otros activos
+830690,Otros bienes entregados en custodia
+8310,BONOS TÍTULOS Y ESPECIES NO COLOCADOS
+831001,Bonos
+831002,Títulos
+831003,Billetes
+831090,Otros bonos títulos y especies no colocados
+8312,DOCUMENTOS ENTREGADOS PARA SU COBRO
+831201,Pagarés
+831202,Letras de cambio
+831203,Facturas
+831290,Otros documentos entregados para su cobro
+8313,MERCANCÍAS ENTREGADAS EN CONSIGNACIÓN
+831301,Mercancías entregadas en consignación
+8315,BIENES Y DERECHOS RETIRADOS
+831510,Propiedades planta y equipo
+831532,Bienes de uso público
+831533,Recursos naturales no renovables
+831534,Inversiones
+831535,Cuentas por cobrar
+831536,Préstamos por cobrar
+831537,Inventarios
+831590,Otros bienes y derechos retirados
+8333,FACTURACIÓN GLOSADA EN VENTA DE SERVICIOS DE SALUD
+833316,Empresas Promotoras de Salud
+833317,ADRES
+833318,Entidades territoriales o fondos descentralizados de salud
+833319,Compañías de seguros
+833320,Empresas de medicina prepagada
+833321,Entidades de régimen especial
+833322,Instituciones prestadoras de servicios de salud
+833390,Facturación glosada por otras entidades
+8344,ACTIVOS Y FLUJOS FUTUROS TITULARIZADOS
+834404,Activos
+834405,Flujos futuros
+8347,BIENES ENTREGADOS A TERCEROS
+834704,Propiedades planta y equipo
+834705,Recursos naturales no renovables en explotación
+834707,Activos intangibles
+834790,Otros bienes entregados a terceros
+8350,PRÉSTAMOS APROBADOS POR DESEMBOLSAR
+835013,Gobierno general
+835014,Empresas
+8355,EJECUCIÓN DE PROYECTOS DE INVERSIÓN
+835510,Activos
+835511,Gastos
+8361,RESPONSABILIDADES EN PROCESO
+836101,Internas
+836102,Ante autoridad competente
+8366,CARTERA ADQUIRIDA
+836601,Cartera improductiva adquirida por movilización de activos
+836602,Otra cartera adquirida
+8367,BIENES DE USO PÚBLICO
+836701,Red de transporte
+836702,Plazas públicas
+836703,Parques recreacionales
+836704,Bibliotecas
+836705,Hemerotecas
+836706,Edificaciones
+836707,Museos
+836790,Otros bienes de uso público
+8368,BIENES HISTÓRICOS Y CULTURALES
+836801,Monumentos
+836802,Museos
+836803,Obras de arte
+836804,Bienes arqueológicos
+836808,Elementos de museo
+836809,Libros y publicaciones
+836890,Otros bienes históricos y culturales
+8390,OTRAS CUENTAS DEUDORAS DE CONTROL
+839004,Esquemas de cobro
+839090,Otras cuentas deudoras de control
+89,DEUDORAS POR CONTRA (CR)
+8905,ACTIVOS CONTINGENTES POR CONTRA (CR)
+890506,Litigios y mecanismos alternativos de solución de conflictos
+890509,Garantías contractuales
+890512,Derechos en opciones
+890590,Otros activos contingentes por contra
+8910,DEUDORAS FISCALES POR CONTRA (CR)
+891001,Deudoras fiscales por contra (Cr)
+8915,DEUDORAS DE CONTROL POR CONTRA (CR)
+891502,Bienes entregados en custodia
+891503,Bonos títulos y especies no colocados
+891504,Documentos entregados para su cobro
+891505,Mercancías entregadas en consignación
+891506,Bienes y derechos retirados
+891513,Activos y flujos futuros titularizados
+891515,Préstamos aprobados por desembolsar
+891516,Ejecución de proyectos de inversión
+891517,Facturación glosada en venta de servicios de salud
+891518,Bienes entregados a terceros
+891521,Responsabilidades en proceso
+891525,Bienes y derechos entregados en garantía
+891529,Cartera adquirida
+891531,Bienes de uso público
+891532,Bienes históricos y culturales
+891590,Otras cuentas deudoras de control por contra
+9,CUENTAS DE ORDEN ACREEDORAS
+91,PASIVOS CONTINGENTES
+9120,LITIGIOS Y MECANISMOS ALTERNATIVOS DE SOLUCIÓN DE CONFLICTOS
+912001,Civiles
+912002,Laborales
+912004,Administrativos
+912005,Obligaciones fiscales
+912090,Otros litigios y mecanismos alternativos de solución de conflictos
+9128,GARANTÍAS CONTRACTUALES
+912801,Acuerdos de concesión
+912802,Contratos de asociación
+912803,Contratos a riesgo compartido
+912804,Contratos de obra
+912805,Contratos para servicios públicos
+912806,Uniones temporales
+912807,Promesas de compraventa
+912890,Otras garantías contractuales
+9129,OBLIGACIONES EN OPCIONES
+912907,Vendidas
+912908,Compradas
+9190,OTROS PASIVOS CONTINGENTES
+919002,Garantías y avales otorgados
+919003,Obligaciones contingentes a cargo en acuerdos no clasificados como operaciones conjuntas
+919004,Obligaciones de reembolso relacionadas con demandas arbitrajes y conciliaciones extrajudiciales
+919090,Otros pasivos contingentes
+92,ACREEDORAS FISCALES
+93,ACREEDORAS DE CONTROL
+9301,BIENES Y DERECHOS RECIBIDOS EN GARANTÍA
+930101,Bienes
+930102,Derechos
+9302,MOVILIZACIÓN DE ACTIVOS
+930201,Cartera en administración
+930202,Inmuebles para reasignar a otras entidades públicas
+930203,Inmuebles para comercializar
+9306,BIENES RECIBIDOS EN CUSTODIA
+930601,Inversiones
+930602,Inventarios
+930616,Pagarés letras de cambio y otros
+930617,Propiedades planta y equipo
+930618,Otros activos
+930690,Otros bienes recibidos en custodia
+9308,RECURSOS ADMINISTRADOS EN NOMBRE DE TERCEROS
+930802,Inversiones
+930803,Recursos entregados en administración - Encargos fiduciarios
+930804,Recursos entregados en administración - Fiducia mercantil
+930805,Derechos
+930806,Bienes
+9311,CÁLCULO      ACTUARIAL      DE      PENSIONES      PARA      EL CUMPLIMIENTO DE DISPOSICIONES LEGALES
+931101,Pensiones
+931102,Cuotas partes de pensiones
+931103,Cuotas partes de bonos pensionales
+931104,Pensiones conmutadas
+931105,Cuotas partes de pensiones conmutadas
+931106,Cuotas partes de bonos pensionales conmutadas
+9312,LIQUIDACIÓN PROVISIONAL DE BONOS PENSIONALES
+931201,Liquidación provisional de bonos pensionales
+9313,MERCANCÍAS RECIBIDAS EN CONSIGNACIÓN
+931301,Mercancías recibidas en consignación
+9350,PRÉSTAMOS POR RECIBIR
+935001,Banca comercial
+935002,Banca multilateral
+935003,Banca de fomento
+935004,Gobiernos
+935005,Proveedores
+935090,Otros préstamos por recibir
+9355,EJECUCIÓN DE PROYECTOS DE INVERSIÓN
+935501,Pasivos
+935502,Ingresos
+9390,OTRAS CUENTAS ACREEDORAS DE CONTROL
+939002,Anticipos y fondos en administración
+939004,Pasivos cancelados por prescripción
+939010,Esquemas de pago
+939011,Contratos pendientes de ejecución
+939012,Facturación glosada en la adquisición de servicios de salud
+939013,Convenios
+939017,Titularización de flujos futuros
+939021,Facturación radicada por la compra de servicios de salud en proceso de auditoría
+939090,Otras cuentas acreedoras de control
+99,ACREEDORAS POR CONTRA (DB)
+9905,PASIVOS CONTINGENTES POR CONTRA (DB)
+990505,Litigios y mecanismos alternativos de solución de conflictos
+990511,Garantías contractuales
+990514,Obligaciones en opciones
+990590,Otros pasivos contingentes por contra
+9910,ACREEDORAS FISCALES POR CONTRA (DB)
+991001,Acreedoras fiscales por contra (Db)
+9915,ACREEDORAS DE CONTROL POR CONTRA (DB)
+991502,Bienes recibidos en custodia
+991503,Mercancías recibidas en consignación
+991507,Préstamos por recibir
+991510,Recursos administrados en nombre de terceros
+991511,Movilización de activos
+991522,Ejecución de proyectos de inversión
+991524,Bienes y derechos recibidos en garantía
+991530,Cálculo actuarial de pensiones para el cumplimiento de disposiciones legales
+991532,Liquidación provisional de bonos pensionales
+991590,Otras cuentas acreedoras de control por contra

@@ -1,0 +1,10 @@
+.password-code {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  color: #dc2626;
+  font-family: monospace;
+  font-size: 16px;
+  font-weight: bold;
+  padding: 4px 8px;
+}

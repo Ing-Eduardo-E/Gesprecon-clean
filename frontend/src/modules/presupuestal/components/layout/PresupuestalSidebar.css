@@ -1,0 +1,49 @@
+/* Estilos para PresupuestalSidebar con colores dinámicos usando variables CSS */
+
+.section-title-dot {
+  background-color: var(--section-dot-color, var(--pres-sidebar-divider));
+}
+
+.section-title-label {
+  color: var(--section-label-color, var(--pres-sidebar-text-muted));
+}
+
+.nav-button-dot {
+  background-color: var(--nav-dot-color, var(--pres-sidebar-divider));
+}
+
+/* Collapsible sections */
+.sidebar-section-items {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 0.18s ease;
+}
+
+.sidebar-section-items.collapsed {
+  grid-template-rows: 0fr;
+}
+
+.sidebar-section-items > div {
+  overflow: hidden;
+}
+
+.sidebar-section-toggle {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+}
+
+.sidebar-section-toggle:hover {
+  background-color: var(--pres-sidebar-hover, rgba(255, 255, 255, 0.04));
+}
+
+.sidebar-chevron {
+  color: var(--section-label-color, var(--pres-sidebar-text-muted));
+  transition: transform 0.18s ease;
+  flex-shrink: 0;
+}
+
+.sidebar-chevron.collapsed {
+  transform: rotate(-90deg);
+}

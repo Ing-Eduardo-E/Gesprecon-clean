@@ -1,0 +1,249 @@
+################################################################################
+# docker-compose.ui.yml — Stack de SPAs F-Frontend.
+#
+# Uso:
+#   docker compose -f docker-compose.yml -f docker-compose.ui.yml up -d
+#
+# Para desarrollo local (override automático):
+#   docker compose -f docker-compose.yml -f docker-compose.override.yml \
+#                  -f docker-compose.ui.yml up -d
+#
+# Estrategia de cutover: host-based (§7.11, §17.4 F_FRONTEND_ARQUITECTURA.md v1.0.0)
+#   • Cada SPA responde en <servicio>.<tenant>.gesprecon.local (prod)
+#     y en <servicio>.gesprecon.localhost (dev local)
+#   • Los redirects 301 desde el monolito están en docker/traefik/dynamic.yml
+#   • El monolito residual sigue en app.<tenant>.gesprecon.local
+#
+# ROLLBACK (< 5 min):
+#   • Parcial (1 SPA): quitar el servicio del compose + comentar el router
+#                      legacy-<módulo> en docker/traefik/dynamic.yml
+#   • Total:           no incluir este archivo en el compose:
+#                      docker compose -f docker-compose.yml up -d
+#
+# Ver CUTOVER_UI.md para el procedimiento completo.
+################################################################################
+
+name: gesprecon
+
+networks:
+  gesprecon_net:
+    external: true
+
+services:
+
+  # ── comercial-ui ────────────────────────────────────────────────────────────
+  # F-Frontend.1 — comercial-ui converge repo Manus al estándar F-Frontend.
+  # Serve: comercial.<tenant>.gesprecon.local (prod)
+  #        comercial.gesprecon.localhost     (dev)
+  # Health: GET /health → 200 "ok"
+  # ────────────────────────────────────────────────────────────────────────────
+  comercial-ui:
+    build:
+      context: ./comercial-ui
+      args:
+        VITE_API_URL: /api
+        VITE_APP_NAME: "GESPRECON Comercial"
+        VITE_APP_VERSION: "0.1.0"
+        VITE_ENV: production
+        VITE_IAM_URL: /iam
+    image: ghcr.io/gesprecon/comercial-ui:latest
+    container_name: gesprecon_comercial_ui
+    restart: unless-stopped
+    networks: [gesprecon_net]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:80/health || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: gesprecon_net
+
+      # ── Ruta producción: comercial.<tenant>.gesprecon.local ─────────────────
+      traefik.http.routers.comercial-ui.rule: "HostRegexp(`comercial\\.[^.]+\\.gesprecon\\.local`)"
+      traefik.http.routers.comercial-ui.entrypoints: web
+      traefik.http.routers.comercial-ui.middlewares: "security-headers-spa@file,propagate-observability-headers@file,rate-limit-dev@file"
+      traefik.http.routers.comercial-ui.priority: "50"
+
+      # ── Ruta dev local: comercial.gesprecon.localhost ───────────────────────
+      traefik.http.routers.comercial-ui-local.rule: "Host(`comercial.gesprecon.localhost`)"
+      traefik.http.routers.comercial-ui-local.entrypoints: web
+      traefik.http.routers.comercial-ui-local.middlewares: "security-headers-spa@file,propagate-observability-headers@file,rate-limit-dev@file"
+
+      traefik.http.services.comercial-ui.loadbalancer.server.port: "80"
+      traefik.http.services.comercial-ui.loadbalancer.healthcheck.path: "/health"
+      traefik.http.services.comercial-ui.loadbalancer.healthcheck.interval: "10s"
+      traefik.http.services.comercial-ui.loadbalancer.healthcheck.timeout: "3s"
+
+  # ── presupuesto-ui ───────────────────────────────────────────────────────────
+  # F-Frontend.4 — presupuestal/ (88 k líneas) extraído a presupuesto-ui.
+  # Serve: presupuesto.<tenant>.gesprecon.local (prod)
+  #        presupuesto.gesprecon.localhost      (dev)
+  # Health: GET /health → 200 "ok"
+  # ────────────────────────────────────────────────────────────────────────────
+  presupuesto-ui:
+    build:
+      context: ./presupuesto-ui
+      args:
+        VITE_API_URL: /api
+        VITE_APP_NAME: "GESPRECON Presupuesto"
+        VITE_APP_VERSION: "0.1.0"
+        VITE_ENV: production
+        VITE_IAM_URL: /iam
+    image: ghcr.io/gesprecon/presupuesto-ui:latest
+    container_name: gesprecon_presupuesto_ui
+    restart: unless-stopped
+    networks: [gesprecon_net]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:80/health || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: gesprecon_net
+
+      traefik.http.routers.presupuesto-ui.rule: "HostRegexp(`presupuesto\\.[^.]+\\.gesprecon\\.local`)"
+      traefik.http.routers.presupuesto-ui.entrypoints: web
+      traefik.http.routers.presupuesto-ui.middlewares: "security-headers-spa@file,propagate-observability-headers@file,rate-limit-dev@file"
+      traefik.http.routers.presupuesto-ui.priority: "50"
+
+      traefik.http.routers.presupuesto-ui-local.rule: "Host(`presupuesto.gesprecon.localhost`)"
+      traefik.http.routers.presupuesto-ui-local.entrypoints: web
+      traefik.http.routers.presupuesto-ui-local.middlewares: "security-headers-spa@file,propagate-observability-headers@file,rate-limit-dev@file"
+
+      traefik.http.services.presupuesto-ui.loadbalancer.server.port: "80"
+      traefik.http.services.presupuesto-ui.loadbalancer.healthcheck.path: "/health"
+      traefik.http.services.presupuesto-ui.loadbalancer.healthcheck.interval: "10s"
+      traefik.http.services.presupuesto-ui.loadbalancer.healthcheck.timeout: "3s"
+
+  # ── nomina-ui ────────────────────────────────────────────────────────────────
+  # F-Frontend.5 — nomina/ (46 k líneas) extraído a nomina-ui.
+  # Serve: nomina.<tenant>.gesprecon.local (prod)
+  #        nomina.gesprecon.localhost      (dev)
+  # Health: GET /health → 200 "ok"
+  # ────────────────────────────────────────────────────────────────────────────
+  nomina-ui:
+    build:
+      context: ./nomina-ui
+      args:
+        VITE_API_URL: /api
+        VITE_APP_NAME: "GESPRECON Nómina"
+        VITE_APP_VERSION: "0.1.0"
+        VITE_ENV: production
+        VITE_IAM_URL: /iam
+    image: ghcr.io/gesprecon/nomina-ui:latest
+    container_name: gesprecon_nomina_ui
+    restart: unless-stopped
+    networks: [gesprecon_net]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:80/health || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: gesprecon_net
+
+      traefik.http.routers.nomina-ui.rule: "HostRegexp(`nomina\\.[^.]+\\.gesprecon\\.local`)"
+      traefik.http.routers.nomina-ui.entrypoints: web
+      traefik.http.routers.nomina-ui.middlewares: "security-headers-spa@file,propagate-observability-headers@file,rate-limit-dev@file"
+      traefik.http.routers.nomina-ui.priority: "50"
+
+      traefik.http.routers.nomina-ui-local.rule: "Host(`nomina.gesprecon.localhost`)"
+      traefik.http.routers.nomina-ui-local.entrypoints: web
+      traefik.http.routers.nomina-ui-local.middlewares: "security-headers-spa@file,propagate-observability-headers@file,rate-limit-dev@file"
+
+      traefik.http.services.nomina-ui.loadbalancer.server.port: "80"
+      traefik.http.services.nomina-ui.loadbalancer.healthcheck.path: "/health"
+      traefik.http.services.nomina-ui.loadbalancer.healthcheck.interval: "10s"
+      traefik.http.services.nomina-ui.loadbalancer.healthcheck.timeout: "3s"
+
+  # ── contabilidad-ui ──────────────────────────────────────────────────────────
+  # F-Frontend.3 — contabilidad/ (24 k líneas) extraído a contabilidad-ui.
+  # Serve: contabilidad.<tenant>.gesprecon.local (prod)
+  #        contabilidad.gesprecon.localhost      (dev)
+  # Health: GET /health → 200 "ok"
+  # ────────────────────────────────────────────────────────────────────────────
+  contabilidad-ui:
+    build:
+      context: ./contabilidad-ui
+      args:
+        VITE_API_URL: /api
+        VITE_APP_NAME: "GESPRECON Contabilidad"
+        VITE_APP_VERSION: "0.1.0"
+        VITE_ENV: production
+        VITE_IAM_URL: /iam
+    image: ghcr.io/gesprecon/contabilidad-ui:latest
+    container_name: gesprecon_contabilidad_ui
+    restart: unless-stopped
+    networks: [gesprecon_net]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:80/health || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: gesprecon_net
+
+      traefik.http.routers.contabilidad-ui.rule: "HostRegexp(`contabilidad\\.[^.]+\\.gesprecon\\.local`)"
+      traefik.http.routers.contabilidad-ui.entrypoints: web
+      traefik.http.routers.contabilidad-ui.middlewares: "security-headers-spa@file,propagate-observability-headers@file,rate-limit-dev@file"
+      traefik.http.routers.contabilidad-ui.priority: "50"
+
+      traefik.http.routers.contabilidad-ui-local.rule: "Host(`contabilidad.gesprecon.localhost`)"
+      traefik.http.routers.contabilidad-ui-local.entrypoints: web
+      traefik.http.routers.contabilidad-ui-local.middlewares: "security-headers-spa@file,propagate-observability-headers@file,rate-limit-dev@file"
+
+      traefik.http.services.contabilidad-ui.loadbalancer.server.port: "80"
+      traefik.http.services.contabilidad-ui.loadbalancer.healthcheck.path: "/health"
+      traefik.http.services.contabilidad-ui.loadbalancer.healthcheck.interval: "10s"
+      traefik.http.services.contabilidad-ui.loadbalancer.healthcheck.timeout: "3s"
+
+  # ── dian-ui ──────────────────────────────────────────────────────────────────
+  # F-Frontend.2 — dian-ui nuevo (desde cero), lógica DIAN extraída del monolito.
+  # Serve: dian.<tenant>.gesprecon.local (prod)
+  #        dian.gesprecon.localhost      (dev)
+  # Health: GET /health → 200 "ok"
+  # ────────────────────────────────────────────────────────────────────────────
+  dian-ui:
+    build:
+      context: ./dian-ui
+      args:
+        VITE_API_URL: /api
+        VITE_APP_NAME: "GESPRECON DIAN"
+        VITE_APP_VERSION: "0.1.0"
+        VITE_ENV: production
+        VITE_IAM_URL: /iam
+    image: ghcr.io/gesprecon/dian-ui:latest
+    container_name: gesprecon_dian_ui
+    restart: unless-stopped
+    networks: [gesprecon_net]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:80/health || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: gesprecon_net
+
+      traefik.http.routers.dian-ui.rule: "HostRegexp(`dian\\.[^.]+\\.gesprecon\\.local`)"
+      traefik.http.routers.dian-ui.entrypoints: web
+      traefik.http.routers.dian-ui.middlewares: "security-headers-spa@file,propagate-observability-headers@file,rate-limit-dev@file"
+      traefik.http.routers.dian-ui.priority: "50"
+
+      traefik.http.routers.dian-ui-local.rule: "Host(`dian.gesprecon.localhost`)"
+      traefik.http.routers.dian-ui-local.entrypoints: web
+      traefik.http.routers.dian-ui-local.middlewares: "security-headers-spa@file,propagate-observability-headers@file,rate-limit-dev@file"
+
+      traefik.http.services.dian-ui.loadbalancer.server.port: "80"
+      traefik.http.services.dian-ui.loadbalancer.healthcheck.path: "/health"
+      traefik.http.services.dian-ui.loadbalancer.healthcheck.interval: "10s"
+      traefik.http.services.dian-ui.loadbalancer.healthcheck.timeout: "3s"

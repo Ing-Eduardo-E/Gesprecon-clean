@@ -1,0 +1,267 @@
+/**
+ * Estilos personalizados para Driver.js - GESPRECON
+ * Personalización del tema para tutoriales interactivos
+ */
+
+/* Personalizar el contenedor del popover */
+.gesprecon-tutorial-popover {
+  border-radius: 0.75rem !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2) !important;
+  border: 1px solid #e5e7eb !important;
+}
+
+/* Título del popover - Color azul del tema GESPRECON */
+.driver-popover-title {
+  color: #1e40af !important;
+  font-size: 1.125rem !important;
+  font-weight: 600 !important;
+  margin-bottom: 0.5rem !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', sans-serif !important;
+}
+
+/* Descripción del popover */
+.driver-popover-description {
+  color: #475569 !important;
+  font-size: 0.95rem !important;
+  line-height: 1.6 !important;
+  margin-bottom: 1rem !important;
+}
+
+/* Contenedor de botones */
+.driver-popover-footer {
+  display: flex !important;
+  gap: 0.5rem !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  margin-top: 1rem !important;
+}
+
+/* Botón siguiente - Gradiente azul corporativo */
+.driver-popover-next-btn {
+  background: linear-gradient(135deg, #0066cc 0%, #004499 100%) !important;
+  color: white !important;
+  padding: 0.5rem 1rem !important;
+  border-radius: 0.5rem !important;
+  font-weight: 500 !important;
+  border: none !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  font-size: 0.875rem !important;
+}
+
+.driver-popover-next-btn:hover {
+  background: linear-gradient(135deg, #004499 0%, #003377 100%) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(0, 102, 204, 0.3) !important;
+}
+
+/* Botón anterior - Estilo gris claro */
+.driver-popover-prev-btn {
+  background: #f1f5f9 !important;
+  color: #475569 !important;
+  padding: 0.5rem 1rem !important;
+  border-radius: 0.5rem !important;
+  font-weight: 500 !important;
+  border: none !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  font-size: 0.875rem !important;
+}
+
+.driver-popover-prev-btn:hover {
+  background: #e2e8f0 !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Botón cerrar (X) */
+.driver-popover-close-btn {
+  color: #64748b !important;
+  background: transparent !important;
+  border: none !important;
+  cursor: pointer !important;
+  font-size: 1.25rem !important;
+  padding: 0.25rem !important;
+  line-height: 1 !important;
+  transition: all 0.2s ease !important;
+}
+
+.driver-popover-close-btn:hover {
+  color: #dc2626 !important;
+  background: #fee2e2 !important;
+  border-radius: 0.25rem !important;
+}
+
+/* Indicador de progreso */
+.driver-popover-progress-text {
+  color: #64748b !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  margin: 0 !important;
+}
+
+/* Overlay oscuro de fondo */
+.driver-overlay {
+  background-color: rgba(0, 0, 0, 0.6) !important;
+  animation: driverOverlayFadeIn 0.3s ease !important;
+}
+
+/* Elemento destacado - Borde redondeado */
+.driver-active-element {
+  border-radius: 0.5rem !important;
+  box-shadow: 0 0 0 4px rgba(0, 102, 204, 0.3) !important;
+}
+
+/* Contenedor del popover con animación */
+.driver-popover {
+  animation: driverPopoverFadeIn 0.3s ease !important;
+  max-width: 400px !important;
+}
+
+/* Flecha del popover */
+.driver-popover-arrow {
+  border-color: white !important;
+}
+
+/* Animación de aparición del popover */
+@keyframes driverPopoverFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Animación de aparición del overlay */
+@keyframes driverOverlayFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Ajustes responsive para pantallas pequeñas */
+@media (max-width: 640px) {
+  .driver-popover {
+    max-width: calc(100vw - 2rem) !important;
+  }
+  
+  .driver-popover-title {
+    font-size: 1rem !important;
+  }
+  
+  .driver-popover-description {
+    font-size: 0.875rem !important;
+  }
+}
+
+/* ============================================================================
+   MODO OSCURO - Soporte para clase .dark y prefers-color-scheme
+   ============================================================================ */
+
+/* Estilos para tema oscuro via clase .dark (usado por GESPRECON) */
+.dark .driver-popover,
+.dark .gesprecon-tutorial-popover {
+  background: #1e293b !important;
+  border-color: #475569 !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5) !important;
+}
+
+.dark .driver-popover-title {
+  color: #60a5fa !important;
+}
+
+.dark .driver-popover-description {
+  color: #e2e8f0 !important;
+}
+
+.dark .driver-overlay {
+  background-color: rgba(0, 0, 0, 0.85) !important;
+}
+
+.dark .driver-popover-prev-btn {
+  background: #475569 !important;
+  color: #e2e8f0 !important;
+}
+
+.dark .driver-popover-prev-btn:hover {
+  background: #64748b !important;
+}
+
+.dark .driver-popover-close-btn {
+  color: #94a3b8 !important;
+}
+
+.dark .driver-popover-close-btn:hover {
+  color: #f87171 !important;
+  background: rgba(239, 68, 68, 0.2) !important;
+}
+
+.dark .driver-popover-progress-text {
+  color: #94a3b8 !important;
+}
+
+.dark .driver-popover-arrow {
+  border-color: #1e293b !important;
+}
+
+.dark .driver-popover-arrow-side-left,
+.dark .driver-popover-arrow-side-right,
+.dark .driver-popover-arrow-side-top,
+.dark .driver-popover-arrow-side-bottom {
+  border-color: transparent !important;
+}
+
+.dark .driver-popover-arrow-side-left.driver-popover-arrow {
+  border-right-color: #1e293b !important;
+}
+
+.dark .driver-popover-arrow-side-right.driver-popover-arrow {
+  border-left-color: #1e293b !important;
+}
+
+.dark .driver-popover-arrow-side-top.driver-popover-arrow {
+  border-bottom-color: #1e293b !important;
+}
+
+.dark .driver-popover-arrow-side-bottom.driver-popover-arrow {
+  border-top-color: #1e293b !important;
+}
+
+.dark .driver-active-element {
+  box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.4) !important;
+}
+
+/* Fallback: también soportar prefers-color-scheme para usuarios con preferencia de sistema */
+@media (prefers-color-scheme: dark) {
+  .driver-popover:not(.light-mode),
+  .gesprecon-tutorial-popover:not(.light-mode) {
+    background: #1e293b !important;
+    border-color: #475569 !important;
+  }
+
+  .driver-popover-title:not(.light-mode) {
+    color: #60a5fa !important;
+  }
+
+  .driver-popover-description:not(.light-mode) {
+    color: #e2e8f0 !important;
+  }
+
+  .driver-overlay:not(.light-mode) {
+    background-color: rgba(0, 0, 0, 0.85) !important;
+  }
+  
+  .driver-popover-prev-btn:not(.light-mode) {
+    background: #475569 !important;
+    color: #e2e8f0 !important;
+  }
+  
+  .driver-popover-prev-btn:not(.light-mode):hover {
+    background: #64748b !important;
+  }
+}

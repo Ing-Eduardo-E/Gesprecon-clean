@@ -1,0 +1,623 @@
+openapi: 3.1.0
+info:
+  title: iam-service API
+  version: 0.1.0
+  description: |
+    Identity & Access Management de Gesprecon. Emisor único de JWT RS256.
+
+    **Auth:**
+    - Login → set-cookie `access_token` (HttpOnly, Secure, SameSite=Lax) + `refresh_token`.
+    - Refresh consume cookie `refresh_token` y rota tokens (blacklist + nuevo par).
+    - Logout invalida refresh y limpia cookies.
+    - JWKS público en `/v1/jwks` (RS256, claves actual + previa por rotación cada 90 días).
+
+    **Claims JWT:** sub (usuario_id), tenant_id, email, rol, scopes[], iat, exp, jti, iss, aud.
+
+    **Multi-tenant:** todo endpoint con header `X-Tenant-ID` obligatorio
+    excepto `/v1/auth/login`, `/v1/auth/refresh`, `/v1/jwks`.
+  contact:
+    name: Equipo Gesprecon
+  license:
+    name: Propietario
+
+servers:
+  - url: http://localhost:80/api/iam
+    description: Dev local (Traefik gateway)
+  - url: http://iam.gesprecon.localhost
+    description: Dev directo
+  - url: https://api.gesprecon.example/api/iam
+    description: Producción (placeholder)
+
+tags:
+  - name: auth
+    description: Login, refresh, logout, recuperación de password
+  - name: usuarios
+    description: CRUD de usuarios + preferencias
+  - name: roles
+    description: Roles y asignación de permisos
+  - name: permisos
+    description: Catálogo de permisos + introspección
+  - name: claves
+    description: JWKS público
+  - name: salud
+    description: Probes
+
+security:
+  - bearerAuth: []
+  - cookieAuth: []
+
+paths:
+
+  /healthz:
+    get:
+      tags: [salud]
+      summary: Liveness
+      security: []
+      responses:
+        '200':
+          description: Vivo
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/HealthStatus' }
+
+  /readyz:
+    get:
+      tags: [salud]
+      summary: Readiness
+      security: []
+      responses:
+        '200': { description: Listo }
+        '503': { description: No listo }
+
+  /v1/jwks:
+    get:
+      tags: [claves]
+      summary: Claves públicas JWKS (verificación de JWT)
+      security: []
+      responses:
+        '200':
+          description: JWKS
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/JWKS' }
+
+  /v1/auth/login:
+    post:
+      tags: [auth]
+      summary: Login (emite JWT)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LoginRequest' }
+      responses:
+        '200':
+          description: Tokens emitidos como cookies HttpOnly + cuerpo con perfil
+          headers:
+            Set-Cookie:
+              schema: { type: string, example: 'access_token=...; HttpOnly; Secure; SameSite=Lax' }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LoginResponse' }
+        '401':
+          description: Credenciales inválidas
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          description: Throttled (LoginThrottle 3/min)
+
+  /v1/auth/refresh:
+    post:
+      tags: [auth]
+      summary: Rotar tokens (consume cookie refresh_token)
+      security: []
+      responses:
+        '200':
+          description: Nuevos tokens emitidos
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RefreshResponse' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /v1/auth/logout:
+    post:
+      tags: [auth]
+      summary: Cerrar sesión (blacklist refresh + clear cookies)
+      responses:
+        '204': { description: OK }
+
+  /v1/auth/recuperacion:solicitar:
+    post:
+      tags: [auth]
+      summary: Solicitar token de recuperación de password
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email]
+              properties:
+                email: { type: string, format: email }
+      responses:
+        '202':
+          description: 'Si el email existe, se envió correo (respuesta idéntica para evitar enumeración)'
+        '429': { description: Throttled (RecoveryThrottle 3/5min) }
+
+  /v1/auth/recuperacion:confirmar:
+    post:
+      tags: [auth]
+      summary: Confirmar recuperación con token + nueva password
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token, password]
+              properties:
+                token: { type: string }
+                password: { type: string, format: password, minLength: 8 }
+      responses:
+        '204': { description: Password actualizada }
+        '400': { $ref: '#/components/responses/BadRequest' }
+
+  /v1/usuarios:
+    get:
+      tags: [usuarios]
+      summary: Listar usuarios del tenant
+      parameters:
+        - $ref: '#/components/parameters/PageParam'
+        - $ref: '#/components/parameters/PageSizeParam'
+        - in: query
+          name: q
+          schema: { type: string, description: 'Búsqueda por nombre o email' }
+        - in: query
+          name: rol_id
+          schema: { type: string, format: uuid }
+        - in: query
+          name: is_active
+          schema: { type: boolean }
+      responses:
+        '200':
+          description: Página
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/PaginatedResponse'
+                  - type: object
+                    properties:
+                      results:
+                        type: array
+                        items: { $ref: '#/components/schemas/Usuario' }
+    post:
+      tags: [usuarios]
+      summary: Crear usuario
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/UsuarioCreate' }
+      responses:
+        '201':
+          description: Creado (evento iam.usuario.creado.v1 emitido)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Usuario' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '409':
+          description: Email ya registrado en el tenant
+          $ref: '#/components/responses/Conflict'
+
+  /v1/usuarios/{id}:
+    parameters:
+      - $ref: '#/components/parameters/UsuarioIdPath'
+    get:
+      tags: [usuarios]
+      summary: Detalle de usuario
+      responses:
+        '200':
+          description: Encontrado
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Usuario' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    patch:
+      tags: [usuarios]
+      summary: Actualizar
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/UsuarioUpdate' }
+      responses:
+        '200':
+          description: Actualizado
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Usuario' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    delete:
+      tags: [usuarios]
+      summary: Desactivar (soft delete)
+      responses:
+        '204': { description: Desactivado }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /v1/usuarios/{id}:cambiar-password:
+    post:
+      tags: [usuarios]
+      summary: Cambiar password del usuario
+      parameters:
+        - $ref: '#/components/parameters/UsuarioIdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [password_actual, password_nueva]
+              properties:
+                password_actual: { type: string, format: password }
+                password_nueva: { type: string, format: password, minLength: 8 }
+      responses:
+        '204': { description: Password actualizada }
+        '400': { $ref: '#/components/responses/BadRequest' }
+
+  /v1/usuarios/{id}/preferencias:
+    parameters:
+      - $ref: '#/components/parameters/UsuarioIdPath'
+    get:
+      tags: [usuarios]
+      summary: Preferencias del usuario
+      responses:
+        '200':
+          description: Preferencias
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PreferenciaUsuario' }
+    put:
+      tags: [usuarios]
+      summary: Actualizar preferencias
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PreferenciaUsuario' }
+      responses:
+        '200':
+          description: Actualizadas
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PreferenciaUsuario' }
+
+  /v1/roles:
+    get:
+      tags: [roles]
+      summary: Listar roles del tenant
+      responses:
+        '200':
+          description: Lista
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Rol' }
+    post:
+      tags: [roles]
+      summary: Crear rol
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RolCreate' }
+      responses:
+        '201':
+          description: Creado
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Rol' }
+
+  /v1/roles/{id}/permisos:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      tags: [roles]
+      summary: Permisos asignados al rol
+      responses:
+        '200':
+          description: Lista de códigos de permiso
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { type: string }
+    put:
+      tags: [roles]
+      summary: Reemplazar permisos del rol
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [permisos]
+              properties:
+                permisos:
+                  type: array
+                  items: { type: string, description: Código del permiso }
+      responses:
+        '204': { description: Sincronizado (evento iam.rol.modificado.v1 emitido) }
+
+  /v1/permisos:
+    get:
+      tags: [permisos]
+      summary: Catálogo de permisos disponibles
+      responses:
+        '200':
+          description: Lista
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Permiso' }
+
+  /v1/permisos:check:
+    post:
+      tags: [permisos]
+      summary: Introspección — ¿usuario tiene permiso?
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [usuario_id, scope]
+              properties:
+                usuario_id: { type: string, format: uuid }
+                scope: { type: string, description: 'Ej. budget:cdp:read' }
+      responses:
+        '200':
+          description: Resultado
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [allowed]
+                properties:
+                  allowed: { type: boolean }
+                  motivo: { type: string, description: Razón si denegado }
+
+  /v1/usuarios/{id}/permisos:expandidos:
+    get:
+      tags: [permisos]
+      summary: Permisos efectivos del usuario (rol + asignaciones directas)
+      parameters:
+        - $ref: '#/components/parameters/UsuarioIdPath'
+      responses:
+        '200':
+          description: Lista de scopes
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { type: string }
+
+components:
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: access_token
+
+  parameters:
+    PageParam:
+      in: query
+      name: page
+      schema: { type: integer, minimum: 1, default: 1 }
+    PageSizeParam:
+      in: query
+      name: page_size
+      schema: { type: integer, minimum: 1, maximum: 200, default: 20 }
+    UsuarioIdPath:
+      in: path
+      name: id
+      required: true
+      schema: { type: string, format: uuid }
+    TenantHeader:
+      in: header
+      name: X-Tenant-ID
+      required: true
+      schema: { type: string, format: uuid }
+
+  responses:
+    BadRequest:
+      description: Solicitud inválida
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Unauthorized:
+      description: Auth fallida
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Forbidden:
+      description: Sin permisos
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    NotFound:
+      description: No encontrado
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Conflict:
+      description: Conflicto
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+
+  schemas:
+
+    HealthStatus:
+      type: object
+      required: [service, status]
+      properties:
+        service: { type: string }
+        status: { type: string, enum: [ok, degraded, down, stub] }
+        version: { type: string }
+        timestamp: { type: string, format: date-time }
+
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error: { type: string }
+        detail: { type: string }
+        request_id: { type: string }
+        fields:
+          type: object
+          additionalProperties:
+            type: array
+            items: { type: string }
+
+    PaginatedResponse:
+      type: object
+      required: [count, results]
+      properties:
+        count: { type: integer }
+        next: { type: string, format: uri, nullable: true }
+        previous: { type: string, format: uri, nullable: true }
+        results:
+          type: array
+          items: { type: object }
+
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email: { type: string, format: email }
+        password: { type: string, format: password }
+        recordarme: { type: boolean, default: false }
+
+    LoginResponse:
+      type: object
+      required: [usuario, tenant_id]
+      properties:
+        usuario: { $ref: '#/components/schemas/UsuarioPerfil' }
+        tenant_id: { type: string, format: uuid }
+        scopes:
+          type: array
+          items: { type: string }
+
+    RefreshResponse:
+      type: object
+      properties:
+        ok: { type: boolean, default: true }
+
+    UsuarioPerfil:
+      type: object
+      required: [id, email, nombre, rol]
+      properties:
+        id: { type: string, format: uuid }
+        email: { type: string, format: email }
+        nombre: { type: string }
+        rol: { type: string, description: Código del rol }
+        avatar_url: { type: string, format: uri, nullable: true }
+
+    Usuario:
+      type: object
+      required: [id, tenant_id, email, nombre, is_active, created_at]
+      properties:
+        id: { type: string, format: uuid }
+        tenant_id: { type: string, format: uuid }
+        email: { type: string, format: email }
+        nombre: { type: string, maxLength: 255 }
+        rol_id: { type: string, format: uuid, nullable: true }
+        rol_codigo: { type: string, nullable: true }
+        is_active: { type: boolean }
+        last_login: { type: string, format: date-time, nullable: true }
+        created_at: { type: string, format: date-time }
+
+    UsuarioCreate:
+      type: object
+      required: [email, nombre, password, rol_id]
+      properties:
+        email: { type: string, format: email }
+        nombre: { type: string, maxLength: 255 }
+        password: { type: string, format: password, minLength: 8 }
+        rol_id: { type: string, format: uuid }
+        is_active: { type: boolean, default: true }
+
+    UsuarioUpdate:
+      type: object
+      properties:
+        nombre: { type: string, maxLength: 255 }
+        rol_id: { type: string, format: uuid }
+        is_active: { type: boolean }
+
+    PreferenciaUsuario:
+      type: object
+      properties:
+        tema: { type: string, enum: [light, dark, system], default: system }
+        idioma: { type: string, enum: [es, en], default: es }
+        timezone: { type: string, default: America/Bogota }
+        notificaciones_email: { type: boolean, default: true }
+
+    Rol:
+      type: object
+      required: [id, codigo, nombre, tenant_id]
+      properties:
+        id: { type: string, format: uuid }
+        tenant_id: { type: string, format: uuid }
+        codigo: { type: string, description: Ej. ADMIN_EMPRESA, CONTADOR }
+        nombre: { type: string }
+        descripcion: { type: string }
+        is_system: { type: boolean, description: Rol del sistema (no editable) }
+
+    RolCreate:
+      type: object
+      required: [codigo, nombre]
+      properties:
+        codigo: { type: string }
+        nombre: { type: string }
+        descripcion: { type: string }
+
+    Permiso:
+      type: object
+      required: [codigo, nombre]
+      properties:
+        codigo: { type: string, description: 'Scope: <recurso>:<accion> (ej. budget:cdp:read)' }
+        nombre: { type: string }
+        descripcion: { type: string }
+        grupo: { type: string, description: Agrupación funcional }
+
+    JWKS:
+      type: object
+      required: [keys]
+      properties:
+        keys:
+          type: array
+          items: { $ref: '#/components/schemas/JWK' }
+
+    JWK:
+      type: object
+      required: [kty, use, kid, alg, n, e]
+      properties:
+        kty: { type: string, enum: [RSA] }
+        use: { type: string, enum: [sig] }
+        kid: { type: string, description: Key ID }
+        alg: { type: string, enum: [RS256] }
+        n: { type: string, description: Modulus base64url }
+        e: { type: string, description: Exponent base64url }

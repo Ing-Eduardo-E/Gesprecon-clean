@@ -1,0 +1,57 @@
+/**
+ * Estilos personalizados para componentes de filtros GESPRECON
+ * Estos estilos complementan el sistema de diseño definido en theme.ts
+ */
+
+/* Contenedor de filtros con fondo azul claro */
+.gesprecon-filter-container {
+  @apply bg-blue-50 dark:bg-slate-800/80 rounded-xl p-4 
+         border border-blue-100 dark:border-slate-700/60
+         transition-colors duration-200;
+}
+
+/* Contenedor compacto de filtros */
+.gesprecon-filter-container-compact {
+  @apply bg-blue-50 dark:bg-slate-800/80 rounded-lg p-3
+         border border-blue-100 dark:border-slate-700/60
+         transition-colors duration-200;
+}
+
+/* Input de búsqueda con fondo verde claro */
+.gesprecon-filter-search-input {
+  @apply bg-green-50 dark:bg-slate-700/60 
+         border-green-200 dark:border-slate-600
+         text-slate-900 dark:text-slate-100
+         placeholder:text-slate-500 dark:placeholder:text-slate-400
+         focus:ring-green-400 dark:focus:ring-green-500
+         transition-colors duration-200;
+}
+
+/* Select/Dropdown con fondo verde claro */
+.gesprecon-filter-select-trigger {
+  @apply bg-green-50 dark:bg-slate-700/60 
+         border-green-200 dark:border-slate-600
+         text-slate-900 dark:text-slate-100
+         transition-colors duration-200;
+}
+
+/* Hover effect para items de select */
+.gesprecon-filter-select-item:hover {
+  @apply bg-green-100 dark:bg-slate-600/60;
+}
+
+/* Botones de filtro */
+.gesprecon-filter-button {
+  @apply bg-white dark:bg-slate-700 
+         border border-slate-200 dark:border-slate-600
+         text-slate-700 dark:text-slate-200
+         hover:bg-slate-50 dark:hover:bg-slate-600
+         transition-all duration-200;
+}
+
+.gesprecon-filter-button-active {
+  @apply bg-blue-500 dark:bg-blue-600 
+         border-blue-500 dark:border-blue-500
+         text-white
+         hover:bg-blue-600 dark:hover:bg-blue-500;
+}

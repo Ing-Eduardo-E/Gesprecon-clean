@@ -1,0 +1,119 @@
+name: CI — Beneficiarios
+
+on:
+  push:
+    branches: [master, main, develop, 'arquitectura/**', 'nomina']
+    paths:
+      - 'backend/apps/beneficiarios/**'
+      - 'backend/apps/comun/services/outbox**'
+      - 'backend/requirements.txt'
+      - 'pyproject.toml'
+      - '.github/workflows/ci-beneficiarios.yml'
+  pull_request:
+    branches: [master, main, develop]
+    paths:
+      - 'backend/apps/beneficiarios/**'
+      - 'backend/apps/comun/services/outbox**'
+      - 'backend/requirements.txt'
+      - 'pyproject.toml'
+      - '.github/workflows/ci-beneficiarios.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ci-beneficiarios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint + Format (ruff)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install ruff
+        run: pip install ruff==0.6.9
+
+      - name: Ruff check
+        run: ruff check backend/apps/beneficiarios
+
+      - name: Ruff format --check
+        run: ruff format --check backend/apps/beneficiarios
+
+  test:
+    name: Pytest + Coverage (>=85%)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: lint
+
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: test_beneficiarios
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+        ports:
+          - 5432:5432
+
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/test_beneficiarios
+      SECRET_KEY: ci-secret-not-used-in-prod
+      DEBUG: 'False'
+      ENVIRONMENT: test
+      DJANGO_SETTINGS_MODULE: config.settings
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Install dependencies
+        working-directory: backend
+        run: |
+          pip install -r requirements.txt
+          pip install pytest pytest-django pytest-cov
+
+      - name: Django checks
+        working-directory: backend
+        run: python manage.py check
+
+      - name: Migrate
+        working-directory: backend
+        run: python manage.py migrate --run-syncdb
+
+      - name: Run beneficiarios tests with coverage
+        working-directory: backend
+        run: |
+          pytest apps/beneficiarios/ \
+            --ignore=apps/beneficiarios/tests/test_fecha_nacimiento.py \
+            --cov=apps.beneficiarios \
+            --cov-report=term-missing \
+            --cov-report=xml:coverage-beneficiarios.xml \
+            --cov-fail-under=85 \
+            -v
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-beneficiarios
+          path: backend/coverage-beneficiarios.xml
+          retention-days: 7

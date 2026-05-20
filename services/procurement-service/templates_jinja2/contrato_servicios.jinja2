@@ -1,0 +1,16 @@
+{# Contrato de prestación de servicios — Ley 80/1993 art. 32 num. 3 #}
+<h1>CONTRATO DE PRESTACIÓN DE SERVICIOS No. {{ contrato.numero }}</h1>
+<p>Entre <strong>{{ entidad.nombre }}</strong> y <strong>{{ contratista.nombre }}</strong>
+se celebra contrato por {{ contrato.valor | currency_cop }} con plazo de
+{{ contrato.plazo_meses }} meses.</p>
+
+<h2>Objeto</h2>
+<p>{{ contrato.objeto }}</p>
+
+<h2>Actividades</h2>
+<ol>
+{% for a in contrato.actividades %}<li>{{ a }}</li>{% endfor %}
+</ol>
+
+<h2>Forma de pago</h2>
+<p>{{ contrato.forma_pago }}</p>

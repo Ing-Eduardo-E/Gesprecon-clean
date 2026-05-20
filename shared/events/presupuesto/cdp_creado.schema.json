@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gesprecon.example/events/presupuesto/cdp_creado.v1.schema.json",
+  "title": "presupuesto.cdp.creado.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["cdp_id", "gasto_id", "valor", "fecha", "tenant_id"],
+  "properties": {
+    "cdp_id":    { "type": "string", "format": "uuid" },
+    "gasto_id":  { "type": "string", "format": "uuid" },
+    "valor":     { "type": "string", "pattern": "^-?\\d+\\.\\d{2}$" },
+    "fecha":     { "type": "string", "format": "date" },
+    "tenant_id": { "type": "string", "format": "uuid" }
+  }
+}

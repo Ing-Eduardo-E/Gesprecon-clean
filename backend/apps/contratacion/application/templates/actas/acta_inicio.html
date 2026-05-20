@@ -1,0 +1,454 @@
+{% extends "base/base_document.html" %}
+
+{% block title %}Acta de Inicio - Contrato {{ contrato.numero }}{% endblock %}
+
+{% block document_title %}ACTA DE INICIO<br>CONTRATO No. {{ contrato.numero }}{% endblock %}
+
+{% block content %}
+<!-- INFORMACIÓN DEL ACTA -->
+<div class="clausula">
+    <div class="info-block">
+        <table style="border: none;">
+            <tr>
+                <td style="width: 30%; border: none; font-weight: bold;">Acta de Inicio No:</td>
+                <td style="border: none;">{{ acta.numero_acta }}</td>
+            </tr>
+            <tr>
+                <td style="border: none; font-weight: bold;">Fecha del Acta:</td>
+                <td style="border: none;">{{ acta.fecha_acta|fecha_larga }}</td>
+            </tr>
+            <tr>
+                <td style="border: none; font-weight: bold;">Lugar:</td>
+                <td style="border: none;">{{ acta.lugar_suscripcion }}</td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<!-- 1. PARTES INTERVINIENTES -->
+<div class="clausula">
+    <div class="clausula-titulo">1. PARTES INTERVINIENTES</div>
+    <div class="clausula-contenido">
+        <p>
+            En {{ acta.lugar_suscripcion }}, siendo las {{ acta.hora_suscripcion }}, se reunieron:
+        </p>
+
+        <h3>Por parte de EL CONTRATANTE:</h3>
+        <ul>
+            <li>
+                <strong>{{ responsables.ordenador_gasto.nombre|upper }}</strong><br>
+                {{ responsables.ordenador_gasto.cargo }}<br>
+                {{ responsables.ordenador_gasto.tipo_identificacion }}: {{ responsables.ordenador_gasto.identificacion }}
+            </li>
+            <li>
+                <strong>{{ supervisor.nombre_completo|upper }}</strong><br>
+                {{ supervisor.cargo }} - Supervisor del Contrato<br>
+                {{ supervisor.tipo_identificacion }}: {{ supervisor.identificacion }}
+            </li>
+        </ul>
+
+        <h3>Por parte de EL CONTRATISTA:</h3>
+        <ul>
+            <li>
+                <strong>{{ contratista.nombre_completo|upper }}</strong><br>
+                {{ contratista.tipo_identificacion }}: {{ contratista.identificacion }}<br>
+                Dirección: {{ contratista.direccion }}<br>
+                Teléfono: {{ contratista.telefono }} | Email: {{ contratista.email }}
+            </li>
+        </ul>
+    </div>
+</div>
+
+<!-- 2. INFORMACIÓN DEL CONTRATO -->
+<div class="clausula">
+    <div class="clausula-titulo">2. INFORMACIÓN DEL CONTRATO</div>
+    <div class="clausula-contenido">
+        <table>
+            <tr>
+                <td style="width: 35%; font-weight: bold;">Número de Contrato:</td>
+                <td>{{ contrato.numero }}</td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Fecha de Suscripción:</td>
+                <td>{{ contrato.fecha_suscripcion|fecha_larga }}</td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Objeto del Contrato:</td>
+                <td>{{ contrato.objeto }}</td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Valor Total:</td>
+                <td><strong>{{ contrato.valor_total|moneda }}</strong> ({{ contrato.valor_total_letras }})</td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Plazo de Ejecución:</td>
+                <td>{{ contrato.plazo_dias }} días calendario ({{ contrato.plazo_meses }} meses)</td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Modalidad de Selección:</td>
+                <td>{{ contrato.modalidad_seleccion_display }}</td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<!-- 3. REQUISITOS DE PERFECCIONAMIENTO -->
+<div class="clausula">
+    <div class="clausula-titulo">3. VERIFICACIÓN DE REQUISITOS DE PERFECCIONAMIENTO Y EJECUCIÓN</div>
+    <div class="clausula-contenido">
+        <p>
+            Se verificó el cumplimiento de los siguientes requisitos de perfeccionamiento, legalización y ejecución
+            del contrato, de conformidad con lo establecido en la Ley 80 de 1993 y el Decreto 1082 de 2015:
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 10%;">No.</th>
+                    <th style="width: 55%;">Requisito</th>
+                    <th style="width: 20%;">Estado</th>
+                    <th style="width: 15%;">Fecha</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="text-align: center;">1</td>
+                    <td>Firma del Contrato por las partes</td>
+                    <td style="text-align: center; font-weight: bold; color: green;">✓ Cumplido</td>
+                    <td>{{ contrato.fecha_suscripcion|fecha }}</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center;">2</td>
+                    <td>Registro Presupuestal (RP No. {{ presupuestal.numero_rp }})</td>
+                    <td style="text-align: center; font-weight: bold; color: green;">✓ Cumplido</td>
+                    <td>{{ presupuestal.fecha_expedicion|fecha }}</td>
+                </tr>
+                {% if garantias %}
+                <tr>
+                    <td style="text-align: center;">3</td>
+                    <td>Aprobación de Garantías</td>
+                    <td style="text-align: center; font-weight: bold; color: green;">✓ Cumplido</td>
+                    <td>{{ acta.fecha_aprobacion_garantias|fecha }}</td>
+                </tr>
+                {% endif %}
+                <tr>
+                    <td style="text-align: center;">{{ garantias|length + 3 }}</td>
+                    <td>Publicación en SECOP II</td>
+                    <td style="text-align: center; font-weight: bold; color: green;">✓ Cumplido</td>
+                    <td>{{ acta.fecha_publicacion_secop|fecha }}</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center;">{{ garantias|length + 4 }}</td>
+                    <td>Afiliación a Seguridad Social (EPS, AFP, ARL)</td>
+                    <td style="text-align: center; font-weight: bold; color: green;">✓ Cumplido</td>
+                    <td>{{ acta.fecha_afiliacion_ss|fecha }}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p style="margin-top: 15px;">
+            <strong>Conclusión:</strong> Habiéndose cumplido todos los requisitos de perfeccionamiento, legalización
+            y ejecución del contrato, se procede a dar inicio formal a las actividades contractuales.
+        </p>
+    </div>
+</div>
+
+<!-- 4. GARANTÍAS CONSTITUIDAS -->
+{% if garantias %}
+<div class="clausula">
+    <div class="clausula-titulo">4. GARANTÍAS CONSTITUIDAS</div>
+    <div class="clausula-contenido">
+        <p>EL CONTRATISTA constituyó las siguientes garantías a favor de EL CONTRATANTE:</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 25%;">Tipo de Garantía</th>
+                    <th style="width: 20%;">Aseguradora</th>
+                    <th style="width: 15%;">Póliza No.</th>
+                    <th style="width: 15%;">Valor</th>
+                    <th style="width: 25%;">Vigencia</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for garantia in garantias %}
+                <tr>
+                    <td>{{ garantia.tipo_garantia_display }}</td>
+                    <td>{{ garantia.aseguradora }}</td>
+                    <td>{{ garantia.numero_poliza }}</td>
+                    <td>{{ garantia.valor_asegurado|moneda }}</td>
+                    <td>
+                        Desde: {{ garantia.fecha_expedicion|fecha }}<br>
+                        Hasta: {{ garantia.fecha_vencimiento|fecha }}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <p style="margin-top: 10px;">
+            <strong>Estado:</strong> Las garantías fueron revisadas y aprobadas por la oficina jurídica
+            el {{ acta.fecha_aprobacion_garantias|fecha }}.
+        </p>
+    </div>
+</div>
+{% endif %}
+
+<!-- 5. FECHAS DE EJECUCIÓN -->
+<div class="clausula">
+    <div class="clausula-titulo">5. PLAZO Y FECHAS DE EJECUCIÓN</div>
+    <div class="clausula-contenido">
+        <div class="info-block">
+            <table style="border: none;">
+                <tr>
+                    <td style="width: 35%; border: none; font-weight: bold;">Fecha de Inicio:</td>
+                    <td style="border: none;"><strong>{{ contrato.fecha_inicio|fecha_larga }}</strong></td>
+                </tr>
+                <tr>
+                    <td style="border: none; font-weight: bold;">Fecha de Terminación:</td>
+                    <td style="border: none;"><strong>{{ contrato.fecha_terminacion|fecha_larga }}</strong></td>
+                </tr>
+                <tr>
+                    <td style="border: none; font-weight: bold;">Plazo Total:</td>
+                    <td style="border: none;"><strong>{{ contrato.plazo_dias }} días calendario</strong></td>
+                </tr>
+                <tr>
+                    <td style="border: none; font-weight: bold;">Lugar de Ejecución:</td>
+                    <td style="border: none;">{{ contrato.lugar_ejecucion }}</td>
+                </tr>
+            </table>
+        </div>
+
+        <p>
+            El plazo de ejecución comenzará a contarse a partir de la fecha de suscripción de la presente acta
+            y culminará el {{ contrato.fecha_terminacion|fecha_larga }}, salvo suspensiones o prórrogas que
+            puedan presentarse durante la ejecución del contrato.
+        </p>
+    </div>
+</div>
+
+<!-- 6. CRONOGRAMA DE ACTIVIDADES -->
+<div class="clausula">
+    <div class="clausula-titulo">6. CRONOGRAMA DE ACTIVIDADES</div>
+    <div class="clausula-contenido">
+        <p>
+            EL CONTRATISTA se compromete a ejecutar el objeto contractual de acuerdo con el siguiente cronograma:
+        </p>
+
+        {% if acta.cronograma_actividades %}
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 10%;">Fase</th>
+                    <th style="width: 40%;">Actividad</th>
+                    <th style="width: 20%;">Fecha Inicio</th>
+                    <th style="width: 20%;">Fecha Fin</th>
+                    <th style="width: 10%;">Días</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for actividad in acta.cronograma_actividades %}
+                <tr>
+                    <td style="text-align: center;">{{ actividad.fase }}</td>
+                    <td>{{ actividad.descripcion }}</td>
+                    <td>{{ actividad.fecha_inicio|fecha }}</td>
+                    <td>{{ actividad.fecha_fin|fecha }}</td>
+                    <td style="text-align: center;">{{ actividad.duracion_dias }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% endif %}
+    </div>
+</div>
+
+<!-- 7. CRONOGRAMA DE PAGOS -->
+<div class="clausula">
+    <div class="clausula-titulo">7. CRONOGRAMA DE PAGOS</div>
+    <div class="clausula-contenido">
+        <p>Los pagos se realizarán de acuerdo con el siguiente cronograma:</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 10%;">Cuota</th>
+                    <th style="width: 30%;">Concepto</th>
+                    <th style="width: 20%;">Valor</th>
+                    <th style="width: 15%;">%</th>
+                    <th style="width: 25%;">Fecha Estimada</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pago in cronograma_pagos %}
+                <tr>
+                    <td style="text-align: center;">{{ pago.numero_cuota }}</td>
+                    <td>{{ pago.concepto }}</td>
+                    <td style="text-align: right;">{{ pago.valor|moneda }}</td>
+                    <td style="text-align: right;">{{ pago.porcentaje }}%</td>
+                    <td>{{ pago.fecha_pago|fecha }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr style="font-weight: bold; background-color: #e9e9e9;">
+                    <td colspan="2">VALOR TOTAL</td>
+                    <td style="text-align: right;">{{ contrato.valor_total|moneda }}</td>
+                    <td style="text-align: right;">100%</td>
+                    <td></td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>
+
+<!-- 8. OBLIGACIONES DEL CONTRATISTA -->
+<div class="clausula">
+    <div class="clausula-titulo">8. PRINCIPALES OBLIGACIONES DEL CONTRATISTA</div>
+    <div class="clausula-contenido">
+        <p>EL CONTRATISTA se compromete a dar cumplimiento a las siguientes obligaciones principales:</p>
+        <ol>
+            {% for obligacion in contrato.obligaciones_contratista|slice:":5" %}
+            <li>{{ obligacion }}</li>
+            {% endfor %}
+        </ol>
+        <p><em>(Las demás obligaciones se encuentran consignadas en el contrato suscrito)</em></p>
+    </div>
+</div>
+
+<!-- 9. SUPERVISIÓN -->
+<div class="clausula">
+    <div class="clausula-titulo">9. SUPERVISIÓN DEL CONTRATO</div>
+    <div class="clausula-contenido">
+        <p>
+            De conformidad con lo establecido en el contrato, la supervisión estará a cargo de:
+        </p>
+
+        <div class="info-block">
+            <strong>{{ supervisor.nombre_completo|upper }}</strong><br>
+            {{ supervisor.cargo }}<br>
+            {{ supervisor.tipo_identificacion }}: {{ supervisor.identificacion }}<br>
+            Email: {{ supervisor.email }} | Tel: {{ supervisor.telefono }}
+        </div>
+
+        <p style="margin-top: 15px;">
+            El supervisor ejercerá las funciones de control y vigilancia sobre la ejecución del contrato,
+            verificando el cumplimiento de las obligaciones contractuales y la calidad de los servicios prestados.
+        </p>
+    </div>
+</div>
+
+<!-- 10. MECANISMOS DE COMUNICACIÓN -->
+<div class="clausula">
+    <div class="clausula-titulo">10. MECANISMOS DE COMUNICACIÓN</div>
+    <div class="clausula-contenido">
+        <p>Las comunicaciones entre las partes se realizarán a través de los siguientes medios:</p>
+
+        <h3>Datos de contacto de EL CONTRATANTE:</h3>
+        <ul>
+            <li>Entidad: {{ empresa.razon_social }}</li>
+            <li>Dirección: {{ empresa.direccion }}</li>
+            <li>Teléfono: {{ empresa.telefono }}</li>
+            <li>Email: {{ empresa.email }}</li>
+        </ul>
+
+        <h3>Datos de contacto de EL CONTRATISTA:</h3>
+        <ul>
+            <li>Nombre: {{ contratista.nombre_completo }}</li>
+            <li>Dirección: {{ contratista.direccion }}</li>
+            <li>Teléfono: {{ contratista.telefono }}</li>
+            <li>Email: {{ contratista.email }}</li>
+        </ul>
+
+        <h3>Datos de contacto del Supervisor:</h3>
+        <ul>
+            <li>Nombre: {{ supervisor.nombre_completo }}</li>
+            <li>Cargo: {{ supervisor.cargo }}</li>
+            <li>Teléfono: {{ supervisor.telefono }}</li>
+            <li>Email: {{ supervisor.email }}</li>
+        </ul>
+    </div>
+</div>
+
+<!-- 11. ACUERDOS Y COMPROMISOS -->
+<div class="clausula">
+    <div class="clausula-titulo">11. ACUERDOS Y COMPROMISOS ESPECIALES</div>
+    <div class="clausula-contenido">
+        {% if acta.acuerdos_especiales %}
+        {{ acta.acuerdos_especiales }}
+        {% else %}
+        <p>No se establecieron acuerdos o compromisos especiales adicionales a los contemplados en el contrato.</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- 12. OBSERVACIONES -->
+<div class="clausula">
+    <div class="clausula-titulo">12. OBSERVACIONES</div>
+    <div class="clausula-contenido">
+        {% if acta.observaciones %}
+        {{ acta.observaciones }}
+        {% else %}
+        <p>Sin observaciones.</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- 13. CONSTANCIAS FINALES -->
+<div class="clausula">
+    <div class="clausula-titulo">13. CONSTANCIAS FINALES</div>
+    <div class="clausula-contenido">
+        <p>
+            En constancia de lo anterior, las partes suscriben la presente acta en {{ acta.lugar_suscripcion }},
+            el {{ acta.fecha_acta|fecha_larga }}, en tres (3) ejemplares del mismo tenor y valor.
+        </p>
+
+        <p style="margin-top: 15px;">
+            <strong>Declaración:</strong> Las partes manifiestan que han leído y comprendido el contenido del
+            presente acta y se comprometen a dar cumplimiento a lo establecido en el contrato y en la presente
+            acta de inicio.
+        </p>
+    </div>
+</div>
+
+<!-- Metadatos -->
+<div class="metadata">
+    <strong>Información del Acta:</strong><br>
+    Acta de Inicio No. {{ acta.numero_acta }} - Contrato {{ contrato.numero }}<br>
+    Generada automáticamente por GESPRECON el {{ metadata.fecha_generacion|fecha }}<br>
+    Estado del Contrato: {{ contrato.estado_display }} | Vigencia {{ metadata.vigencia }}
+</div>
+
+{% endblock %}
+
+{% block firmas %}
+<div class="page-break"></div>
+<div class="firmas no-break">
+    <h2 class="text-center" style="margin-bottom: 80px;">FIRMAS DEL ACTA DE INICIO</h2>
+
+    <div class="firma-bloque">
+        <div class="firma-linea">
+            <div class="firma-nombre">{{ responsables.ordenador_gasto.nombre|upper }}</div>
+            <div class="firma-cargo">{{ responsables.ordenador_gasto.cargo }}</div>
+            <div class="firma-cargo">{{ responsables.ordenador_gasto.tipo_identificacion }}: {{ responsables.ordenador_gasto.identificacion }}</div>
+            <div class="firma-cargo" style="margin-top: 10px;"><strong>EL CONTRATANTE</strong></div>
+        </div>
+    </div>
+
+    <div class="firma-bloque" style="float: right;">
+        <div class="firma-linea">
+            <div class="firma-nombre">{{ contratista.nombre_completo|upper }}</div>
+            <div class="firma-cargo">{{ contratista.tipo_identificacion }}: {{ contratista.identificacion }}</div>
+            <div class="firma-cargo" style="margin-top: 10px;"><strong>EL CONTRATISTA</strong></div>
+        </div>
+    </div>
+
+    <div style="clear: both; margin-top: 100px; text-align: center;">
+        <div class="firma-linea" style="width: 50%; margin: 0 auto;">
+            <div class="firma-nombre">{{ supervisor.nombre_completo|upper }}</div>
+            <div class="firma-cargo">{{ supervisor.cargo }}</div>
+            <div class="firma-cargo">{{ supervisor.tipo_identificacion }}: {{ supervisor.identificacion }}</div>
+            <div class="firma-cargo" style="margin-top: 10px;"><strong>SUPERVISOR DEL CONTRATO</strong></div>
+        </div>
+    </div>
+</div>
+{% endblock %}

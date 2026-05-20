@@ -1,0 +1,68 @@
+[project]
+name = "gesprecon-platform"
+version = "0.1.0"
+description = "Gesprecon — monorepo de servicios independientes (workspace coordinator)"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = []
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = [
+    "services/core-platform",
+    "services/iam-service",
+    "services/presupuesto-service",
+    "services/procurement-service",
+    "services/contabilidad-service",
+    "shared/gesprecon_commons",
+]
+
+[tool.uv.sources]
+gesprecon-commons = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "ruff>=0.7",
+    "pyright>=1.1",
+    "pre-commit>=4",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = [
+    "**/migrations/**",
+    "**/node_modules/**",
+    "backend",
+    "frontend",
+    "venv",
+    ".venv",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N", "S", "C4", "DJ"]
+ignore = [
+    "S101",   # assert usado en tests
+    "S104",   # 0.0.0.0 bind acceptable en docker dev
+]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S", "B", "E501", "C408"]
+"**/settings*.py" = ["S105", "S106"]
+"**/models/**" = ["DJ001", "DJ012"]
+"**/models.py" = ["DJ001", "DJ012"]
+
+[tool.pyright]
+pythonVersion = "3.11"
+pythonPlatform = "All"
+typeCheckingMode = "basic"
+exclude = [
+    "**/migrations",
+    "**/node_modules",
+    "backend",
+    "frontend",
+    "venv",
+    ".venv",
+]

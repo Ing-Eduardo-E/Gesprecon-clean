@@ -1,0 +1,25 @@
+################################################################################
+# docker-compose.override.yml — Overrides automáticos para desarrollo local.
+#
+# Docker Compose lo combina con docker-compose.yml por defecto en `docker compose up`.
+# Cambios respecto al stack de producción:
+#   - Expone los puertos directos de los servicios (sin pasar por traefik)
+#   - DEBUG=False mantenido (usamos settings.prod para validar la imagen real),
+#     pero SECURE_SSL_REDIRECT=False y ALLOWED_HOSTS abiertos para localhost.
+################################################################################
+
+services:
+
+  core-platform:
+    ports:
+      - "8001:8000"   # http://localhost:8001/healthz/
+    environment:
+      DEBUG: "False"
+      LOG_LEVEL: DEBUG
+
+  iam-service:
+    ports:
+      - "8002:8000"   # http://localhost:8002/healthz/
+    environment:
+      DEBUG: "False"
+      LOG_LEVEL: DEBUG

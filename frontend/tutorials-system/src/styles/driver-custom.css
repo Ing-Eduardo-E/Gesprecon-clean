@@ -1,0 +1,45 @@
+/**
+ * Estilos personalizados para Driver.js - GESPRECON
+ */
+
+.gesprecon-tutorial-popover {
+  border-radius: 0.75rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.driver-popover-title {
+  color: #1e40af;
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.driver-popover-description {
+  color: #475569;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.driver-popover-next-btn {
+  background: linear-gradient(135deg, #0066cc 0%, #004499 100%);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+}
+
+.driver-popover-next-btn:hover {
+  background: linear-gradient(135deg, #004499 0%, #003377 100%);
+  transform: translateY(-1px);
+}
+
+.driver-popover-prev-btn {
+  background: #f1f5f9;
+  color: #475569;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+}
+
+.driver-overlay {
+  background-color: rgba(0, 0, 0, 0.6);
+}

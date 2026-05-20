@@ -1,0 +1,117 @@
+/* NotasEFPage — External CSS classes */
+.nef-page {
+    padding: 1.5rem;
+    color: var(--cont-sidebar-text, #e5e5e5);
+}
+
+.nef-card {
+    background-color: var(--cont-sidebar-bg, #141414);
+    border: 1px solid var(--cont-sidebar-border, #2a2a2a);
+    border-radius: 8px;
+}
+
+.nef-input {
+    background-color: var(--cont-bg, #0F0F0F);
+    border: 1px solid var(--cont-sidebar-border, #2a2a2a);
+    border-radius: 4px;
+    color: var(--cont-sidebar-text, #e5e5e5);
+    padding: 6px 10px;
+    font-size: 13px;
+    width: 100%;
+    outline: none;
+}
+
+.nef-textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.nef-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: var(--cont-sidebar-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.nef-label--inline {
+    margin-bottom: 0;
+}
+
+.nef-accent-dot {
+    background-color: #4ADE80;
+}
+
+.nef-text-accent {
+    color: #4ADE80;
+}
+
+.nef-text-active {
+    color: var(--cont-sidebar-text-active, #fff);
+}
+
+.nef-text-muted {
+    color: var(--cont-sidebar-text-muted);
+}
+
+.nef-border-muted {
+    border-color: var(--cont-sidebar-border);
+}
+
+.nef-btn-primary {
+    background-color: #4ADE80;
+    color: #1A1A1A;
+}
+
+.nef-btn-primary:disabled {
+    opacity: 0.5;
+}
+
+.nef-btn-secondary {
+    border-color: var(--cont-sidebar-border);
+    color: var(--cont-sidebar-text-muted);
+}
+
+.nef-btn-edit {
+    border-color: var(--cont-sidebar-border);
+    color: #4ADE80;
+}
+
+.nef-btn-delete {
+    border-color: rgba(239, 68, 68, 0.3);
+    color: #EF4444;
+}
+
+.nef-spinner {
+    border-color: #4ADE80;
+    border-right-color: transparent;
+}
+
+.nef-table-header {
+    background-color: rgba(74, 222, 128, 0.04);
+}
+
+.nef-table-row {
+    border-color: var(--cont-sidebar-border);
+}
+
+.nef-badge {
+    background-color: rgba(74, 222, 128, 0.1);
+    color: #4ADE80;
+}
+
+.nef-text-published {
+    color: #4ADE80;
+}
+
+.nef-text-draft {
+    color: #EF4444;
+}
+
+.nef-checkbox {
+    accent-color: #4ADE80;
+    width: 16px;
+    height: 16px;
+}

@@ -1,0 +1,78 @@
+name: Deploy to Production
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Run Tests
+    uses: ./.github/workflows/tests.yml
+
+  deploy-notification:
+    name: Deployment Notification
+    runs-on: ubuntu-latest
+    needs: test
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Get commit info
+        id: commit
+        run: |
+          echo "message=$(git log -1 --pretty=%B)" >> $GITHUB_OUTPUT
+          echo "author=$(git log -1 --pretty=%an)" >> $GITHUB_OUTPUT
+          echo "sha=$(git log -1 --pretty=%h)" >> $GITHUB_OUTPUT
+      
+      - name: Notify deployment start
+        run: |
+          echo "🚀 Deploying to PRODUCTION"
+          echo "📝 Commit: ${{ steps.commit.outputs.message }}"
+          echo "👤 Author: ${{ steps.commit.outputs.author }}"
+          echo "🔖 SHA: ${{ steps.commit.outputs.sha }}"
+          echo ""
+          echo "Railway will automatically deploy from the main branch"
+          echo "Check deployment status at: https://railway.app"
+
+  deploy-backend:
+    name: Backend Deployment (Railway)
+    runs-on: ubuntu-latest
+    needs: test
+    
+    steps:
+      - name: Railway Auto-Deploy
+        run: |
+          echo "✅ Railway is configured to auto-deploy from main branch"
+          echo "The deployment will start automatically"
+          echo "Monitor at: https://railway.app/project/gesprecon"
+
+  deploy-frontend:
+    name: Frontend Deployment (Vercel)
+    runs-on: ubuntu-latest
+    needs: test
+    
+    steps:
+      - name: Vercel Auto-Deploy
+        run: |
+          echo "✅ Vercel is configured to auto-deploy from main branch"
+          echo "The deployment will start automatically"
+          echo "Monitor at: https://vercel.com/dashboard"
+
+  deployment-complete:
+    name: Deployment Complete
+    runs-on: ubuntu-latest
+    needs: [deploy-backend, deploy-frontend]
+    
+    steps:
+      - name: Summary
+        run: |
+          echo "✨ Deployment to PRODUCTION initiated successfully!"
+          echo ""
+          echo "📋 Next Steps:"
+          echo "1. Check Railway dashboard for backend deployment status"
+          echo "2. Check Vercel dashboard for frontend deployment status"
+          echo "3. Test the production URLs once deployed"
+          echo "4. Monitor logs for any errors"

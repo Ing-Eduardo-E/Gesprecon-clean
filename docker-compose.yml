@@ -1,0 +1,169 @@
+################################################################################
+# Gesprecon monorepo — stack local de desarrollo (F2.0 / A3)
+#
+# Servicios:
+#   - postgres   : 1 instancia, 2 databases (core_platform_db, iam_db)
+#   - redis      : cache + Streams (outbox)
+#   - traefik    : gateway v3 (rutas vía labels)
+#   - mailhog    : SMTP dev + UI
+#   - core-platform : stub HTTP (Django real en B1+)
+#   - iam-service   : stub HTTP (Django real en C1+)
+#
+# Uso:
+#   docker compose up -d
+#   docker compose ps
+#   curl http://core.gesprecon.localhost/healthz
+#   curl http://iam.gesprecon.localhost/healthz
+#   Traefik dashboard: http://localhost:8080
+#   Mailhog UI:        http://localhost:8025
+#
+# Hosts locales sugeridos (agregar a C:\Windows\System32\drivers\etc\hosts):
+#   127.0.0.1 core.gesprecon.localhost iam.gesprecon.localhost gw.gesprecon.localhost
+################################################################################
+
+name: gesprecon
+
+networks:
+  gesprecon_net:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  redis_data:
+  traefik_logs:
+
+services:
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: gesprecon_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: gesprecon
+      POSTGRES_PASSWORD: dev_password_change_me
+      POSTGRES_DB: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gesprecon -d postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks: [gesprecon_net]
+
+  redis:
+    image: redis:7-alpine
+    container_name: gesprecon_redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks: [gesprecon_net]
+
+  mailhog:
+    image: mailhog/mailhog:v1.0.1
+    container_name: gesprecon_mailhog
+    restart: unless-stopped
+    ports:
+      - "1025:1025"   # SMTP
+      - "8025:8025"   # UI web
+    networks: [gesprecon_net]
+
+  traefik:
+    image: traefik:v3.5
+    container_name: gesprecon_traefik
+    restart: unless-stopped
+    command:
+      - "--configFile=/etc/traefik/traefik.yml"
+    ports:
+      - "80:80"
+      - "8080:8080"   # dashboard (dev only)
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./docker/traefik/traefik.yml:/etc/traefik/traefik.yml:ro
+      - ./docker/traefik/dynamic.yml:/etc/traefik/dynamic.yml:ro
+      - traefik_logs:/var/log/traefik
+    networks: [gesprecon_net]
+    depends_on:
+      - core-platform
+      - iam-service
+
+  core-platform:
+    build:
+      context: .
+      dockerfile: services/core-platform/Dockerfile
+    image: gesprecon/core-platform:dev
+    container_name: gesprecon_core_platform
+    restart: unless-stopped
+    environment:
+      SERVICE_NAME: core-platform
+      PORT: "8000"
+      DJANGO_SETTINGS_MODULE: core_platform.settings.prod
+      SECRET_KEY: dev-only-secret-change-me
+      ALLOWED_HOSTS: "core.gesprecon.localhost,localhost,127.0.0.1,core-platform"
+      SECURE_SSL_REDIRECT: "False"
+      DATABASE_URL: postgresql://gesprecon:dev_password_change_me@postgres:5432/core_platform_db
+      REDIS_URL: redis://redis:6379/0
+      SMTP_HOST: mailhog
+      SMTP_PORT: "1025"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks: [gesprecon_net]
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: gesprecon_net
+      traefik.http.routers.core.rule: "Host(`core.gesprecon.localhost`)"
+      traefik.http.routers.core.entrypoints: web
+      traefik.http.routers.core.middlewares: "security-headers@file,rate-limit-dev@file"
+      traefik.http.services.core.loadbalancer.server.port: "8000"
+
+  iam-service:
+    build:
+      context: .
+      dockerfile: services/iam-service/Dockerfile
+    image: gesprecon/iam-service:dev
+    container_name: gesprecon_iam_service
+    restart: unless-stopped
+    environment:
+      SERVICE_NAME: iam-service
+      PORT: "8000"
+      DJANGO_SETTINGS_MODULE: iam_service.settings.prod
+      SECRET_KEY: dev-only-secret-change-me
+      ALLOWED_HOSTS: "iam.gesprecon.localhost,localhost,127.0.0.1,iam-service"
+      SECURE_SSL_REDIRECT: "False"
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_NAME: iam_db
+      DB_USER: gesprecon
+      DB_PASSWORD: dev_password_change_me
+      REDIS_URL: redis://redis:6379/1
+      JWT_ISSUER: iam.gesprecon.local
+      JWT_AUDIENCE: gesprecon-api
+      SMTP_HOST: mailhog
+      SMTP_PORT: "1025"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks: [gesprecon_net]
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: gesprecon_net
+      traefik.http.routers.iam.rule: "Host(`iam.gesprecon.localhost`)"
+      traefik.http.routers.iam.entrypoints: web
+      traefik.http.routers.iam.middlewares: "security-headers@file,rate-limit-dev@file"
+      traefik.http.services.iam.loadbalancer.server.port: "8000"

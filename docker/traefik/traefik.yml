@@ -1,0 +1,33 @@
+################################################################################
+# Traefik v3 — gateway de Gesprecon (dev)
+# Endurecimiento (TLS, mTLS, JWT plugin, rate limit serio) → F10
+################################################################################
+
+global:
+  checkNewVersion: false
+  sendAnonymousUsage: false
+
+api:
+  dashboard: true
+  insecure: true   # dev only — desactivar y proteger en prod
+
+log:
+  level: INFO
+
+accessLog:
+  filePath: "/var/log/traefik/access.log"
+  bufferingSize: 100
+
+entryPoints:
+  web:
+    address: ":80"
+  traefik:
+    address: ":8080"
+
+providers:
+  docker:
+    exposedByDefault: false        # solo servicios con label traefik.enable=true
+    network: gesprecon_net
+  file:
+    filename: /etc/traefik/dynamic.yml
+    watch: true

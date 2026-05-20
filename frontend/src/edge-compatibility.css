@@ -1,0 +1,202 @@
+/* Estilos adicionales para compatibilidad con Microsoft Edge */
+/* GESPRECON Edge Compatibility Layer */
+
+/* Clase específica para Edge */
+.browser-edge {
+  --edge-compat: true;
+}
+
+/* Fallbacks para backdrop-filter en Edge */
+@supports not (backdrop-filter: blur(1px)) {
+  .bg-white\/65 {
+    background-color: rgba(255, 255, 255, 0.85) !important;
+  }
+  
+  .bg-white\/70 {
+    background-color: rgba(255, 255, 255, 0.90) !important;
+  }
+  
+  .bg-white\/80 {
+    background-color: rgba(255, 255, 255, 0.95) !important;
+  }
+  
+  .bg-white\/90 {
+    background-color: rgba(255, 255, 255, 0.98) !important;
+  }
+  
+  .backdrop-blur-sm,
+  .backdrop-blur-md,
+  .backdrop-blur-lg {
+    background-color: rgba(255, 255, 255, 0.95) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  }
+}
+
+/* Específicamente para Edge - detectado por JavaScript */
+.browser-edge .backdrop-blur-sm,
+.browser-edge .backdrop-blur-md,
+.browser-edge .backdrop-blur-lg {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Mejorar gradientes para Edge */
+.bg-gradient-to-r {
+  background-image: -webkit-linear-gradient(left, var(--tw-gradient-stops));
+  background-image: -moz-linear-gradient(left, var(--tw-gradient-stops));
+  background-image: -o-linear-gradient(left, var(--tw-gradient-stops));
+  background-image: linear-gradient(to right, var(--tw-gradient-stops));
+}
+
+.bg-gradient-to-br {
+  background-image: -webkit-linear-gradient(top left, var(--tw-gradient-stops));
+  background-image: -moz-linear-gradient(top left, var(--tw-gradient-stops));
+  background-image: -o-linear-gradient(top left, var(--tw-gradient-stops));
+  background-image: linear-gradient(to bottom right, var(--tw-gradient-stops));
+}
+
+/* Mejorar sombras para Edge */
+.shadow-xl {
+  -webkit-box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  -moz-box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.shadow-2xl {
+  -webkit-box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  -moz-box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+/* Mejorar border-radius para Edge */
+.rounded-lg {
+  -webkit-border-radius: 0.5rem;
+  -moz-border-radius: 0.5rem;
+  border-radius: 0.5rem;
+}
+
+.rounded-xl {
+  -webkit-border-radius: 0.75rem;
+  -moz-border-radius: 0.75rem;
+  border-radius: 0.75rem;
+}
+
+/* Mejorar transformaciones para Edge */
+.transform {
+  -webkit-transform: translateZ(0);
+  -moz-transform: translateZ(0);
+  -ms-transform: translateZ(0);
+  transform: translateZ(0);
+}
+
+/* Mejorar transiciones para Edge */
+.transition-all {
+  -webkit-transition: all 0.15s ease-in-out;
+  -moz-transition: all 0.15s ease-in-out;
+  -o-transition: all 0.15s ease-in-out;
+  transition: all 0.15s ease-in-out;
+}
+
+.transition-colors {
+  -webkit-transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out;
+  -moz-transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out;
+  -o-transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out;
+  transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out;
+}
+
+/* Específico para SettingsPage */
+.browser-edge .settings-page-card {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  -webkit-box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1) !important;
+  -webkit-border-radius: 12px !important;
+  border-radius: 12px !important;
+}
+
+/* Específico para formulario de contraseña */
+.browser-edge .password-form-highlight {
+  position: relative;
+  border: 2px solid #2563eb !important;
+  background: linear-gradient(45deg, rgba(37, 99, 235, 0.05), rgba(124, 58, 237, 0.05)) !important;
+}
+
+.browser-edge .password-form-highlight::before {
+  display: none; /* Deshabilitar el pseudo-elemento en Edge */
+}
+
+/* Fallbacks específicos de Edge para custom properties */
+/* Usar detección de JavaScript en lugar de media queries deprecadas */
+.browser-edge .bg-gesprecon-primary-50 {
+  background-color: #eff6ff !important;
+}
+
+.browser-edge .bg-gesprecon-primary-100 {
+  background-color: #dbeafe !important;
+}
+
+.browser-edge .text-gesprecon-primary-600 {
+  color: #2563eb !important;
+}
+
+.browser-edge .border-gesprecon-neutral-200 {
+  border-color: #e2e8f0 !important;
+}
+
+.browser-edge .text-gesprecon-neutral-500 {
+  color: #64748b !important;
+}
+
+.browser-edge .bg-gesprecon-neutral-50 {
+  background-color: #f8fafc !important;
+}
+
+.browser-edge .text-gesprecon-neutral-900 {
+  color: #0f172a !important;
+}
+
+/* Estilos específicos para cards en Edge */
+.browser-edge .card {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 1px solid rgba(226, 232, 240, 0.8) !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Botones en Edge */
+.browser-edge .btn-primary {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+  border: 1px solid #1e40af !important;
+  color: white !important;
+}
+
+.browser-edge .btn-primary:hover {
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4) !important;
+}
+
+/* Botones específicos del formulario de contraseña */
+.browser-edge .password-form-highlight button[type="submit"] {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+  color: white !important;
+  border: 1px solid #1e40af !important;
+  font-weight: 600 !important;
+}
+
+.browser-edge .password-form-highlight button[type="submit"]:hover {
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4) !important;
+}
+
+/* Botones ghost mejorados para Edge */
+.browser-edge button[variant="ghost"] {
+  color: #475569 !important;
+  background-color: transparent !important;
+}
+
+.browser-edge button[variant="ghost"]:hover {
+  background-color: rgba(241, 245, 249, 0.8) !important;
+  color: #1e293b !important;
+}

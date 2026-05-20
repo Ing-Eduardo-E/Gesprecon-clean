@@ -1,0 +1,10 @@
+{# Acta de recepción a satisfacción #}
+<h1>ACTA DE RECEPCIÓN — CONTRATO {{ contrato.numero }}</h1>
+<p>El supervisor {{ supervision.responsable }} certifica la recepción a
+satisfacción de los productos/servicios objeto del contrato.</p>
+<h2>Productos recibidos</h2>
+<ul>
+{% for p in acta.productos %}<li>{{ p }}</li>{% endfor %}
+</ul>
+<h2>Observaciones</h2>
+<p>{{ acta.observaciones or "Sin observaciones." }}</p>

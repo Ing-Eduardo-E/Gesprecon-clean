@@ -1,0 +1,14 @@
+{# Acta de inicio #}
+<h1>ACTA DE INICIO — CONTRATO {{ contrato.numero }}</h1>
+<p>En {{ acta.lugar }}, a los {{ acta.fecha }}, se reunieron el supervisor
+{{ supervision.responsable }} y el contratista {{ contratista.nombre }} con
+el fin de dejar constancia del inicio de la ejecución del contrato cuyo objeto
+es: <em>{{ contrato.objeto }}</em>.</p>
+
+<h2>Plazo</h2>
+<p>{{ contrato.plazo_meses }} meses contados a partir de la presente acta.</p>
+
+<h2>Compromisos</h2>
+<ul>
+{% for c in acta.compromisos %}<li>{{ c }}</li>{% endfor %}
+</ul>

@@ -1,0 +1,11 @@
+{
+  "buildCommand": "cd frontend && npm install && npm run build",
+  "outputDirectory": "frontend/dist",
+  "framework": "vite",
+  "rewrites": [
+    {
+      "source": "/((?!assets|.*\\.js$|.*\\.css$|.*\\.ico$|.*\\.png$|.*\\.svg$|.*\\.woff2?$).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

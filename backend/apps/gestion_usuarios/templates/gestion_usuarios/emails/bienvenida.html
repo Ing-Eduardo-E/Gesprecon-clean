@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bienvenido a GESPRECON</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333333;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            background: #ffffff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .header p {
+            margin: 10px 0 0 0;
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 30px;
+        }
+        .greeting {
+            font-size: 18px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        .info-box {
+            background: #f8f9fa;
+            border-left: 4px solid #3498db;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .credentials {
+            background: #e8f4f8;
+            border: 2px solid #3498db;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .credentials h3 {
+            color: #2c3e50;
+            margin: 0 0 15px 0;
+        }
+        .credential-item {
+            background: white;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 3px solid #27ae60;
+        }
+        .credential-label {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .credential-value {
+            font-family: monospace;
+            font-size: 16px;
+            color: #e74c3c;
+            margin-top: 5px;
+        }
+        .warning {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .instructions {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .instructions h3 {
+            color: #2c3e50;
+            margin-top: 0;
+        }
+        .instructions ol {
+            color: #555;
+            line-height: 1.8;
+        }
+        .footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+        .footer strong {
+            color: #2c3e50;
+        }
+        .button {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+        .expiry-notice {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .button-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>¡Bienvenido a GESPRECON!</h1>
+            <p>Sistema de Gestión Presupuestal y Contratación</p>
+        </div>
+        
+        <div class="content">
+            <div class="greeting">
+                <strong>¡Hola {{ usuario.first_name }}!</strong>
+            </div>
+            
+            <p>Te damos la bienvenida a <strong>GESPRECON</strong>. El administrador <strong>{{ admin_creador.get_full_name }}</strong> de la empresa <strong>{{ usuario.empresa.nombre }}</strong> ha creado tu cuenta de usuario.</p>
+            
+            <div class="info-box">
+                <p><strong>Información de tu cuenta:</strong></p>
+                <ul>
+                    <li><strong>Email:</strong> {{ usuario.email }}</li>
+                    <li><strong>Rol asignado:</strong> {{ usuario.rol.nombre }}</li>
+                    <li><strong>Empresa:</strong> {{ usuario.empresa.nombre }}</li>
+                    <li><strong>Fecha de creación:</strong> {{ usuario.created_at|date:"d/m/Y H:i" }}</li>
+                </ul>
+            </div>
+            
+            <div class="credentials">
+                <h3>🔐 Credenciales de Acceso</h3>
+                <div class="credential-item">
+                    <div class="credential-label">Usuario (Email):</div>
+                    <div class="credential-value">{{ usuario.email }}</div>
+                </div>
+                <div class="credential-item">
+                    <div class="credential-label">Contraseña Temporal:</div>
+                    <div class="credential-value">{{ password_temporal }}</div>
+                </div>
+            </div>
+            
+            <div class="expiry-notice">
+                <strong>⏰ IMPORTANTE:</strong> Esta contraseña temporal expira en 72 horas ({{ expiracion|date:"d/m/Y H:i" }}).
+                <br>Debes activar tu cuenta antes de esta fecha.
+            </div>
+            
+            <div class="instructions">
+                <h3>📋 Instrucciones para Activar tu Cuenta</h3>
+                <ol>
+                    <li><strong>Accede al sistema</strong> usando el enlace de abajo</li>
+                    <li><strong>Inicia sesión</strong> con tu email y la contraseña temporal proporcionada</li>
+                    <li><strong>Cambia tu contraseña</strong> por una nueva y segura</li>
+                    <li><strong>Completa tu perfil</strong> con tu información personal</li>
+                    <li><strong>¡Comienza a usar GESPRECON!</strong></li>
+                </ol>
+            </div>
+            
+            <div class="button-container">
+                <a href="{{ login_url }}" class="button">🚀 Activar mi Cuenta</a>
+            </div>
+            
+            <div class="warning">
+                <strong>⚠️ Importante para tu seguridad:</strong>
+                <ul>
+                    <li>Esta contraseña es temporal y debe cambiarse en el primer acceso</li>
+                    <li>No compartas estas credenciales con nadie</li>
+                    <li>Si no fuiste tú quien solicitó esta cuenta, contacta inmediatamente al administrador</li>
+                    <li>Si tienes problemas para acceder, contacta al soporte técnico</li>
+                </ul>
+            </div>
+            
+            <div class="info-box">
+                <p><strong>¿Necesitas ayuda?</strong></p>
+                <p>Si tienes alguna duda o problema para acceder, puedes:</p>
+                <ul>
+                    <li>Contactar al administrador: {{ admin_creador.email }}</li>
+                    <li>Escribir al soporte técnico de GESPRECON</li>
+                    <li>Revisar la documentación del sistema</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p><strong>GESPRECON</strong> - Sistema de Gestión Presupuestal y Contratación</p>
+            <p>Este email fue enviado automáticamente por el sistema. No responder a este correo.</p>
+            <p><small>{{ usuario.empresa.nombre }} • {{ usuario.created_at|date:"d/m/Y H:i" }}</small></p>
+        </div>
+    </div>
+</body>
+</html>

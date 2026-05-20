@@ -1,0 +1,18 @@
+{# Pliego de condiciones (resumen) #}
+<h1>PLIEGO DE CONDICIONES — Proceso {{ proceso.numero }}</h1>
+<h2>1. Objeto</h2>
+<p>{{ proceso.objeto }}</p>
+<h2>2. Modalidad</h2>
+<p>{{ proceso.modalidad }}</p>
+<h2>3. Presupuesto oficial</h2>
+<p>{{ proceso.valor_estimado | currency_cop }}</p>
+<h2>4. Cronograma</h2>
+<table>
+{% for hito in cronograma %}
+  <tr><td>{{ hito.fecha }}</td><td>{{ hito.actividad }}</td></tr>
+{% endfor %}
+</table>
+<h2>5. Criterios de evaluación</h2>
+<ul>
+{% for c in criterios %}<li>{{ c }}</li>{% endfor %}
+</ul>

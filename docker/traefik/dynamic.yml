@@ -1,0 +1,147 @@
+################################################################################
+# Dynamic config Traefik — middlewares y opciones compartidas.
+# Routers de servicios backend se declaran vía labels Docker en docker-compose.yml.
+# Routers de SPAs se declaran vía labels Docker en docker-compose.ui.yml.
+# Redirects legacy monolito → SPAs se declaran aquí (proveedor de archivo).
+#
+# v1.0.0  Cutover F-Frontend — F-Frontend.1 … F-Frontend.5
+#         §7, §17, §18 de docs/F_FRONTEND_ARQUITECTURA.md v1.0.0
+#
+# ── Rollback rápido (< 5 min) ────────────────────────────────────────────────
+# Parcial (un módulo):   comentar el router legacy-<módulo> y ejecutar
+#                        docker compose restart traefik
+# Total  (todos):        comentar todos los routers legacy-* y eliminar
+#                        docker-compose.ui.yml de la sesión de compose.
+# Ver CUTOVER_UI.md §Rollback para el procedimiento completo.
+################################################################################
+
+http:
+  middlewares:
+    # ── Headers base (servicios backend) ──────────────────────────────────────
+    # Inyecta X-Request-ID si no existe (trazabilidad)
+    request-id:
+      headers:
+        customRequestHeaders:
+          X-Request-ID: ""    # Traefik no genera UUID nativo; cada servicio lo completa si está vacío
+
+    # Headers de seguridad básicos (endurecer en F10)
+    security-headers:
+      headers:
+        stsSeconds: 0           # dev — HSTS off
+        contentTypeNosniff: true
+        browserXssFilter: true
+        referrerPolicy: "no-referrer"
+        customResponseHeaders:
+          X-Powered-By: ""
+
+    # Rate limit muy laxo para dev
+    rate-limit-dev:
+      rateLimit:
+        average: 1000
+        burst: 200
+
+    # ── Headers para SPAs F-Frontend (§9.2, §8.5) ─────────────────────────────
+    # Aplicados en docker-compose.ui.yml como middleware @file.
+    security-headers-spa:
+      headers:
+        stsSeconds: 0                    # dev — activar en prod: 63072000
+        contentTypeNosniff: true
+        frameDeny: true                  # X-Frame-Options: DENY (§9.7)
+        browserXssFilter: true
+        referrerPolicy: "strict-origin-when-cross-origin"
+        customResponseHeaders:
+          X-Powered-By: ""
+          Permissions-Policy: "camera=(), geolocation=(), microphone=()"
+
+    # Preserva X-Correlation-ID y traceparent en requests entrantes al SPA.
+    # (El frontend los genera; Traefik solo los pasa; el backend los propaga.)
+    # §8.5 — X-Tenant-ID lo inyecta el interceptor Axios, Traefik no lo elimina.
+    propagate-observability-headers:
+      headers:
+        customRequestHeaders:
+          X-Correlation-ID: ""    # preserva si ya viene; vacío = no sobreescribe
+          traceparent: ""         # W3C trace context — lo genera el interceptor JS
+
+    # ── Redirects 301 legacy: monolito → SPAs (§7.11.1) ──────────────────────
+    # Captura de tenant: regex ^(https?://)app\.([^/]+)/<módulo>(/.*)?$
+    #   ${1} = "http://" o "https://"
+    #   ${2} = "<tenant>.gesprecon.local" (todo entre "app." y "/<módulo>")
+    #   ${3} = subpath restante (vacío si no hay)
+    # Duración recomendada: 90 días post-cutover; desactivar luego (§7.11.1).
+    # ROLLBACK: para revertir un redirect, comentar el middleware Y su router.
+
+    redirect-legacy-comercial:
+      redirectRegex:
+        regex: "^(https?://)app\\.([^/]+)/comercial(/.*)?$"
+        replacement: "${1}comercial.${2}${3}"
+        permanent: true
+
+    redirect-legacy-presupuesto:
+      redirectRegex:
+        regex: "^(https?://)app\\.([^/]+)/presupuesto(/.*)?$"
+        replacement: "${1}presupuesto.${2}${3}"
+        permanent: true
+
+    redirect-legacy-nomina:
+      redirectRegex:
+        regex: "^(https?://)app\\.([^/]+)/nomina(/.*)?$"
+        replacement: "${1}nomina.${2}${3}"
+        permanent: true
+
+    redirect-legacy-contabilidad:
+      redirectRegex:
+        regex: "^(https?://)app\\.([^/]+)/contabilidad(/.*)?$"
+        replacement: "${1}contabilidad.${2}${3}"
+        permanent: true
+
+    redirect-legacy-dian:
+      redirectRegex:
+        regex: "^(https?://)app\\.([^/]+)/dian(/.*)?$"
+        replacement: "${1}dian.${2}${3}"
+        permanent: true
+
+  routers:
+    # ── Redirects 301: rutas legacy del monolito → SPAs ──────────────────────
+    # Prioridad 200 garantiza que ganan sobre el router genérico del monolito.
+    # service: noop@internal — el redirect ocurre antes de llegar al backend.
+    # Módulos que permanecen en el monolito (/contratacion, /reportes,
+    # /auditoria, /configuracion) NO tienen router aquí; los sirve el monolito.
+    #
+    # ROLLBACK PARCIAL: comentar el router del módulo afectado y reiniciar Traefik.
+    # ROLLBACK TOTAL:   comentar todos los routers legacy-* y llevar weight SPA → 0
+    #                   (ver CUTOVER_UI.md §Rollback).
+
+    legacy-comercial:
+      rule: "HostRegexp(`app\\.[^.]+\\.gesprecon\\.local`) && PathPrefix(`/comercial`)"
+      priority: 200
+      middlewares: [redirect-legacy-comercial]
+      service: noop@internal
+      entryPoints: [web]
+
+    legacy-presupuesto:
+      rule: "HostRegexp(`app\\.[^.]+\\.gesprecon\\.local`) && PathPrefix(`/presupuesto`)"
+      priority: 200
+      middlewares: [redirect-legacy-presupuesto]
+      service: noop@internal
+      entryPoints: [web]
+
+    legacy-nomina:
+      rule: "HostRegexp(`app\\.[^.]+\\.gesprecon\\.local`) && PathPrefix(`/nomina`)"
+      priority: 200
+      middlewares: [redirect-legacy-nomina]
+      service: noop@internal
+      entryPoints: [web]
+
+    legacy-contabilidad:
+      rule: "HostRegexp(`app\\.[^.]+\\.gesprecon\\.local`) && PathPrefix(`/contabilidad`)"
+      priority: 200
+      middlewares: [redirect-legacy-contabilidad]
+      service: noop@internal
+      entryPoints: [web]
+
+    legacy-dian:
+      rule: "HostRegexp(`app\\.[^.]+\\.gesprecon\\.local`) && PathPrefix(`/dian`)"
+      priority: 200
+      middlewares: [redirect-legacy-dian]
+      service: noop@internal
+      entryPoints: [web]

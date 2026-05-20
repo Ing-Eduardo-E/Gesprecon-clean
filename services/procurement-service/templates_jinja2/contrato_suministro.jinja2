@@ -1,0 +1,22 @@
+{# Contrato de suministro — Ley 80/1993 art. 32 num. 4 #}
+<h1>CONTRATO DE SUMINISTRO No. {{ contrato.numero }}</h1>
+<p>El presente contrato tiene por valor {{ contrato.valor | currency_cop }} y plazo de
+{{ contrato.plazo_meses }} meses.</p>
+
+<h2>Bienes a suministrar</h2>
+<table>
+  <thead><tr><th>Ítem</th><th>Cantidad</th><th>Unidad</th><th>Valor unitario</th></tr></thead>
+  <tbody>
+{% for it in contrato.items %}
+    <tr>
+      <td>{{ it.descripcion }}</td>
+      <td>{{ it.cantidad }}</td>
+      <td>{{ it.unidad }}</td>
+      <td>{{ it.valor_unitario | currency_cop }}</td>
+    </tr>
+{% endfor %}
+  </tbody>
+</table>
+
+<h2>Lugar de entrega</h2>
+<p>{{ contrato.lugar_entrega }}</p>
